@@ -87,13 +87,13 @@ const Contact = () => {
   const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.668705334237!2d39.719600!3d41.005300!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40643c34e0000001%3A0x0!2sGazipa%C5%9Fa%2C%20Yavuz%20Selim%20Blv.%20No%3A50%2C%2061030%20Ortahisar%2FTrabzon!5e0!3m2!1str!2str!4v1650000000000!5m2!1str!2str";
 
   return (
-    <section id="contact" ref={ref} className="relative py-16 md:py-24 bg-transparent z-10">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="contact" ref={ref} className="relative pt-[calc(var(--nav-h)+2rem)] pb-[clamp(3.5rem,2rem+5vw,8rem)] bg-transparent z-10">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-5 sm:px-6 md:px-12 relative z-10">
         
         {/* Başlık */}
         <div className="text-center mb-12">
            <div className="mb-4">
-              <DecoratedHeading text="Bizimle İletişime Geçin" />
+              <DecoratedHeading as="h1" text="Bizimle İletişime Geçin" />
            </div>
            <p className="text-black text-sm md:text-base font-semibold">
              Sorularınız, randevu talepleriniz veya projeleriniz için buradayız.
@@ -109,7 +109,7 @@ const Contact = () => {
             className="space-y-8 flex flex-col justify-between"
           >
             {/* İletişim Bilgileri (Açık tema lüks cam panel tasarımı) */}
-            <div className="bg-[#FAFAF8]/95 backdrop-blur-xl p-8 rounded-3xl border border-[#C8A45A]/35 shadow-[0_20px_50px_rgba(200,164,90,0.08)] space-y-6 relative">
+            <div className="bg-[#FAFAF8]/95 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-[#C8A45A]/35 shadow-[0_20px_50px_rgba(200,164,90,0.08)] space-y-6 relative">
               {/* Vizör Odak Köşeleri */}
               <div className="absolute top-4 left-4 w-3.5 h-3.5 border-t border-l border-[#C8A45A]/40" />
               <div className="absolute bottom-4 right-4 w-3.5 h-3.5 border-b border-r border-[#C8A45A]/40" />
@@ -125,7 +125,7 @@ const Contact = () => {
                     <item.icon className="text-[#C8A45A]" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-black uppercase tracking-wider mb-1">{item.title}</h4>
+                    <p className="text-xs font-bold text-black uppercase tracking-wider mb-1">{item.title}</p>
                     {item.link ? (
                       <a href={item.link} aria-label={`${item.title}: ${item.info}`} className="text-[#555555] hover:text-[#C8A45A] text-sm font-semibold leading-relaxed whitespace-pre-line no-underline transition-colors min-h-[44px] flex items-center">{item.info}</a>
                     ) : (
@@ -170,15 +170,15 @@ const Contact = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-[#FAFAF8]/95 backdrop-blur-xl p-8 md:p-10 rounded-3xl border border-[#C8A45A]/35 shadow-[0_20px_50px_rgba(200,164,90,0.08)] h-full flex flex-col relative"
+            className="bg-[#FAFAF8]/95 backdrop-blur-xl p-6 sm:p-8 md:p-10 rounded-3xl border border-[#C8A45A]/35 shadow-[0_20px_50px_rgba(200,164,90,0.08)] h-full flex flex-col relative"
           >
             {/* Vizör Odak Köşeleri */}
             <div className="absolute top-4 left-4 w-3.5 h-3.5 border-t border-l border-[#C8A45A]/40" />
             <div className="absolute bottom-4 right-4 w-3.5 h-3.5 border-b border-r border-[#C8A45A]/40" />
 
-            <h3 className="font-heading text-3xl text-[#C8A45A] mb-8 font-bold text-center md:text-left">
+            <h2 className="font-heading text-fluid-h3 text-[#8A6D2E] mb-8 font-bold text-center md:text-left">
               Size Ulaşalım
-            </h3>
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-6 flex-grow flex flex-col">
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-bold text-black mb-2 tracking-wider uppercase">Adınız Soyadınız</label>

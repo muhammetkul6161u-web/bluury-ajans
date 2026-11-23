@@ -145,10 +145,10 @@ const Portfolio = () => {
               setActiveCategory(cat.key);
               setCurrentIndex(0);
             }}
-            className={`text-sm md:text-base tracking-[0.2em] uppercase font-semibold transition-all duration-500 relative pb-2 bg-transparent border-none cursor-pointer ${
+            className={`text-sm md:text-base tracking-[0.2em] uppercase font-semibold transition-all duration-500 relative min-h-[44px] px-1 pb-2 bg-transparent border-none cursor-pointer ${
               activeCategory === cat.key
                 ? "text-[#C8A45A] scale-105"
-                : "text-black/60 hover:text-black"
+                : "text-black/70 hover:text-black"
             }`}
           >
             {cat.label}

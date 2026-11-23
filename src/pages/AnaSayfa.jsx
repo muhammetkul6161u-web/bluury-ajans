@@ -195,14 +195,14 @@ const AnaSayfa = () => {
         <Hero />
 
         {/* Gözde Çekim Kapağı — Videonun alt kenarında, yarısı videonun içinde */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-[45] px-6">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-[45] px-6 short:hidden">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ scale: 1.03, y: -5 }}
-            className="w-36 sm:w-44 md:w-56 lg:w-64 h-52 sm:h-64 md:h-[320px] lg:h-[380px] rounded-[1.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.35)] overflow-hidden bg-[#FAFAF8] cursor-pointer ring-2 ring-white/10"
+            className="w-36 sm:w-44 md:w-56 lg:w-64 h-52 sm:h-64 md:h-[20rem] lg:h-[23.75rem] rounded-[1.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.35)] overflow-hidden bg-[#FAFAF8] cursor-pointer ring-2 ring-white/10"
           >
             <img
               src="/ana sayfa/gözdeçk.webp"
@@ -218,22 +218,22 @@ const AnaSayfa = () => {
       {/* ═══════════════════════════════════════
           İÇERİK ALANI
       ═══════════════════════════════════════ */}
-      <div className="relative z-40 w-full bg-[#D6D6D6] pt-36 sm:pt-44 md:pt-52 lg:pt-60">
+      <div className="relative z-40 w-full bg-[#D6D6D6] pt-28 sm:pt-36 md:pt-44 lg:pt-52 short:pt-0">
 
         {/* Lüks Arka Plan Tasarımı */}
         <LightCameraBackground />
 
         {/* ── HİZMETLERİMİZ ── */}
-        <section className="relative py-16 md:py-28">
-          <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-            <motion.h2
+        <section className="relative section-y">
+          <div className="site-container relative z-10">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
               <DecoratedHeading text="Çekim Hizmetlerimiz" />
-            </motion.h2>
+            </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {services.map((s, i) => (
@@ -243,7 +243,7 @@ const AnaSayfa = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15, duration: 0.7 }}
-                  className="group relative rounded-2xl overflow-hidden h-[500px] cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-[#C8A45A]/20 hover:border-[#C8A45A]/50 transition-all duration-500"
+                  className="group relative rounded-2xl overflow-hidden h-[26rem] sm:h-[28rem] lg:h-[31.25rem] cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-[#C8A45A]/20 hover:border-[#C8A45A]/50 transition-all duration-500"
                 >
                   <img
                     src={s.image}
@@ -254,7 +254,7 @@ const AnaSayfa = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/70 to-transparent opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
                   <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                    <h3 className="font-heading text-2xl md:text-3xl text-[#C8A45A] group-hover:text-[#E5E5E5] transition-colors duration-500">
+                    <h3 className="font-heading text-fluid-h3 text-[#C8A45A] group-hover:text-[#E5E5E5] transition-colors duration-500">
                       {s.title}
                     </h3>
                     <p className="text-[#E5E5E5] text-sm font-medium leading-relaxed opacity-100 translate-y-0 md:opacity-0 md:translate-y-4 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-500">
@@ -268,18 +268,18 @@ const AnaSayfa = () => {
         </section>
 
         {/* ── ÖRNEK ÇEKİMLERİMİZ ── */}
-        <section className="relative py-16 md:py-32 border-t border-[#C8A45A]/10">
-          <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-            <motion.h2
+        <section className="relative section-y border-t border-[#C8A45A]/10">
+          <div className="site-container relative z-10">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
               <DecoratedHeading text="Örnek Çekimlerimiz" />
-            </motion.h2>
+            </motion.div>
 
-            <div className="space-y-28">
+            <div className="space-y-20 md:space-y-28">
               {portfolioItems.map((item, i) => (
                 <motion.div
                   key={i}
@@ -295,17 +295,17 @@ const AnaSayfa = () => {
                       <p className="text-[#C8A45A] text-xs font-semibold tracking-[0.25em] uppercase">
                         {item.subtitle}
                       </p>
-                      <h3 className="font-heading text-3xl md:text-4xl text-[#1A1A1A] tracking-wide leading-tight">
+                      <h3 className="font-heading text-fluid-h3 text-[#1A1A1A] tracking-wide leading-tight">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-[#555555] text-base font-light leading-relaxed">
+                    <p className="text-[#555555] text-fluid-body font-light leading-relaxed">
                       {item.desc}
                     </p>
                     <div className="pt-2">
                       <Link
                         to="/portfolyo"
-                        className="inline-block px-8 py-3.5 min-h-[48px] flex items-center justify-center border border-[#C8A45A]/40 rounded-full text-[#C8A45A] text-xs font-semibold tracking-widest uppercase hover:bg-[#C8A45A]/10 hover:border-[#C8A45A]/70 transition-all duration-500 no-underline active:scale-95"
+                        className="px-8 py-3.5 min-h-[48px] inline-flex items-center justify-center border border-[#C8A45A]/60 rounded-full text-[#8A6D2E] text-fluid-btn font-semibold tracking-widest uppercase hover:bg-[#C8A45A]/10 hover:border-[#C8A45A]/70 transition-all duration-500 no-underline active:scale-95"
                       >
                         Detayları Gör
                       </Link>
@@ -313,7 +313,7 @@ const AnaSayfa = () => {
                   </div>
 
                   {/* Lüks Albüm Kolajı (Sağ Tarafta) */}
-                  <div className="w-full md:w-3/5 relative h-[450px] sm:h-[520px] md:h-[560px] lg:h-[600px] select-none">
+                  <div className="w-full md:w-3/5 relative h-[24rem] sm:h-[32rem] md:h-[35rem] lg:h-[37.5rem] select-none">
                     
                     {/* 1. Ana Büyük Fotoğraf (Hafif Sol-Ortada, Sol Yatık) */}
                     <div className="absolute top-[10%] left-[8%] w-[52%] h-[75%] z-20 rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
@@ -367,16 +367,16 @@ const AnaSayfa = () => {
         </section>
 
         {/* ── ÇALIŞMA SÜRECİMİZ ── */}
-        <section className="relative py-16 md:py-32">
+        <section className="relative section-y">
           <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
-            <motion.h2
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
               <DecoratedHeading text="Çalışma Sürecimiz" />
-            </motion.h2>
+            </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {steps.map((s, i) => (
@@ -403,16 +403,16 @@ const AnaSayfa = () => {
         </section>
 
         {/* ── TRABZON ÇEKİM BÖLGELERİ & YEREL UZMANLIK ── */}
-        <section className="relative py-16 md:py-28 border-t border-[#C8A45A]/10">
-          <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-            <motion.h2
+        <section className="relative section-y border-t border-[#C8A45A]/10">
+          <div className="site-container relative z-10">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-4"
             >
               <DecoratedHeading text="Trabzon'da Çekim Bölgelerimiz" />
-            </motion.h2>
+            </motion.div>
             <p className="text-center text-[#333333] text-sm md:text-base font-medium max-w-2xl mx-auto mb-14">
               Ortahisar merkez stüdyomuzdan Uzungöl ve yaylalara kadar Trabzon'un her noktasında profesyonel fotoğraf ve video çekimi.
             </p>
@@ -428,7 +428,7 @@ const AnaSayfa = () => {
                   className="bg-[#FAFAF8] p-7 rounded-2xl border border-black/5 hover:border-[#C8A45A]/40 transition-all duration-500 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_30px_rgba(200,164,90,0.1)] flex flex-col justify-between"
                 >
                   <div>
-                    <span className="inline-block text-[#C8A45A] text-[11px] font-bold tracking-[0.2em] uppercase mb-2">
+                    <span className="inline-block text-[#8A6D2E] text-xs font-bold tracking-[0.2em] uppercase mb-2">
                       {area.region}
                     </span>
                     <h3 className="font-heading text-xl text-[#1A1A1A] mb-3 leading-snug">
@@ -441,7 +441,7 @@ const AnaSayfa = () => {
                   <div className="pt-5 mt-5 border-t border-black/5">
                     <Link
                       to="/iletisim"
-                      className="text-xs font-bold tracking-widest uppercase text-[#8A6D2E] hover:text-[#C8A45A] transition-colors no-underline"
+                      className="inline-flex items-center min-h-[44px] text-xs font-bold tracking-widest uppercase text-[#8A6D2E] hover:text-[#C8A45A] transition-colors no-underline"
                     >
                       Randevu & Bilgi Al →
                     </Link>
@@ -461,7 +461,7 @@ const AnaSayfa = () => {
                     key={idx}
                     className="group border-b border-black/10 last:border-0 pb-4"
                   >
-                    <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-[#1A1A1A] text-sm md:text-base py-2 hover:text-[#C8A45A] transition-colors">
+                    <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-[#1A1A1A] text-sm md:text-base py-2 min-h-[44px] hover:text-[#C8A45A] transition-colors">
                       <span>{item.q}</span>
                       <span className="text-[#C8A45A] ml-4 transition-transform duration-300 group-open:rotate-45 text-xl leading-none">+</span>
                     </summary>
@@ -476,22 +476,22 @@ const AnaSayfa = () => {
         </section>
 
         {/* ── INSTAGRAM — SİNAMATİK FOCUS AKIŞI ── */}
-        <section className="relative py-16 md:py-32 overflow-hidden bg-[#CECECE] border-t border-[#C8A45A]/10">
+        <section className="relative section-y overflow-hidden bg-[#CECECE] border-t border-[#C8A45A]/10">
           {/* Arka Planda Çok Düşük Opaklıklı Altın Işıklar */}
           <div className="absolute inset-0 pointer-events-none z-0">
             <div className="absolute top-1/2 left-[20%] w-[40%] h-[60%] bg-[#C8A45A]/[0.05] blur-[150px] rounded-full -translate-y-1/2" />
             <div className="absolute top-1/2 right-[20%] w-[40%] h-[60%] bg-[#8A8C8E]/[0.05] blur-[150px] rounded-full -translate-y-1/2" />
           </div>
 
-          <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 relative z-10">
-            <motion.h2
+          <div className="site-container mb-16 relative z-10">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-4"
             >
               <DecoratedHeading text="Instagram'da Biz" />
-            </motion.h2>
+            </motion.div>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -503,7 +503,7 @@ const AnaSayfa = () => {
           </div>
 
           {/* Animasyonlu Kartlar Alanı */}
-          <div className="relative w-full overflow-hidden flex items-center py-10 z-10 group/strip" ref={scrollRef}>
+          <div className="insta-strip relative w-full overflow-hidden flex items-center py-10 z-10 group/strip" ref={scrollRef}>
             
             {/* Edge Soft Light Fade Masks */}
             <div className="absolute top-0 left-0 w-[15%] md:w-[25%] h-full bg-gradient-to-r from-[#CECECE] to-transparent z-20 pointer-events-none" />
@@ -543,9 +543,9 @@ const AnaSayfa = () => {
                       }, 500);
                     }}
                   >
-                    <div className="flex justify-between items-center mb-3 md:mb-4 border border-black/5 bg-white/60 rounded-full px-3 py-1.5 md:px-4 md:py-2 transition-opacity duration-500 opacity-60 group-hover/item:opacity-100">
-                      <span className="text-[#C8A45A] text-[9px] md:text-[10px] tracking-[0.2em] font-mono uppercase font-bold">{meta.filter}</span>
-                      <span className="text-[#555555] text-[9px] md:text-[10px] tracking-[0.2em] font-mono">{meta.lens}</span>
+                    <div aria-hidden="true" className="flex justify-between items-center mb-3 md:mb-4 border border-black/5 bg-white/60 rounded-full px-3 py-1.5 md:px-4 md:py-2 transition-opacity duration-500 opacity-70 group-hover/item:opacity-100">
+                      <span className="text-[#8A6D2E] text-[11px] md:text-xs tracking-[0.15em] font-mono uppercase font-bold">{meta.filter}</span>
+                      <span className="text-[#555555] text-[11px] md:text-xs tracking-[0.15em] font-mono">{meta.lens}</span>
                     </div>
                     
                     {/* Fotoğraf Alanı */}
@@ -558,7 +558,7 @@ const AnaSayfa = () => {
                         className="w-full h-full object-cover transition-transform duration-1000 group-hover/item:scale-110"
                       />
                       {/* Konum overlay detayı — Mobilde her zaman görünür, masastünde hover ile */}
-                      <div className="absolute bottom-4 left-4 border border-white/10 bg-[#1A1A1A]/95 backdrop-blur-md rounded-full px-3 py-1 text-[10px] text-[#E5E5E5] tracking-widest font-mono uppercase z-10 transition-opacity duration-500 opacity-100 md:opacity-0 md:group-hover/item:opacity-100 shadow-sm">
+                      <div className="absolute bottom-4 left-4 border border-white/10 bg-[#1A1A1A]/95 backdrop-blur-md rounded-full px-3 py-1 text-xs text-[#E5E5E5] tracking-widest font-mono uppercase z-10 transition-opacity duration-500 opacity-100 md:opacity-0 md:group-hover/item:opacity-100 shadow-sm">
                         {meta.location}
                       </div>
                     </div>
@@ -584,7 +584,7 @@ const AnaSayfa = () => {
         </section>
 
         {/* ── ÇEKİMİ BAŞLAT CTA ── */}
-        <section className="py-16 md:py-28 text-center relative z-10 bg-[#CECECE] border-t border-[#C8A45A]/10">
+        <section className="section-y text-center relative z-10 bg-[#CECECE] border-t border-[#C8A45A]/10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }} 
             whileInView={{ opacity: 1, y: 0 }} 
@@ -593,7 +593,7 @@ const AnaSayfa = () => {
           >
             <div className="mb-8">
               <h2 className="relative inline-block text-center px-4 mb-2">
-                <span className="relative z-10 font-heading text-4xl md:text-5xl lg:text-6xl bg-gradient-to-r from-black to-[#C8A45A] bg-clip-text text-transparent tracking-wide leading-relaxed py-2 block">
+                <span className="relative z-10 font-heading text-fluid-h2 bg-gradient-to-r from-black to-[#C8A45A] bg-clip-text text-transparent tracking-wide leading-relaxed py-2 block">
                   Çekimi Başlat
                 </span>
               </h2>

@@ -26,16 +26,16 @@ const Portfolyo = () => {
         <LightCameraBackground />
 
         {/* Page Header */}
-        <section className="relative pt-36 md:pt-40 pb-4">
-          <div className="max-w-4xl mx-auto px-6 text-center">
+        <section className="relative pt-[calc(var(--nav-h)+3rem)] pb-4">
+          <div className="max-w-4xl 2xl:max-w-5xl mx-auto px-6 text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-5">
-              <DecoratedHeading text="Portfolyo" />
+              <DecoratedHeading as="h1" text="Portfolyo" />
             </motion.div>
             <motion.p 
               initial={{ opacity: 0, y: 15 }} 
               animate={{ opacity: 1, y: 0 }} 
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-black text-base font-semibold max-w-2xl mx-auto">
+              className="text-black text-fluid-body font-semibold max-w-2xl mx-auto">
               Her kategoride özenle çekilmiş, profesyonel işlerimizi keşfedin.
             </motion.p>
           </div>

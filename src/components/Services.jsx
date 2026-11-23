@@ -42,8 +42,8 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="relative py-20 md:py-28 bg-transparent overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="services" className="relative pt-[calc(var(--nav-h)+2rem)] pb-[clamp(3.5rem,2rem+5vw,8rem)] bg-transparent overflow-hidden">
+      <div className="site-container relative z-10">
         <div className="text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -51,14 +51,14 @@ const Services = () => {
             viewport={{ once: true }}
             className="mb-4"
           >
-            <DecoratedHeading text="Hizmetlerimiz" />
+            <DecoratedHeading as="h1" text="Hizmetlerimiz" />
           </motion.div>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-black text-sm font-semibold"
+            className="text-black text-fluid-body font-semibold"
           >
             Her projede estetik ve mükemmellik arayışı
           </motion.p>
@@ -72,7 +72,7 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="group relative h-[400px] md:h-[450px] rounded-2xl overflow-hidden bg-[#1A1A1A] border border-[#C8A45A]/25 hover:border-[#C8A45A]/70 transition-all duration-500 shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_10px_30px_rgba(200,164,90,0.25)]"
+              className="group relative h-[25rem] md:h-[28rem] rounded-2xl overflow-hidden bg-[#1A1A1A] border border-[#C8A45A]/25 hover:border-[#C8A45A]/70 transition-all duration-500 shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_10px_30px_rgba(200,164,90,0.25)]"
             >
               <div className="absolute inset-0 w-full h-full">
                 <img

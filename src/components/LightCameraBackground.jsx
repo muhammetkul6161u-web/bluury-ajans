@@ -2,7 +2,7 @@ import React from "react";
 
 const LightCameraBackground = () => {
   return (
-    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {/* İnce Altın Eskiz / Arayüz Çizgileri */}
       <div 
         className="absolute inset-0 opacity-[0.08]" 
@@ -52,7 +52,7 @@ const LightCameraBackground = () => {
 
       {/* 📡 Vizör Teknik HUD Bilgileri (Soft Viewfinder Camera HUD Status Panels) */}
       {/* Panel 1 - Üst Kısım */}
-      <div className="absolute top-[4%] left-[5%] right-[5%] flex justify-between font-mono text-[9px] tracking-widest text-black/10 select-none pointer-events-none uppercase">
+      <div className="absolute top-[4%] left-[5%] right-[5%] hidden sm:flex justify-between font-mono text-[10px] tracking-widest text-black/15 select-none pointer-events-none uppercase">
         <div className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 bg-red-500/30 rounded-full animate-pulse" />
           <span>REC  4K 60fps</span>
@@ -61,17 +61,17 @@ const LightCameraBackground = () => {
       </div>
 
       {/* Panel 2 - Orta Kısım */}
-      <div className="absolute top-[45%] left-[5%] right-[5%] flex justify-between font-mono text-[9px] tracking-widest text-black/10 select-none pointer-events-none uppercase">
+      <div className="absolute top-[45%] left-[5%] right-[5%] hidden sm:flex justify-between font-mono text-[10px] tracking-widest text-black/15 select-none pointer-events-none uppercase">
         <div><span>F/2.8  1/125s  0.0ev</span></div>
         <div><span>ISO 100  RAW 16bit</span></div>
       </div>
 
       {/* Panel 3 - Alt Kısım */}
-      <div className="absolute top-[85%] left-[5%] right-[5%] flex justify-between font-mono text-[9px] tracking-widest text-black/10 select-none pointer-events-none uppercase">
+      <div className="absolute top-[85%] left-[5%] right-[5%] hidden sm:flex justify-between font-mono text-[10px] tracking-widest text-black/15 select-none pointer-events-none uppercase">
         <div><span>HLG  M-FOCUS  AF-C</span></div>
         <div className="flex items-center gap-2">
           <span>BATT 98%</span>
-          <span className="px-1 border border-black/10 rounded-[2px] text-[7px] font-bold">███</span>
+          <span className="px-1 border border-black/10 rounded-[2px] text-[10px] font-bold">███</span>
         </div>
       </div>
     </div>

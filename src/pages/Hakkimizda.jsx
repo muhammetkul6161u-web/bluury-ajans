@@ -40,7 +40,7 @@ const Hakkimizda = () => {
         {/* Tüm sayfayı saran açık tema */}
         <div className="relative z-10 bg-transparent">
           {/* Hikâyemiz */}
-          <section className="py-16 md:py-24">
+          <section className="section-y">
             <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
               <div className="mb-10">
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -64,7 +64,7 @@ const Hakkimizda = () => {
           </section>
 
           {/* Değerlerimiz */}
-          <section className="py-16 md:py-24 bg-[#CECECE] border-t border-black/5">
+          <section className="section-y bg-[#CECECE] border-t border-black/5">
             <div className="max-w-6xl mx-auto px-6 md:px-12">
               <div className="text-center mb-14">
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -81,7 +81,7 @@ const Hakkimizda = () => {
                       <v.icon className="text-[#C8A45A]" size={24} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-heading text-xl text-[#1A1A1A] mb-3">{v.title}</h3>
-                    <p className="text-[#8A8C8E] text-sm font-light leading-relaxed">{v.desc}</p>
+                    <p className="text-[#555555] text-sm font-light leading-relaxed">{v.desc}</p>
                   </motion.div>
                 ))}
               </div>

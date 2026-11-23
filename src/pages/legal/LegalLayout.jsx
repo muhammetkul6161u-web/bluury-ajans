@@ -33,7 +33,7 @@ const LegalLayout = ({ path, title, metaTitle, description, children }) => {
             <ul className="flex flex-wrap gap-x-5 gap-y-2 list-none p-0 m-0">
               {LEGAL_PAGES.filter((p) => p.to !== path).map((p) => (
                 <li key={p.to}>
-                  <Link to={p.to}>{p.label}</Link>
+                  <Link to={p.to} className="inline-flex items-center min-h-[44px]">{p.label}</Link>
                 </li>
               ))}
             </ul>

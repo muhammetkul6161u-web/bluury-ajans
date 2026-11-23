@@ -98,9 +98,9 @@ const ReviewCard = ({ review, idx, setSelectedReview }) => {
       <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-[#C8A45A]/60 md:border-white/30 pointer-events-none md:group-hover:border-[#C8A45A]/60 transition-colors duration-500" />
 
       {/* Sol Üst Canlı Kayıt Efekti */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-100 md:opacity-40 md:group-hover:opacity-100 transition-opacity">
+      <div aria-hidden="true" className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-100 md:opacity-40 md:group-hover:opacity-100 transition-opacity">
         <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
-        <span className="text-[8px] font-mono tracking-widest text-white uppercase">LIVE</span>
+        <span className="text-[10px] font-mono tracking-widest text-white uppercase">LIVE</span>
       </div>
 
       {/* Ortadaki Şık Oynat Butonu */}
@@ -153,7 +153,7 @@ const Testimonials = () => {
   }, []);
 
   return (
-    <section id="testimonials" className="relative py-20 md:py-28 bg-transparent overflow-hidden">
+    <section id="testimonials" className="relative section-y bg-transparent overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <motion.div

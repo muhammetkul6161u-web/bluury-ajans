@@ -7,17 +7,24 @@
    LIGHT ELEGANT WEDDING THEME
    ══════════════════════════════════ */
 
-/* Mobil: varsayılan 16px */
+/* Kök yazı boyutu: 1536 px'e kadar 16 px (içerik metinleri hiçbir ekranda 12 px altına düşmez),
+   üstünde ekranla birlikte büyür: 1920px → ~17.5px | 2560px → 20px.
+   rem tabanlı tüm boyutlar (boşluk, kart, container) büyük ekranlarda orantılı büyür. */
 html {
-  font-size: 16px;
+  font-size: clamp(16px, 10px + 0.39vw, 20px);
+  -webkit-text-size-adjust: 100%;
 }
 
-/* PC ekranları (1024px+): ekran genişliğine göre otomatik ölçekleme
-   1280px → 13px | 1366px → 13.4px | 1440px → 13.8px | 1536px → 14.2px | 1920px → 16px */
+:root {
+  /* Navbar yüksekliği: hero ve sayfa başlıkları bu kadar üst boşluk bırakır */
+  --nav-h: 4.5rem;
+  --gold: #C8A45A;
+}
 @media (min-width: 1024px) {
-  html {
-    font-size: clamp(13px, 7px + 0.47vw, 16px);
-  }
+  :root { --nav-h: 6.5rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --nav-h: 3.5rem; }
 }
 
 body {
@@ -225,6 +232,96 @@ a { text-decoration: none; }
 @media (max-width: 560px) {
   .legal-prose dl { grid-template-columns: 1fr; gap: 0.15rem; }
   .legal-prose dd { margin-bottom: 0.6rem; }
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE ALTYAPI
+   ══════════════════════════════════ */
+
+@layer components {
+/* Site container'ı: 1280 → 1536 (2xl) → 1920 (2200px+) büyür, ortalı kalır */
+.site-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@media (min-width: 1536px) {
+  .site-container { max-width: 1536px; }
+}
+@media (min-width: 2200px) {
+  .site-container { max-width: 1920px; }
+}
+
+/* Akışkan bölüm boşlukları */
+.section-y {
+  padding-block: clamp(3.5rem, 2rem + 5vw, 8rem);
+}
+}
+
+/* Hero yüksekliği: mobil tarayıcı çubuğuna göre (svh), eski tarayıcılar için vh yedeği */
+.hero-h {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.screen-h {
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Hero film grain: sıkıştırma bloklanmasını ve renk bantlanmasını görsel olarak yumuşatır */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* Navbar: video üzerindeyken açık renkli shimmer */
+.nav-shimmer-light {
+  background: linear-gradient(90deg, #F2F2F2 0%, #F2F2F2 35%, #E8CF96 50%, #F2F2F2 65%, #F2F2F2 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: silverShimmer 4s linear infinite;
+}
+
+/* Görseller hiçbir zaman kapsayıcısından taşmaz */
+img, video {
+  max-width: 100%;
+}
+
+/* Görünür odak halkası (klavye kullanıcıları) */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hareket azaltma tercihi: büyük animasyonlar durur */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .film-strip-scroll,
+  .nav-shimmer,
+  .nav-shimmer-light {
+    animation: none !important;
+  }
+  .nav-shimmer, .nav-shimmer-light {
+    background-position: 0 0;
+  }
+  /* Kayan Instagram şeridi durur; kullanıcı elle kaydırabilir */
+  .insta-strip {
+    overflow-x: auto !important;
+  }
+  .insta-strip .film-strip-scroll {
+    transform: none !important;
+  }
 }
 
 /* ── KVKK akordeonu: varsayılan details işaretini gizle ── */

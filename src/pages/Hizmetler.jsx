@@ -12,7 +12,8 @@ const FAQItem = ({ question, answer }) => {
   return (
     <div className="border-b border-white/10 last:border-0">
       <button onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-5 flex items-center justify-between text-left group cursor-pointer bg-transparent border-none">
+        aria-expanded={isOpen}
+        className="w-full py-5 min-h-[48px] flex items-center justify-between text-left group cursor-pointer bg-transparent border-none">
         <span className="text-[#1A1A1A] text-[15px] font-medium group-hover:text-[#C8A45A] transition-colors pr-4">{question}</span>
         <ChevronDown size={18} className={`text-[#C8A45A] transition-transform duration-300 flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -71,14 +72,14 @@ const Hizmetler = () => {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
-      <div className="relative z-10 bg-[#D6D6D6] overflow-hidden pt-20">
+      <div className="relative z-10 bg-[#D6D6D6] overflow-hidden">
         {/* Lüks Arka Plan Tasarımı */}
         <LightCameraBackground />
 
         <Services />
 
         {/* Neden Bizi Tercih Etmelisiniz */}
-        <section className="py-16 md:py-24 bg-[#CECECE] border-y border-[#C8A45A]/10">
+        <section className="section-y bg-[#CECECE] border-y border-[#C8A45A]/10">
           <div className="max-w-6xl mx-auto px-6 md:px-12">
             <div className="text-center mb-14">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -94,7 +95,7 @@ const Hizmetler = () => {
                   <div className="w-14 h-14 mx-auto mb-6 rounded-full bg-[#E5E5E5] border border-black/5 flex items-center justify-center group-hover:bg-[#C8A45A]/10 transition-colors">
                     <a.icon className="text-[#C8A45A]" size={24} strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-heading text-xl text-[#1A1A1A] mb-3">{a.title}</h3>
+                  <h3 className="font-heading text-xl 2xl:text-2xl text-[#1A1A1A] mb-3">{a.title}</h3>
                   <p className="text-[#555555] text-sm font-light leading-relaxed">{a.desc}</p>
                 </motion.div>
               ))}
@@ -103,7 +104,7 @@ const Hizmetler = () => {
         </section>
 
         {/* SSS */}
-        <section className="py-16 md:py-24">
+        <section className="section-y">
           <div className="max-w-3xl mx-auto px-6 md:px-12">
             <div className="text-center mb-14">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
