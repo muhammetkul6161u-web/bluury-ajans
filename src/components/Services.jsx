@@ -77,7 +77,7 @@ const Services = () => {
               <div className="absolute inset-0 w-full h-full">
                 <img
                   src={service.image}
-                  alt={`${service.title} Fotoğrafçılık Hizmeti - Bluury Ajans`}
+                  alt={`${service.title} Fotoğrafçılık Hizmeti - Blurry Ajans`}
                   className="absolute inset-0 w-full h-full object-cover transition-transform [transition-duration:2000ms] ease-out group-hover:scale-105"
                   loading="lazy"
                   decoding="async"

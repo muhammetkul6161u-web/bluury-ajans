@@ -9,9 +9,9 @@ const LegalLayout = ({ path, title, metaTitle, description, children }) => {
   return (
     <PageTransition>
       <Helmet>
-        <title>{metaTitle || `${title} — Bluury Ajans`}</title>
+        <title>{metaTitle || `${title} — Blurry Ajans`}</title>
         <meta name="description" content={description} />
-        <meta property="og:title" content={`${title} — Bluury Ajans`} />
+        <meta property="og:title" content={`${title} — Blurry Ajans`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={url} />

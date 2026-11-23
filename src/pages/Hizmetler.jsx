@@ -60,9 +60,9 @@ const Hizmetler = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Trabzon Fotoğraf Çekimi Hizmetleri — Düğün, Dış Çekim, Ürün & Reklam | Bluury Ajans</title>
+        <title>Trabzon Fotoğraf Çekimi Hizmetleri — Düğün, Dış Çekim, Ürün & Reklam | Blurry Ajans</title>
         <meta name="description" content="Trabzon'da profesyonel fotoğraf ve video çekimi hizmetlerimiz: Düğün fotoğrafçılığı, dış mekan çekimi, nişan, ürün, katalog, kurumsal reklam ve after party çekimleri." />
-        <meta property="og:title" content="Trabzon Fotoğraf Çekimi Hizmetleri — Bluury Ajans" />
+        <meta property="og:title" content="Trabzon Fotoğraf Çekimi Hizmetleri — Blurry Ajans" />
         <meta property="og:description" content="Trabzon düğün, dış çekim, moda, ürün ve reklam çekimi hizmetlerimizi keşfedin. Profesyonel fotoğrafçılık ajansı." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://blurryajans.com/hizmetler" />

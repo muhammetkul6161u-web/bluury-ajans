@@ -1,6 +1,6 @@
-# 🚀 Bluury Ajans — Hostinger VPS Canlıya Alma Rehberi (Sprint Graphic Mimarisi)
+# 🚀 Blurry Ajans — Hostinger VPS Canlıya Alma Rehberi (Sprint Graphic Mimarisi)
 
-Bu rehber, **Bluury Ajans** web sitesini ve yönetim panelini (Vercel yerine) **Hostinger VPS** sunucunuzda **Nginx + PM2 + MySQL + GitHub Actions (Otomatik Dağıtım)** ile canlıya almak için adım adım hazırlanmıştır.
+Bu rehber, **Blurry Ajans** web sitesini ve yönetim panelini (Vercel yerine) **Hostinger VPS** sunucunuzda **Nginx + PM2 + MySQL + GitHub Actions (Otomatik Dağıtım)** ile canlıya almak için adım adım hazırlanmıştır.
 
 ---
 

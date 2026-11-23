@@ -4,8 +4,8 @@
 
 export const LEGAL = {
   lastUpdated: "7 Kasım 2026",
-  brand: "Bluury Ajans",
-  controller: "Bluury Ajans", // resmi ad soyad / unvan netleşince buraya yazın
+  brand: "Blurry Ajans",
+  controller: "Blurry Ajans", // resmi ad soyad / unvan netleşince buraya yazın
   address: "Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon",
   phone: "0536 496 56 98",
   phoneHref: "tel:+905364965698",

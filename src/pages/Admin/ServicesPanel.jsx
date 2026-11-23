@@ -27,7 +27,7 @@ const ServicesPanel = () => {
       const data = await res.json();
       if (res.ok) {
         if (data.length === 0) {
-          // Default initial services for Bluury Ajans if empty
+          // Default initial services for Blurry Ajans if empty
           const defaults = [
             {
               title: "Düğün & Dış Çekim",

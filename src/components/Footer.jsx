@@ -39,7 +39,7 @@ const Footer = () => {
               <Link to="/" className="no-underline inline-block mb-4">
                 <img
                   src="/ana sayfa/logo.webp"
-                  alt="Bluury Ajans Profesyonel Fotoğrafçılık Logosu"
+                  alt="Blurry Ajans Profesyonel Fotoğrafçılık Logosu"
                   width="160"
                   height="64"
                   loading="lazy"
@@ -53,14 +53,14 @@ const Footer = () => {
               
               <div className="flex flex-col gap-3">
                 <a href="https://www.instagram.com/blurry_ajans" target="_blank" rel="noopener noreferrer"
-                  aria-label="Bluury Ajans Instagram profilini yeni sekmede ziyaret edin"
+                  aria-label="Blurry Ajans Instagram profilini yeni sekmede ziyaret edin"
                   className="inline-flex items-center gap-2 min-h-[44px] text-[#777777] hover:text-[#C8A45A] transition-colors duration-300 no-underline w-fit">
                   <Instagram size={24} />
                   <span className="text-xs font-light font-sans tracking-widest text-[#555555] hover:text-[#C8A45A] uppercase">Instagram</span>
                 </a>
                 
                 <a href="https://wa.me/905364965698" target="_blank" rel="noopener noreferrer"
-                  aria-label="Bluury Ajans ile WhatsApp üzerinden iletişime geçin"
+                  aria-label="Blurry Ajans ile WhatsApp üzerinden iletişime geçin"
                   className="inline-flex items-center gap-2 min-h-[44px] text-[#777777] hover:text-[#C8A45A] transition-colors duration-300 no-underline w-fit">
                   <MessageCircle size={24} className="text-[#C8A45A]" />
                   <span className="text-xs font-light font-sans tracking-widest text-[#555555] hover:text-[#C8A45A] uppercase">WhatsApp</span>
@@ -135,7 +135,7 @@ const Footer = () => {
           </nav>
 
           <p className="text-xs text-[#999999] font-light tracking-widest uppercase font-sans text-center md:text-left">
-            © {currentYear} Bluury Ajans. Tüm hakları saklıdır.
+            © {currentYear} Blurry Ajans. Tüm hakları saklıdır.
           </p>
         </div>
       </footer>

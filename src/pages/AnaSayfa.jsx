@@ -180,10 +180,10 @@ const AnaSayfa = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Trabzon Fotoğrafçı & Profesyonel Çekim — Bluury Ajans (Blurry Ajans)</title>
-        <meta name="description" content="Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Bluury Ajans (Blurry Ajans). Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi." />
-        <meta name="keywords" content="Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Bluury Ajans, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi" />
-        <meta property="og:title" content="Trabzon Fotoğrafçı & Profesyonel Çekim — Bluury Ajans" />
+        <title>Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans</title>
+        <meta name="description" content="Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Blurry Ajans. Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi." />
+        <meta name="keywords" content="Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi" />
+        <meta property="og:title" content="Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans" />
         <meta property="og:description" content="Trabzon merkezli modern ve lüks fotoğrafçılık ajansı. Düğün, nişan, dış çekim, moda, reklam ve ürün fotoğrafçılığı." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://blurryajans.com/" />
@@ -206,7 +206,7 @@ const AnaSayfa = () => {
           >
             <img
               src="/ana sayfa/gözdeçk.webp"
-              alt="Öne Çıkan Gözde Dış Çekim Fotoğrafı - Bluury Ajans"
+              alt="Öne Çıkan Gözde Dış Çekim Fotoğrafı - Blurry Ajans"
               fetchpriority="high"
               decoding="async"
               className="w-full h-full object-cover object-center select-none pointer-events-none"
@@ -247,7 +247,7 @@ const AnaSayfa = () => {
                 >
                   <img
                     src={s.image}
-                    alt={`${s.title} Fotoğraf Çekimi Hizmeti - Bluury Ajans`}
+                    alt={`${s.title} Fotoğraf Çekimi Hizmeti - Blurry Ajans`}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
@@ -319,7 +319,7 @@ const AnaSayfa = () => {
                     <div className="absolute top-[10%] left-[8%] w-[52%] h-[75%] z-20 rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
                         src={item.images[0]}
-                        alt={`${item.title} Portfolyo Ana Görseli - Bluury Ajans`}
+                        alt={`${item.title} Portfolyo Ana Görseli - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
                         decoding="async"
@@ -330,7 +330,7 @@ const AnaSayfa = () => {
                     <div className="absolute top-[5%] right-[5%] w-[36%] h-[38%] z-10 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.25)] border border-white/10 overflow-hidden transform rotate-3 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
                         src={item.images[1]}
-                        alt={`${item.title} Detay Görseli 1 - Bluury Ajans`}
+                        alt={`${item.title} Detay Görseli 1 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
                         decoding="async"
@@ -341,7 +341,7 @@ const AnaSayfa = () => {
                     <div className="absolute bottom-[8%] right-[8%] w-[34%] h-[38%] z-30 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
                         src={item.images[2]}
-                        alt={`${item.title} Detay Görseli 2 - Bluury Ajans`}
+                        alt={`${item.title} Detay Görseli 2 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
                         decoding="async"
@@ -352,7 +352,7 @@ const AnaSayfa = () => {
                     <div className="absolute bottom-[5%] left-[2%] w-[30%] h-[35%] z-30 rounded-2xl shadow-[0_20px_35px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform rotate-2 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222] md:grayscale md:hover:grayscale-0">
                       <img
                         src={item.images[3]}
-                        alt={`${item.title} Detay Görseli 3 - Bluury Ajans`}
+                        alt={`${item.title} Detay Görseli 3 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
                         decoding="async"
@@ -552,7 +552,7 @@ const AnaSayfa = () => {
                     <div className="relative flex-grow rounded-2xl overflow-hidden bg-black">
                       <img
                         src={src}
-                        alt={`Instagram Çekim Portfolyosu ${index + 1} - Bluury Ajans`}
+                        alt={`Instagram Çekim Portfolyosu ${index + 1} - Blurry Ajans`}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-1000 group-hover/item:scale-110"

@@ -13,7 +13,7 @@ const SettingsPanel = () => {
     facebookUrl: '',
     twitterUrl: '',
     mapEmbedUrl: '',
-    footerText: '© 2026 Bluury Ajans. Tüm Hakları Saklıdır.'
+    footerText: '© 2026 Blurry Ajans. Tüm Hakları Saklıdır.'
   });
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -240,7 +240,7 @@ const SettingsPanel = () => {
               value={settings.footerText || ''}
               onChange={e => setSettings({ ...settings, footerText: e.target.value })}
               className="w-full bg-[#0D0E15] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-[#C8A45A] outline-none"
-              placeholder="© 2026 Bluury Ajans. Tüm Hakları Saklıdır."
+              placeholder="© 2026 Blurry Ajans. Tüm Hakları Saklıdır."
             />
           </div>
 

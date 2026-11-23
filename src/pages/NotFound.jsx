@@ -8,7 +8,7 @@ const NotFound = () => {
   return (
     <div className="relative min-h-screen bg-[#FAFAF8] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
       <Helmet>
-        <title>Sayfa Bulunamadı (404) — Bluury Ajans</title>
+        <title>Sayfa Bulunamadı (404) — Blurry Ajans</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

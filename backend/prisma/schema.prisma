@@ -111,7 +111,7 @@ model GoogleReview {
 model GoogleSetting {
   id           Int      @id @default(autoincrement())
   placeId      String?
-  placeName    String?  @default("Bluury Ajans")
+  placeName    String?  @default("Blurry Ajans")
   overallRating Float   @default(5.0)
   totalReviews Int      @default(38)
   googleMapsUrl String? @db.Text

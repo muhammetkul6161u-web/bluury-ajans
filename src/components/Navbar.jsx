@@ -62,7 +62,7 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* LOGO: Bluury (logo) Ajans — Font: Playfair Display */}
+          {/* LOGO: Blurry (logo) Ajans — Font: Playfair Display */}
           <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 w-max md:w-1/3 flex justify-center items-center">
             <Link to="/" className="flex items-center justify-center gap-1.5 md:gap-2.5 no-underline group font-heading">
               <span
@@ -74,7 +74,7 @@ const Navbar = () => {
               </span>
               <img
                 src="/Navbar/Navbar.webp"
-                alt="Bluury Ajans Profesyonel Fotoğrafçılık Logosu"
+                alt="Blurry Ajans Profesyonel Fotoğrafçılık Logosu"
                 width="80"
                 height="80"
                 className={`w-auto object-contain transition-all duration-500 ${

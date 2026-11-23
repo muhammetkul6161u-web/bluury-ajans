@@ -92,7 +92,7 @@ const AdminDashboard = () => {
             </div>
             <div>
               <h1 className="text-lg font-heading tracking-wide text-white flex items-center gap-1.5 font-bold">
-                BLUURY <span className="text-[#C8A45A] font-light">ADMIN</span>
+                BLURRY <span className="text-[#C8A45A] font-light">ADMIN</span>
               </h1>
               <p className="text-[10px] text-gray-400 uppercase tracking-widest font-mono">
                 FOTOĞRAF & VİDEO
@@ -204,7 +204,7 @@ const AdminDashboard = () => {
                 B
               </div>
               <span className="text-xs font-bold text-white hidden md:inline">
-                Bluury Admin
+                Blurry Admin
               </span>
             </div>
 

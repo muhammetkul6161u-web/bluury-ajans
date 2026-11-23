@@ -50,7 +50,7 @@ const SplashScreen = () => {
         {/* Logo Görseli (WebP formatına uyarlandı) */}
         <motion.img
           src="/splash/splash.webp"
-          alt="Bluury Logo"
+          alt="Blurry Logo"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}

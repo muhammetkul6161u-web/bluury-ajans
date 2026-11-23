@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { API_BASE_URL, getMediaUrl } from "@/config/api";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { toPrivacyEmbedUrl } from "@/lib/consent";
+import { fixBrand } from "@/lib/brand";
 
 const Hero = () => {
   const { hasConsent } = useConsent();
@@ -24,8 +25,8 @@ const Hero = () => {
           const rawUrl = data.mediaUrl || heroData.mediaUrl;
           const isVid = data.mediaType === 'video' || (rawUrl && /\.(mp4|webm|ogg|mov)/i.test(rawUrl));
           setHeroData({
-            title: data.title || heroData.title,
-            subtitle: data.subtitle || heroData.subtitle,
+            title: fixBrand(data.title) || heroData.title,
+            subtitle: fixBrand(data.subtitle) || heroData.subtitle,
             mediaUrl: rawUrl,
             mediaType: isVid ? 'video' : (data.mediaType || 'image'),
             isEmbed: data.isEmbed || false

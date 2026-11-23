@@ -50,7 +50,7 @@ const CerezPolitikasi = () => {
     <LegalLayout
       path="/cerez-politikasi"
       title="Çerez Politikası"
-      description="Bluury Ajans web sitesinde kullanılan çerezler, türleri, sağlayıcıları, süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz."
+      description="Blurry Ajans web sitesinde kullanılan çerezler, türleri, sağlayıcıları, süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz."
     >
       <p>
         Bu politika, {LEGAL.controller} tarafından işletilen {LEGAL.domain} sitesinde kullanılan

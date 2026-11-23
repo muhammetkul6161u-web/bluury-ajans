@@ -225,7 +225,7 @@ const Portfolio = () => {
                   {/* Görsel */}
                   <img
                     src={img.src}
-                    alt={`${activeCategory} Portfolyo Çekimi ${index + 1} - Bluury Ajans`}
+                    alt={`${activeCategory} Portfolyo Çekimi ${index + 1} - Blurry Ajans`}
                     className="w-full h-full object-cover pointer-events-none select-none"
                     loading="lazy"
                     decoding="async"

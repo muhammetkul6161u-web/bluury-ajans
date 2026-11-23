@@ -15,9 +15,9 @@ const Iletisim = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>İletişim & Randevu — Bluury Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)</title>
-        <meta name="description" content="Bluury Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın." />
-        <meta property="og:title" content="İletişim & Randevu — Bluury Ajans | Trabzon Fotoğrafçı" />
+        <title>İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)</title>
+        <meta name="description" content="Blurry Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın." />
+        <meta property="og:title" content="İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı" />
         <meta property="og:description" content="Trabzon'da profesyonel fotoğraf ve video çekimi randevusu alın. Adres: Gazipaşa, Yavuz Selim Blv. No:50 Ortahisar/Trabzon." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://blurryajans.com/iletisim" />

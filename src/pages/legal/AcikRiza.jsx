@@ -11,7 +11,7 @@ const AcikRiza = () => {
     <LegalLayout
       path="/acik-riza-metni"
       title="Açık Rıza Metni"
-      description="Bluury Ajans web sitesinde yalnızca açık rızanıza dayanan veri işleme faaliyetleri ve rızanızı nasıl verip geri alabileceğiniz."
+      description="Blurry Ajans web sitesinde yalnızca açık rızanıza dayanan veri işleme faaliyetleri ve rızanızı nasıl verip geri alabileceğiniz."
     >
       <p>
         Bu metin, <Link to="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</Link>'nden ayrı olarak, {LEGAL.controller}{" "}

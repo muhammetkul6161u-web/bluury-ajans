@@ -11,9 +11,9 @@ const Portfolyo = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Bluury Ajans</title>
-        <meta name="description" content="Bluury Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları." />
-        <meta property="og:title" content="Trabzon Fotoğraf Çekimi Portfolyosu — Bluury Ajans" />
+        <title>Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Blurry Ajans</title>
+        <meta name="description" content="Blurry Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları." />
+        <meta property="og:title" content="Trabzon Fotoğraf Çekimi Portfolyosu — Blurry Ajans" />
         <meta property="og:description" content="Trabzon düğün, dış çekim, moda, ürün ve reklam çekimlerimizden seçme kareler içeren portfolyomuzu inceleyin." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://blurryajans.com/portfolyo" />

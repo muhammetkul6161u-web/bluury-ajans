@@ -14,7 +14,7 @@ const NAV_NOSCRIPT = `
             <li><a href="/">Trabzon Fotoğrafçı — Ana Sayfa</a></li>
             <li><a href="/hizmetler">Trabzon Fotoğraf ve Video Çekimi Hizmetlerimiz</a></li>
             <li><a href="/portfolyo">Trabzon Düğün, Dış Çekim ve Reklam Portfolyosu</a></li>
-            <li><a href="/hakkimizda">Hakkımızda — Bluury Ajans Trabzon</a></li>
+            <li><a href="/hakkimizda">Hakkımızda — Blurry Ajans Trabzon</a></li>
             <li><a href="/iletisim">İletişim &amp; Çekim Randevusu (Ortahisar / Trabzon)</a></li>
           </ul>
         </nav>
@@ -31,16 +31,16 @@ const NAV_NOSCRIPT = `
 const ROUTES = [
   {
     route: "/",
-    title: "Trabzon Fotoğrafçı & Profesyonel Çekim — Bluury Ajans (Blurry Ajans)",
+    title: "Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans",
     description:
-      "Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Bluury Ajans (Blurry Ajans). Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi.",
+      "Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Blurry Ajans. Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi.",
     keywords:
-      "Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Bluury Ajans, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi, Boztepe dış çekim, Uzungöl dış çekim",
+      "Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi, Boztepe dış çekim, Uzungöl dış çekim",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Bluury Ajans (Blurry Ajans) — Trabzon Profesyonel Fotoğrafçı ve Fotoğraf &amp; Video Çekim Ajansı</h1>
-        <p>Trabzon Ortahisar Gazipaşa merkezli Bluury Ajans; düğün fotoğrafçılığı, gelin-damat dış çekim, nişan, söz, mezuniyet, moda, e-ticaret ürün fotoğrafçılığı, katalog ve kurumsal reklam prodüksiyonu alanlarında sinematik ve lüks çekim hizmetleri sunar.</p>
+        <h1>Blurry Ajans — Trabzon Profesyonel Fotoğrafçı ve Fotoğraf &amp; Video Çekim Ajansı</h1>
+        <p>Trabzon Ortahisar Gazipaşa merkezli Blurry Ajans; düğün fotoğrafçılığı, gelin-damat dış çekim, nişan, söz, mezuniyet, moda, e-ticaret ürün fotoğrafçılığı, katalog ve kurumsal reklam prodüksiyonu alanlarında sinematik ve lüks çekim hizmetleri sunar.</p>
         <h2>Trabzon Fotoğraf ve Video Çekimi Hizmetlerimiz</h2>
         <ul>
           <li><strong>Trabzon Düğün &amp; Nişan Fotoğrafçısı:</strong> Tam gün düğün hikayesi, save the date, nişan, kına ve sinematik düğün klibi çekimleri.</li>
@@ -55,7 +55,7 @@ const ROUTES = [
   },
   {
     route: "/hizmetler",
-    title: "Trabzon Fotoğraf Çekimi Hizmetleri — Düğün, Dış Çekim, Ürün & Reklam | Bluury Ajans",
+    title: "Trabzon Fotoğraf Çekimi Hizmetleri — Düğün, Dış Çekim, Ürün & Reklam | Blurry Ajans",
     description:
       "Trabzon'da profesyonel fotoğraf ve video çekimi hizmetlerimiz: Düğün fotoğrafçılığı, dış mekan çekimi, nişan, ürün, katalog, kurumsal reklam ve after party çekimleri.",
     keywords:
@@ -93,7 +93,7 @@ const ROUTES = [
     },
     noscriptHtml: `
       <main>
-        <h1>Trabzon Fotoğraf Çekimi ve Video Prodüksiyon Hizmetlerimiz — Bluury Ajans</h1>
+        <h1>Trabzon Fotoğraf Çekimi ve Video Prodüksiyon Hizmetlerimiz — Blurry Ajans</h1>
         <p>Trabzon'da bireysel ve kurumsal tüm fotoğrafçılık ihtiyaçlarınız için en güncel Sony Alpha ekipmanlar, profesyonel ışık sistemleri ve yaratıcı post-prodüksiyon ekibimizle hizmet veriyoruz.</p>
         <h2>1. Trabzon Düğün ve Nişan Çekimi</h2>
         <p>En özel gününüzün heyecanını, zarafetini ve tüm duygusal anlarını lüks ve sinematik karelerle ölümsüzleştiriyoruz. Düğün hikayesi, gelin alma, kuaför hazırlık, save the date ve panoramik albüm çekimleri.</p>
@@ -110,15 +110,15 @@ const ROUTES = [
   },
   {
     route: "/portfolyo",
-    title: "Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Bluury Ajans",
+    title: "Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Blurry Ajans",
     description:
-      "Bluury Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları.",
+      "Blurry Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları.",
     keywords:
-      "Trabzon fotoğraf portfolyosu, Trabzon düğün fotoğrafları, Trabzon dış çekim örnekleri, Bluury Ajans portfolyo, Trabzon reklam çekimi referanslar",
+      "Trabzon fotoğraf portfolyosu, Trabzon düğün fotoğrafları, Trabzon dış çekim örnekleri, Blurry Ajans portfolyo, Trabzon reklam çekimi referanslar",
     ogImage: `${BASE_URL}/Portfoy/Dugun/dugun1.webp`,
     noscriptHtml: `
       <main>
-        <h1>Bluury Ajans Portfolyo — Trabzon Düğün, Dış Çekim ve Reklam Fotoğraf Galerisi</h1>
+        <h1>Blurry Ajans Portfolyo — Trabzon Düğün, Dış Çekim ve Reklam Fotoğraf Galerisi</h1>
         <p>Trabzon ve Karadeniz genelinde gerçekleştirdiğimiz düğün fotoğrafçılığı, doğa ve dış mekan çekimleri, moda, ürün ve kurumsal reklam projelerimizden seçme eserlerimizi inceleyin.</p>
         <h2>Portfolyo Kategorilerimiz</h2>
         <ul>
@@ -133,16 +133,16 @@ const ROUTES = [
   },
   {
     route: "/hakkimizda",
-    title: "Hakkımızda — Bluury Ajans | Trabzon Fotoğrafçılık ve Prodüksiyon Ajansı",
+    title: "Hakkımızda — Blurry Ajans | Trabzon Fotoğrafçılık ve Prodüksiyon Ajansı",
     description:
-      "Bluury Ajans (Blurry Ajans) hikâyesini keşfedin. Trabzon Ortahisar merkezli modern ve lüks fotoğrafçılık stüdyomuzda düğün, dış çekim, ürün ve kurumsal reklam prodüksiyonu.",
+      "Blurry Ajans hikâyesini keşfedin. Trabzon Ortahisar merkezli modern ve lüks fotoğrafçılık stüdyomuzda düğün, dış çekim, ürün ve kurumsal reklam prodüksiyonu.",
     keywords:
-      "Bluury Ajans kimdir, Blurry Ajans Trabzon, Trabzon fotoğraf ajansı, Trabzon fotoğraf stüdyosu, Trabzon prodüksiyon ajansı",
+      "Blurry Ajans kimdir, Blurry Ajans Trabzon, Trabzon fotoğraf ajansı, Trabzon fotoğraf stüdyosu, Trabzon prodüksiyon ajansı",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Hakkımızda — Bluury Ajans (Blurry Ajans) Trabzon Fotoğrafçılık Stüdyosu</h1>
-        <p>Bluury Ajans, Trabzon'un kalbinde (Ortahisar / Gazipaşa) doğan bir fotoğrafçılık ve görsel sanat tutkusunun hikâyesidir. Profesyonel ekibimiz ve modern stüdyomuzla Trabzon başta olmak üzere tüm Karadeniz bölgesinde hizmet veriyoruz.</p>
+        <h1>Hakkımızda — Blurry Ajans Trabzon Fotoğrafçılık Stüdyosu</h1>
+        <p>Blurry Ajans, Trabzon'un kalbinde (Ortahisar / Gazipaşa) doğan bir fotoğrafçılık ve görsel sanat tutkusunun hikâyesidir. Profesyonel ekibimiz ve modern stüdyomuzla Trabzon başta olmak üzere tüm Karadeniz bölgesinde hizmet veriyoruz.</p>
         <h2>Vizyonumuz ve Değerlerimiz</h2>
         <ul>
           <li><strong>Yaratıcı Vizyon:</strong> Her projede benzersiz bir bakış açısı sunarak hikâyenizi en etkileyici görsel dille anlatıyoruz.</li>
@@ -155,15 +155,15 @@ const ROUTES = [
   },
   {
     route: "/iletisim",
-    title: "İletişim & Randevu — Bluury Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)",
+    title: "İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)",
     description:
-      "Bluury Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın.",
+      "Blurry Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın.",
     keywords:
-      "Bluury Ajans iletişim, Trabzon fotoğrafçı telefon, Trabzon fotoğraf stüdyosu adres, Ortahisar fotoğrafçı, Trabzon çekim randevusu",
+      "Blurry Ajans iletişim, Trabzon fotoğrafçı telefon, Trabzon fotoğraf stüdyosu adres, Ortahisar fotoğrafçı, Trabzon çekim randevusu",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>İletişim ve Çekim Randevusu — Bluury Ajans Trabzon</h1>
+        <h1>İletişim ve Çekim Randevusu — Blurry Ajans Trabzon</h1>
         <p>Trabzon'da düğün, nişan, dış çekim, mezuniyet, ürün, katalog ve reklam çekimi randevusu veya fiyat teklifi almak için bizimle hemen iletişime geçin.</p>
         <h2>İletişim Bilgilerimiz</h2>
         <ul>
@@ -178,66 +178,66 @@ const ROUTES = [
   },
   {
     route: "/kvkk-aydinlatma-metni",
-    title: "KVKK Aydınlatma Metni — Bluury Ajans",
+    title: "KVKK Aydınlatma Metni — Blurry Ajans",
     description:
-      "Bluury Ajans web sitesi üzerinden işlenen kişisel veriler hakkında 6698 sayılı KVKK m.10 kapsamında aydınlatma metni.",
+      "Blurry Ajans web sitesi üzerinden işlenen kişisel veriler hakkında 6698 sayılı KVKK m.10 kapsamında aydınlatma metni.",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>KVKK Aydınlatma Metni — Bluury Ajans</h1>
-        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 kapsamında veri sorumlusu Bluury Ajans (Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon) tarafından web sitesi ziyaretçileri ve iletişim formu kullanıcıları için hazırlanan aydınlatma metnidir.</p>
+        <h1>KVKK Aydınlatma Metni — Blurry Ajans</h1>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 kapsamında veri sorumlusu Blurry Ajans (Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon) tarafından web sitesi ziyaretçileri ve iletişim formu kullanıcıları için hazırlanan aydınlatma metnidir.</p>
         ${NAV_NOSCRIPT}
       </main>`,
   },
   {
     route: "/acik-riza-metni",
-    title: "Açık Rıza Metni — Bluury Ajans",
+    title: "Açık Rıza Metni — Blurry Ajans",
     description:
-      "Bluury Ajans web sitesinde yalnızca açık rızanıza dayanan veri işleme faaliyetleri ve rızanızı nasıl verip geri alabileceğiniz.",
+      "Blurry Ajans web sitesinde yalnızca açık rızanıza dayanan veri işleme faaliyetleri ve rızanızı nasıl verip geri alabileceğiniz.",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Açık Rıza Metni — Bluury Ajans</h1>
-        <p>Bluury Ajans web sitesinde açık rızanıza dayanan 3. taraf işlevsel içerikler (Google Haritalar ve gömülü videolar) ile rıza yönetimi ve geri alma haklarınız hakkında bilgilendirme metnidir.</p>
+        <h1>Açık Rıza Metni — Blurry Ajans</h1>
+        <p>Blurry Ajans web sitesinde açık rızanıza dayanan 3. taraf işlevsel içerikler (Google Haritalar ve gömülü videolar) ile rıza yönetimi ve geri alma haklarınız hakkında bilgilendirme metnidir.</p>
         ${NAV_NOSCRIPT}
       </main>`,
   },
   {
     route: "/cerez-politikasi",
-    title: "Çerez Politikası — Bluury Ajans",
+    title: "Çerez Politikası — Blurry Ajans",
     description:
-      "Bluury Ajans web sitesinde kullanılan çerezler, türleri, sağlayıcıları, süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz.",
+      "Blurry Ajans web sitesinde kullanılan çerezler, türleri, sağlayıcıları, süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz.",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Çerez Politikası — Bluury Ajans</h1>
+        <h1>Çerez Politikası — Blurry Ajans</h1>
         <p>blurryajans.com web sitesinde kullanılan zorunlu ve isteğe bağlı işlevsel çerezlerin envanteri, kullanım amaçları, saklama süreleri ve çerez tercihlerinizi yönetme yöntemleri.</p>
         ${NAV_NOSCRIPT}
       </main>`,
   },
   {
     route: "/gizlilik-politikasi",
-    title: "Gizlilik Politikası — Bluury Ajans",
+    title: "Gizlilik Politikası — Blurry Ajans",
     description:
-      "Bluury Ajans web sitesinin kişisel verilerin gizliliği ve güvenliğine ilişkin genel yaklaşımı ve güvenlik önlemleri.",
+      "Blurry Ajans web sitesinin kişisel verilerin gizliliği ve güvenliğine ilişkin genel yaklaşımı ve güvenlik önlemleri.",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Gizlilik Politikası — Bluury Ajans</h1>
-        <p>Bluury Ajans olarak ziyaretçilerimizin kişisel verilerinin gizliliğini ve güvenliğini korumak amacıyla uyguladığımız temel ilkeler, HTTPS şifreleme, veri minimizasyonu ve güvenlik tedbirleri.</p>
+        <h1>Gizlilik Politikası — Blurry Ajans</h1>
+        <p>Blurry Ajans olarak ziyaretçilerimizin kişisel verilerinin gizliliğini ve güvenliğini korumak amacıyla uyguladığımız temel ilkeler, HTTPS şifreleme, veri minimizasyonu ve güvenlik tedbirleri.</p>
         ${NAV_NOSCRIPT}
       </main>`,
   },
   {
     route: "/kunye",
-    title: "Künye — Bluury Ajans | Hizmet Sağlayıcı Bilgileri",
+    title: "Künye — Blurry Ajans | Hizmet Sağlayıcı Bilgileri",
     description:
-      "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında Bluury Ajans hizmet sağlayıcı ve iletişim bilgileri.",
+      "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında Blurry Ajans hizmet sağlayıcı ve iletişim bilgileri.",
     ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
     noscriptHtml: `
       <main>
-        <h1>Künye — Bluury Ajans Hizmet Sağlayıcı Bilgileri</h1>
-        <p>Hizmet Sağlayıcı: Bluury Ajans | Adres: Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon | Telefon: 0536 496 56 98 | E-posta: info@blurryajans.com | Yer Sağlayıcı: Hostinger.</p>
+        <h1>Künye — Blurry Ajans Hizmet Sağlayıcı Bilgileri</h1>
+        <p>Hizmet Sağlayıcı: Blurry Ajans | Adres: Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon | Telefon: 0536 496 56 98 | E-posta: info@blurryajans.com | Yer Sağlayıcı: Hostinger.</p>
         ${NAV_NOSCRIPT}
       </main>`,
   },

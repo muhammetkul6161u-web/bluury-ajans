@@ -48,7 +48,7 @@ app.use('/api', apiRoutes);
 
 // Test Endpoint
 app.get('/', (req, res) => {
-  res.send('Bluury Ajans API çalışıyor...');
+  res.send('Blurry Ajans API çalışıyor...');
 });
 
 // İletişim formu mesajlarını saklama süresi dolunca sil (KVKK m.7). Gün sayısı .env'de MESSAGE_RETENTION_DAYS ile verilir;
