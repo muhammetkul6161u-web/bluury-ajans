@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import Contact from "@/components/Contact";
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
@@ -14,16 +14,7 @@ const Iletisim = () => {
 
   return (
     <PageTransition>
-      <Helmet>
-        <title>İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)</title>
-        <meta name="description" content="Blurry Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın." />
-        <meta property="og:title" content="İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı" />
-        <meta property="og:description" content="Trabzon'da profesyonel fotoğraf ve video çekimi randevusu alın. Adres: Gazipaşa, Yavuz Selim Blv. No:50 Ortahisar/Trabzon." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://blurryajans.com/iletisim" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://blurryajans.com/iletisim" />
-      </Helmet>
+      <Seo path="/iletisim" />
 
       <div className="relative z-10 bg-[#D6D6D6] overflow-hidden">
         {/* Lüks Arka Plan Tasarımı */}
@@ -43,9 +34,8 @@ const Iletisim = () => {
                 Acil talepleriniz için bizi doğrudan WhatsApp üzerinden arayabilir veya mesaj atabilirsiniz.
               </p>
               <button onClick={openWhatsApp}
-                aria-label="WhatsApp ile bizimle hemen iletişime geçin"
                 className="inline-flex items-center gap-3 px-8 py-3.5 min-h-[48px] rounded-full text-[#1A1A1A] font-bold bg-[#C8A45A] hover:bg-[#D4B76A] hover:scale-105 transition-all duration-500 shadow-[0_10px_20px_rgba(200,164,90,0.3)] uppercase tracking-widest font-semibold border-none cursor-pointer">
-                <MessageCircle size={18} /> WhatsApp ile İletişime Geçin
+                <MessageCircle size={18} aria-hidden="true" /> WhatsApp ile İletişime Geçin
               </button>
             </motion.div>
           </div>

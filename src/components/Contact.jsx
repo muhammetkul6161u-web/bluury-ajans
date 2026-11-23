@@ -32,6 +32,8 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  // Ekran okuyucular ve görsel geri bildirim için form durumu (aria-live)
+  const [status, setStatus] = useState({ type: null, text: "" });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -41,6 +43,7 @@ const Contact = () => {
     e.preventDefault();
     if (isSending) return;
     setIsSending(true);
+    setStatus({ type: null, text: "" });
     try {
       const res = await fetch(`${API_BASE_URL}/api/messages`, {
         method: 'POST',
@@ -60,7 +63,9 @@ const Contact = () => {
           duration: 4000,
         });
         setFormData({ name: '', email: '', message: '', website: '' });
+        setStatus({ type: "success", text: "Mesajınız iletildi. En kısa sürede sizinle iletişime geçeceğiz." });
       } else {
+        setStatus({ type: "error", text: "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya WhatsApp'tan yazın." });
         toast({
           title: "Mesaj Gönderilemedi",
           description: "Lütfen daha sonra tekrar deneyiniz veya WhatsApp'tan yazınız.",
@@ -69,6 +74,7 @@ const Contact = () => {
         });
       }
     } catch (err) {
+      setStatus({ type: "error", text: "Bağlantı hatası oluştu. Lütfen tekrar deneyin veya WhatsApp'tan yazın." });
       toast({
         title: "Mesaj Gönderilemedi",
         description: "Bağlantı hatası oluştu. Lütfen tekrar deneyiniz veya WhatsApp'tan yazınız.",
@@ -116,7 +122,7 @@ const Contact = () => {
 
               {[
                 { icon: MapPin, title: "Adres", info: "Gazipaşa, Yavuz Selim Blv. No:50\nKat:3 No:16, Trabzon" },
-                { icon: Phone, title: "Telefon", info: "0536 496 56 98", link: "tel:05364965698" },
+                { icon: Phone, title: "Telefon", info: "0536 496 56 98", link: "tel:+905364965698" },
                 { icon: Mail, title: "E-Posta", info: "info@blurryajans.com" },
                 { icon: Clock, title: "Çalışma Saatleri", info: "Pazartesi - Cumartesi: 10:00 - 19:00" },
               ].map((item, i) => (
@@ -137,8 +143,8 @@ const Contact = () => {
               
               {/* WhatsApp Butonu — Ana Sayfayla Uyumlu Altın Buton */}
               <button onClick={openWhatsApp}
-                className="w-full mt-4 py-3.5 min-h-[48px] rounded-full text-white bg-[#C8A45A] hover:bg-[#D4B76A] hover:scale-[1.02] active:scale-95 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer border-none font-bold text-sm tracking-widest uppercase shadow-[0_10px_20px_rgba(200,164,90,0.25)]">
-                <MessageCircle size={18} /> WhatsApp ile İletişime Geçin
+                className="w-full mt-4 py-3.5 min-h-[48px] rounded-full text-[#1A1A1A] bg-[#C8A45A] hover:bg-[#D4B76A] hover:scale-[1.02] active:scale-95 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer border-none font-bold text-sm tracking-widest uppercase shadow-[0_10px_20px_rgba(200,164,90,0.25)]">
+                <MessageCircle size={18} aria-hidden="true" /> WhatsApp ile İletişime Geçin
               </button>
             </div>
 
@@ -179,7 +185,7 @@ const Contact = () => {
             <h2 className="font-heading text-fluid-h3 text-[#8A6D2E] mb-8 font-bold text-center md:text-left">
               Size Ulaşalım
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-6 flex-grow flex flex-col">
+            <form onSubmit={handleSubmit} className="space-y-6 flex-grow flex flex-col" aria-describedby="form-kvkk-notu" noValidate={false}>
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-bold text-black mb-2 tracking-wider uppercase">Adınız Soyadınız</label>
                 <input type="text" id="contact-name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} autoComplete="name"
@@ -207,16 +213,21 @@ const Contact = () => {
               </div>
 
               {/* KVKK aydınlatma bildirimi (aydınlatma için onay kutusu kullanılmaz) */}
-              <p className="text-xs text-[#555555] font-medium leading-relaxed select-text">
+              <p id="form-kvkk-notu" className="text-xs text-[#555555] font-medium leading-relaxed select-text">
                 Kişisel verileriniz{" "}
                 <Link to="/kvkk-aydinlatma-metni" className="text-[#8A6D2E] underline underline-offset-2 hover:text-[#C8A45A]">KVKK Aydınlatma Metni</Link>{" "}
                 kapsamında işlenmektedir.
               </p>
 
+              {/* Form durumu: ekranda ve ekran okuyucularda duyurulur */}
+              <p role="status" aria-live="polite" className={`text-sm font-semibold min-h-[1.25rem] ${status.type === "error" ? "text-[#B42318]" : "text-[#2E7D32]"}`}>
+                {status.text}
+              </p>
+
               {/* Gönder Butonu — Ana Sayfayla Uyumlu Altın Buton */}
               <button type="submit" disabled={isSending}
-                className="w-full py-4 min-h-[48px] rounded-full text-white bg-[#C8A45A] hover:bg-[#D4B76A] hover:scale-[1.02] active:scale-95 transition-all duration-500 flex items-center justify-center gap-2 mt-auto cursor-pointer disabled:opacity-60 disabled:cursor-wait border-none font-bold text-sm tracking-widest uppercase shadow-[0_10px_20px_rgba(200,164,90,0.25)]">
-                <Send size={16} /> {isSending ? 'Gönderiliyor…' : 'Gönder'}
+                className="w-full py-4 min-h-[48px] rounded-full text-[#1A1A1A] bg-[#C8A45A] hover:bg-[#D4B76A] hover:scale-[1.02] active:scale-95 transition-all duration-500 flex items-center justify-center gap-2 mt-auto cursor-pointer disabled:opacity-60 disabled:cursor-wait border-none font-bold text-sm tracking-widest uppercase shadow-[0_10px_20px_rgba(200,164,90,0.25)]">
+                <Send size={16} aria-hidden="true" /> {isSending ? 'Gönderiliyor…' : 'Gönder'}
               </button>
             </form>
           </motion.div>
@@ -229,9 +240,9 @@ const Contact = () => {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 md:p-10"
             onClick={() => setIsMapOpen(false)}>
-            <button onClick={() => setIsMapOpen(false)}
-              className="absolute top-6 right-6 text-white/50 hover:text-white p-2 transition-all z-50 bg-transparent border-none cursor-pointer">
-              <X size={28} />
+            <button onClick={() => setIsMapOpen(false)} aria-label="Haritayı kapat"
+              className="absolute top-6 right-6 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/50 hover:text-white p-2 transition-all z-50 bg-transparent border-none cursor-pointer">
+              <X size={28} aria-hidden="true" />
             </button>
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
               className="w-full h-full max-w-6xl rounded-2xl overflow-hidden bg-white shadow-[0_10px_50px_rgba(0,0,0,0.3)] border border-[#C8A45A]/35" onClick={(e) => e.stopPropagation()}>

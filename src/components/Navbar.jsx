@@ -100,13 +100,13 @@ const Navbar = () => {
 
           {/* LOGO: Blurry (logo) Ajans */}
           <div className="lg:w-1/3 flex justify-start lg:justify-center items-center min-w-0">
-            <Link to="/" aria-label="Blurry Ajans — Ana Sayfa"
+            <Link to="/"
               className={`flex items-center justify-center gap-1.5 lg:gap-2.5 no-underline group font-heading min-h-[44px] ${
                 overVideo ? "drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]" : ""
               }`}>
               <span className="text-fluid-logo text-[#C8A45A] group-hover:text-[#D4B76A] tracking-[0.08em] transition-colors duration-500">
                 Blurry
-              </span>
+              </span>{" "}
               <img
                 src="/Navbar/logo-160.webp"
                 srcSet="/Navbar/logo-80.webp 80w, /Navbar/logo-160.webp 160w, /Navbar/logo-240.webp 240w"
@@ -125,6 +125,7 @@ const Navbar = () => {
               >
                 Ajans
               </span>
+              <span className="sr-only"> — Ana Sayfa</span>
             </Link>
           </div>
 
