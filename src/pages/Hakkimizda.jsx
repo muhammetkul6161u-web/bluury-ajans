@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import About from "@/components/About";
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
@@ -17,16 +17,7 @@ const Hakkimizda = () => {
 
   return (
     <PageTransition>
-      <Helmet>
-        <title>Hakkımızda — Blurry Ajans | Trabzon Fotoğrafçılık ve Prodüksiyon Ajansı</title>
-        <meta name="description" content="Blurry Ajans hikâyesini keşfedin. Trabzon Ortahisar merkezli modern ve lüks fotoğrafçılık stüdyomuzda düğün, dış çekim, ürün ve kurumsal reklam prodüksiyonu." />
-        <meta property="og:title" content="Hakkımızda — Blurry Ajans | Trabzon Fotoğrafçılık Ajansı" />
-        <meta property="og:description" content="Blurry Ajans'ın hikâyesini keşfedin. Trabzon merkezli profesyonel fotoğrafçılık ve video çekim stüdyosu." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://blurryajans.com/hakkimizda" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://blurryajans.com/hakkimizda" />
-      </Helmet>
+      <Seo path="/hakkimizda" />
 
       <div className="relative z-10 bg-[#D6D6D6] overflow-hidden">
         {/* Lüks Arka Plan Tasarımı */}

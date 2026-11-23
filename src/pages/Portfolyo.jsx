@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import Portfolio from "@/components/Portfolio";
 import Testimonials from "@/components/Testimonials";
 import PageTransition from "@/components/PageTransition";
@@ -10,16 +10,7 @@ import LightCameraBackground from "@/components/LightCameraBackground";
 const Portfolyo = () => {
   return (
     <PageTransition>
-      <Helmet>
-        <title>Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Blurry Ajans</title>
-        <meta name="description" content="Blurry Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları." />
-        <meta property="og:title" content="Trabzon Fotoğraf Çekimi Portfolyosu — Blurry Ajans" />
-        <meta property="og:description" content="Trabzon düğün, dış çekim, moda, ürün ve reklam çekimlerimizden seçme kareler içeren portfolyomuzu inceleyin." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://blurryajans.com/portfolyo" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://blurryajans.com/portfolyo" />
-      </Helmet>
+      <Seo path="/portfolyo" />
 
       <div className="relative z-10 bg-[#D6D6D6] overflow-hidden">
         {/* Lüks Arka Plan Tasarımı */}

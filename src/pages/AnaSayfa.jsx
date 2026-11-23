@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
@@ -37,18 +37,21 @@ const portfolioItems = [
   {
     images: ["/ana-sayfa/dis-cekim-1.webp", "/ana-sayfa/dis-cekim-2.webp", "/ana-sayfa/dis-cekim-3.webp", "/ana-sayfa/dis-cekim-4.webp"],
     title: "Dış Çekim",
+    slug: "dis-cekim",
     subtitle: "Doğa & Portre Çekimi",
     desc: "Trabzon'un eşsiz doğasında, altın saat ışığıyla buluşan profesyonel dış mekan çekimleri. Her karede doğallık ve estetik bir arada.",
   },
   {
     images: ["/ana-sayfa/dugun-cekim-1.webp", "/ana-sayfa/dugun-cekim-2.webp", "/ana-sayfa/dugun-cekim-3.webp", "/ana-sayfa/dugun-cekim-4.webp"],
     title: "Düğün Çekimi",
+    slug: "dugun",
     subtitle: "Düğün & Nişan Fotoğrafçılığı",
     desc: "En özel gününüzü sinematik bir bakış açısıyla ölümsüzleştiriyoruz. Duygu dolu, zarif ve unutulmaz kareler.",
   },
   {
     images: ["/ana-sayfa/reklam-cekim-1.webp", "/ana-sayfa/reklam-cekim-2.webp", "/ana-sayfa/reklam-cekim-3.webp", "/ana-sayfa/reklam-cekim-4.webp"],
     title: "Reklam Çekimi",
+    slug: "reklam",
     subtitle: "Kurumsal & Ürün Fotoğrafçılığı",
     desc: "Markanızın hikayesini güçlü görseller ile anlatıyoruz. Ürün, katalog ve kampanya çekimlerinde profesyonel dokunuş.",
   },
@@ -131,9 +134,12 @@ const AnaSayfa = () => {
   };
 
   // Focus / Blur effect based on center position
+  // Yalnızca şerit ekrandayken çalışır; hareket azaltma tercihinde hiç çalışmaz (TBT/pil tasarrufu)
   useEffect(() => {
     let animationFrameId;
+    let running = false;
     const cards = document.querySelectorAll('.insta-focus-card');
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     
     const updateFocus = () => {
       if (!scrollRef.current) return;
@@ -171,25 +177,20 @@ const AnaSayfa = () => {
         card.style.opacity = opacity;
       });
 
-      animationFrameId = requestAnimationFrame(updateFocus);
+      if (running) animationFrameId = requestAnimationFrame(updateFocus);
     };
 
-    updateFocus();
-    return () => cancelAnimationFrame(animationFrameId);
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) { running = true; updateFocus(); }
+      else if (!entry.isIntersecting) { running = false; cancelAnimationFrame(animationFrameId); }
+    });
+    if (scrollRef.current) io.observe(scrollRef.current);
+    return () => { io.disconnect(); running = false; cancelAnimationFrame(animationFrameId); };
   }, []);
 
   return (
     <PageTransition>
-      <Helmet>
-        <title>Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans</title>
-        <meta name="description" content="Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Blurry Ajans. Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi." />
-        <meta name="keywords" content="Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi" />
-        <meta property="og:title" content="Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans" />
-        <meta property="og:description" content="Trabzon merkezli modern ve lüks fotoğrafçılık ajansı. Düğün, nişan, dış çekim, moda, reklam ve ürün fotoğrafçılığı." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://blurryajans.com/" />
-        <link rel="canonical" href="https://blurryajans.com/" />
-      </Helmet>
+      <Seo path="/" />
 
       {/* Hero section + Overlapping Image Wrapper */}
       <div className="relative">
@@ -304,10 +305,10 @@ const AnaSayfa = () => {
                     </p>
                     <div className="pt-2">
                       <Link
-                        to="/portfolyo"
+                        to={`/portfolyo#${item.slug}`}
                         className="px-8 py-3.5 min-h-[48px] inline-flex items-center justify-center border border-[#C8A45A]/60 rounded-full text-[#8A6D2E] text-fluid-btn font-semibold tracking-widest uppercase hover:bg-[#C8A45A]/10 hover:border-[#C8A45A]/70 transition-all duration-500 no-underline active:scale-95"
                       >
-                        Detayları Gör
+                        Detayları Gör<span className="sr-only">: {item.title} örnekleri</span>
                       </Link>
                     </div>
                   </div>
@@ -516,10 +517,16 @@ const AnaSayfa = () => {
             >
               {FILM_IMAGES.map((src, index) => {
                 const meta = SHOOT_META[index % SHOOT_META.length];
+                // Sonsuz döngü için çoğaltılan kopyalar klavye/ekran okuyucudan gizlenir
+                const isCopy = index >= INSTA_IMAGES.length;
                 return (
                   <div
                     key={index}
                     onClick={() => openModal(src)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(src); } }}
+                    role="button"
+                    tabIndex={isCopy ? -1 : 0}
+                    aria-hidden={isCopy ? "true" : undefined}
                     className="insta-focus-card relative w-[260px] md:w-[420px] h-[340px] md:h-[500px] flex-shrink-0 bg-[#FAFAF8] rounded-[2rem] border border-black/5 shadow-[0_4px_30px_rgba(0,0,0,0.05)] group/item p-4 md:p-5 flex flex-col cursor-pointer transition-all duration-500 will-change-transform"
                     // Hover states defined cleanly to override JS inline styles
                     onMouseEnter={(e) => {
@@ -552,7 +559,7 @@ const AnaSayfa = () => {
                     <div className="relative flex-grow rounded-2xl overflow-hidden bg-black">
                       <img
                         {...responsiveImg(src, "(min-width: 768px) 420px, 260px")}
-                        alt={`Instagram Çekim Portfolyosu ${index + 1} - Blurry Ajans`}
+                        alt={`Instagram çekimi ${(index % INSTA_IMAGES.length) + 1} - Blurry Ajans (büyütmek için dokunun)`}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-1000 group-hover/item:scale-110"
@@ -574,10 +581,10 @@ const AnaSayfa = () => {
               href="https://www.instagram.com/blurry_ajans"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram hesabımızı takip edin"
+              aria-label="Instagram'da takip et (yeni sekmede açılır)"
               className="group inline-flex items-center gap-3 px-8 md:px-10 py-4 min-h-[52px] bg-[#C8A45A] border-2 border-white rounded-full text-black text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-[#D4B76A] hover:scale-105 active:scale-95 transition-all duration-500 no-underline shadow-lg hover:shadow-xl cursor-pointer"
             >
-              <Instagram size={18} className="text-black group-hover:rotate-6 transition-transform duration-500" />
+              <Instagram size={18} aria-hidden="true" className="text-black group-hover:rotate-6 transition-transform duration-500" />
               Takip Et
             </a>
           </div>
@@ -603,7 +610,6 @@ const AnaSayfa = () => {
             </p>
             <button 
               onClick={() => window.open("https://wa.me/905364965698", "_blank", "noopener,noreferrer")}
-              aria-label="WhatsApp üzerinden çekimi planlamak için iletişime geçin"
               className="group inline-flex items-center gap-3 px-8 md:px-10 py-4 min-h-[52px] bg-[#C8A45A] border-2 border-white rounded-full text-black text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-[#D4B76A] hover:scale-105 active:scale-95 transition-all duration-500 no-underline shadow-lg hover:shadow-xl cursor-pointer"
             >
               WhatsApp ile İletişime Geç

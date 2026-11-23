@@ -87,9 +87,9 @@ const Services = () => {
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 pb-6 md:pb-8 flex flex-col items-center justify-end z-10 text-center min-h-[150px] bg-gradient-to-t from-black via-black/90 to-transparent">
-                <h3 className="font-heading text-xl md:text-2xl mb-2 text-[#C8A45A] group-hover:scale-105 transition-all duration-500 tracking-wide">
+                <h2 className="font-heading text-xl md:text-2xl mb-2 text-[#C8A45A] group-hover:scale-105 transition-all duration-500 tracking-wide">
                   {service.title}
-                </h3>
+                </h2>
 
                 {/* 💫 Akıcı Yükseklik Geçişli Açıklama Alanı — Mobilde her zaman açık, masastünde hover ile */}
                 <div className="overflow-hidden max-h-[180px] md:max-h-0 md:group-hover:max-h-[180px] transition-all duration-700 ease-in-out opacity-100 md:opacity-0 md:group-hover:opacity-100">

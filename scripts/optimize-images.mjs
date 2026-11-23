@@ -78,6 +78,28 @@ for (const [src, dst, w] of FIXED) {
   console.log(`✓ ${dst} (${w}px)`);
 }
 
+// Paylaşım (Open Graph) görselleri: 1200×630 JPEG, alt kısma koyu gradyan + logo
+const OG = [
+  ["video/hero/hero-720.v1.poster.webp", "og/og-ana-sayfa.jpg", "attention"],
+  ["hizmet-gorselleri/dugun-hz.webp", "og/og-hizmetler.jpg", "attention"],
+  ["Portfoy/Dis/dis1.webp", "og/og-portfolyo.jpg", "attention"],
+];
+const logoBuf = await sharp(path.join(PUBLIC, "Navbar/Navbar.webp")).resize({ height: 150 }).png().toBuffer();
+const shade = Buffer.from(
+  `<svg width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>`
+);
+for (const [src, dst, position] of OG) {
+  const abs = path.join(PUBLIC, src);
+  if (!fs.existsSync(abs)) { console.warn(`! OG kaynağı yok: ${src}`); continue; }
+  fs.mkdirSync(path.join(PUBLIC, "og"), { recursive: true });
+  await sharp(fs.readFileSync(abs))
+    .resize(1200, 630, { fit: "cover", position })
+    .composite([{ input: shade }, { input: logoBuf, gravity: "south", top: 450, left: 500 }])
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile(path.join(PUBLIC, dst));
+  console.log(`✓ ${dst} (1200×630)`);
+}
+
 fs.mkdirSync(path.dirname(MANIFEST), { recursive: true });
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + "\n");
 console.log(`Manifest: ${Object.keys(manifest).length} görsel → ${path.relative(ROOT, MANIFEST)}`);

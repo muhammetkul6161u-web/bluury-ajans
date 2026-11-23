@@ -1,12 +1,24 @@
+/**
+ * Build sonrası statik SEO ön-derlemesi (JS çalışmadan dönen HTML için)
+ * ---------------------------------------------------------------------
+ * - Her rota için dist/<rota>/index.html: kendi title, description, canonical, og:*, twitter:*,
+ *   BreadcrumbList ve (varsa) FAQPage JSON-LD'si ve noscript içeriği.
+ * - dist/404.html: nginx'in gerçek 404 durum koduyla döndürdüğü sayfa (noindex, canonical yok).
+ * - dist/sitemap.xml: lastmod = build tarihi; 404 ve admin rotaları hariç.
+ * - Ana sayfada hero posteri için preload (video manifestinden).
+ * Meta verisinin tek kaynağı: src/seo/pages.js (istemci tarafı <Seo> bileşeni de aynısını kullanır).
+ */
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const distDir = path.resolve(__dirname, "../dist");
-
-const BASE_URL = "https://blurryajans.com";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const distDir = path.join(ROOT, "dist");
+const { PAGES, NOT_FOUND_PAGE, SITE_URL, DEFAULT_OG_IMAGE, canonicalFor, faqSchema } = await import(
+  pathToFileURL(path.join(ROOT, "src/seo/pages.js")).href
+);
+const BASE_URL = SITE_URL;
 
 const NAV_NOSCRIPT = `
         <nav aria-label="Ana Menü">
@@ -28,16 +40,8 @@ const NAV_NOSCRIPT = `
           </ul>
         </nav>`;
 
-const ROUTES = [
-  {
-    route: "/",
-    title: "Trabzon Fotoğrafçı & Profesyonel Çekim — Blurry Ajans",
-    description:
-      "Trabzon fotoğrafçı ve profesyonel fotoğraf çekimi ajansı Blurry Ajans. Trabzon düğün fotoğrafçısı, nişan, dış çekim, moda, reklam, ürün fotoğrafçılığı ve sinematik video klip çekimi.",
-    keywords:
-      "Trabzon fotoğrafçı, Trabzon fotoğraf çekimi, Trabzon düğün fotoğrafçısı, Trabzon dış çekim, Blurry Ajans, Trabzon ürün çekimi, Trabzon reklam ajansı, Trabzon fotoğraf stüdyosu, Trabzon mezuniyet çekimi, Boztepe dış çekim, Uzungöl dış çekim",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+const NOSCRIPT = {
+  "/": `
       <main>
         <h1>Blurry Ajans — Trabzon Profesyonel Fotoğrafçı ve Fotoğraf &amp; Video Çekim Ajansı</h1>
         <p>Trabzon Ortahisar Gazipaşa merkezli Blurry Ajans; düğün fotoğrafçılığı, gelin-damat dış çekim, nişan, söz, mezuniyet, moda, e-ticaret ürün fotoğrafçılığı, katalog ve kurumsal reklam prodüksiyonu alanlarında sinematik ve lüks çekim hizmetleri sunar.</p>
@@ -52,46 +56,7 @@ const ROUTES = [
         <p>Adres: Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon | Telefon &amp; WhatsApp: +90 536 496 56 98 | E-posta: info@blurryajans.com</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/hizmetler",
-    title: "Trabzon Fotoğraf Çekimi Hizmetleri — Düğün, Dış Çekim, Ürün & Reklam | Blurry Ajans",
-    description:
-      "Trabzon'da profesyonel fotoğraf ve video çekimi hizmetlerimiz: Düğün fotoğrafçılığı, dış mekan çekimi, nişan, ürün, katalog, kurumsal reklam ve after party çekimleri.",
-    keywords:
-      "Trabzon fotoğraf çekimi hizmetleri, Trabzon düğün fotoğrafçısı fiyatları, Trabzon dış çekim paketleri, Trabzon ürün fotoğrafçısı, Trabzon reklam çekimi, Trabzon klip çekimi",
-    ogImage: `${BASE_URL}/hizmet-gorselleri/dugun-hz.webp`,
-    extraSchema: {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Trabzon'da fotoğraf çekimi için nasıl randevu alabilirim?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "WhatsApp hattımız (+90 536 496 56 98) üzerinden bize yazarak, iletişim formunu doldurarak veya Ortahisar Gazipaşa'daki ofisimizi ziyaret ederek hemen çekim randevusu oluşturabilirsiniz.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Trabzon düğün ve dış çekim lokasyonları nerelerdir?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Çekim konseptinize göre Boztepe, Uzungöl, Sümela Manastırı, Akçaabat Orta Mahalle, Ganita, KTÜ Kampüsü, Hıdırnebi ve Kayabaşı yaylaları başta olmak üzere tüm Trabzon ve Karadeniz genelinde çekim yapıyoruz.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Fotoğraflar ve videolar ne zaman teslim edilir?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Profesyonel renk düzenlemesi (color grading) ve retouch süreci dahil genellikle 7-14 iş günü içinde tüm fotoğraflarınız ve videolarınız yüksek çözünürlüklü dijital olarak teslim edilir.",
-          },
-        },
-      ],
-    },
-    noscriptHtml: `
+  "/hizmetler": `
       <main>
         <h1>Trabzon Fotoğraf Çekimi ve Video Prodüksiyon Hizmetlerimiz — Blurry Ajans</h1>
         <p>Trabzon'da bireysel ve kurumsal tüm fotoğrafçılık ihtiyaçlarınız için en güncel Sony Alpha ekipmanlar, profesyonel ışık sistemleri ve yaratıcı post-prodüksiyon ekibimizle hizmet veriyoruz.</p>
@@ -107,16 +72,7 @@ const ROUTES = [
         <p>Düğün ve organizasyonlarınızın ardından devam eden eğlenceyi en enerjik ve doğal anlarıyla yakalayan fotoğraf ve video klip çekimi.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/portfolyo",
-    title: "Trabzon Fotoğraf Çekimi Portfolyosu — Düğün, Dış Çekim & Reklam Galerisi | Blurry Ajans",
-    description:
-      "Blurry Ajans Trabzon fotoğraf çekimi portfolyosu. Trabzon düğün hikayesi, Boztepe ve Uzungöl dış çekim, nişan, ürün ve kurumsal reklam çekimlerimizden seçme kareler ve müşteri referansları.",
-    keywords:
-      "Trabzon fotoğraf portfolyosu, Trabzon düğün fotoğrafları, Trabzon dış çekim örnekleri, Blurry Ajans portfolyo, Trabzon reklam çekimi referanslar",
-    ogImage: `${BASE_URL}/Portfoy/Dugun/dugun1.webp`,
-    noscriptHtml: `
+  "/portfolyo": `
       <main>
         <h1>Blurry Ajans Portfolyo — Trabzon Düğün, Dış Çekim ve Reklam Fotoğraf Galerisi</h1>
         <p>Trabzon ve Karadeniz genelinde gerçekleştirdiğimiz düğün fotoğrafçılığı, doğa ve dış mekan çekimleri, moda, ürün ve kurumsal reklam projelerimizden seçme eserlerimizi inceleyin.</p>
@@ -130,16 +86,7 @@ const ROUTES = [
         <p>Bizimle çalışan çiftlerimizin ve markalarımızın gerçek çekim deneyimleri ve memnuniyet yorumları.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/hakkimizda",
-    title: "Hakkımızda — Blurry Ajans | Trabzon Fotoğrafçılık ve Prodüksiyon Ajansı",
-    description:
-      "Blurry Ajans hikâyesini keşfedin. Trabzon Ortahisar merkezli modern ve lüks fotoğrafçılık stüdyomuzda düğün, dış çekim, ürün ve kurumsal reklam prodüksiyonu.",
-    keywords:
-      "Blurry Ajans kimdir, Blurry Ajans Trabzon, Trabzon fotoğraf ajansı, Trabzon fotoğraf stüdyosu, Trabzon prodüksiyon ajansı",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/hakkimizda": `
       <main>
         <h1>Hakkımızda — Blurry Ajans Trabzon Fotoğrafçılık Stüdyosu</h1>
         <p>Blurry Ajans, Trabzon'un kalbinde (Ortahisar / Gazipaşa) doğan bir fotoğrafçılık ve görsel sanat tutkusunun hikâyesidir. Profesyonel ekibimiz ve modern stüdyomuzla Trabzon başta olmak üzere tüm Karadeniz bölgesinde hizmet veriyoruz.</p>
@@ -152,16 +99,7 @@ const ROUTES = [
         </ul>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/iletisim",
-    title: "İletişim & Randevu — Blurry Ajans | Trabzon Fotoğrafçı (Ortahisar / Gazipaşa)",
-    description:
-      "Blurry Ajans ile iletişime geçin. Trabzon Ortahisar Gazipaşa'daki fotoğraf stüdyomuzda düğün, dış çekim, nişan, ürün ve reklam çekimi için randevu ve fiyat teklifi alın.",
-    keywords:
-      "Blurry Ajans iletişim, Trabzon fotoğrafçı telefon, Trabzon fotoğraf stüdyosu adres, Ortahisar fotoğrafçı, Trabzon çekim randevusu",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/iletisim": `
       <main>
         <h1>İletişim ve Çekim Randevusu — Blurry Ajans Trabzon</h1>
         <p>Trabzon'da düğün, nişan, dış çekim, mezuniyet, ürün, katalog ve reklam çekimi randevusu veya fiyat teklifi almak için bizimle hemen iletişime geçin.</p>
@@ -175,176 +113,170 @@ const ROUTES = [
         </ul>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/kvkk-aydinlatma-metni",
-    title: "KVKK Aydınlatma Metni — Blurry Ajans",
-    description:
-      "Blurry Ajans web sitesi üzerinden işlenen kişisel veriler hakkında 6698 sayılı KVKK m.10 kapsamında aydınlatma metni.",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/kvkk-aydinlatma-metni": `
       <main>
         <h1>KVKK Aydınlatma Metni — Blurry Ajans</h1>
         <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 kapsamında veri sorumlusu Blurry Ajans (Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon) tarafından web sitesi ziyaretçileri ve iletişim formu kullanıcıları için hazırlanan aydınlatma metnidir.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/acik-riza-metni",
-    title: "Açık Rıza Metni — Blurry Ajans",
-    description:
-      "Blurry Ajans web sitesinde yalnızca açık rızanıza dayanan veri işleme faaliyetleri ve rızanızı nasıl verip geri alabileceğiniz.",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/acik-riza-metni": `
       <main>
         <h1>Açık Rıza Metni — Blurry Ajans</h1>
         <p>Blurry Ajans web sitesinde açık rızanıza dayanan 3. taraf işlevsel içerikler (Google Haritalar ve gömülü videolar) ile rıza yönetimi ve geri alma haklarınız hakkında bilgilendirme metnidir.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/cerez-politikasi",
-    title: "Çerez Politikası — Blurry Ajans",
-    description:
-      "Blurry Ajans web sitesinde kullanılan çerezler, türleri, sağlayıcıları, süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz.",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/cerez-politikasi": `
       <main>
         <h1>Çerez Politikası — Blurry Ajans</h1>
         <p>blurryajans.com web sitesinde kullanılan zorunlu ve isteğe bağlı işlevsel çerezlerin envanteri, kullanım amaçları, saklama süreleri ve çerez tercihlerinizi yönetme yöntemleri.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/gizlilik-politikasi",
-    title: "Gizlilik Politikası — Blurry Ajans",
-    description:
-      "Blurry Ajans web sitesinin kişisel verilerin gizliliği ve güvenliğine ilişkin genel yaklaşımı ve güvenlik önlemleri.",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/gizlilik-politikasi": `
       <main>
         <h1>Gizlilik Politikası — Blurry Ajans</h1>
         <p>Blurry Ajans olarak ziyaretçilerimizin kişisel verilerinin gizliliğini ve güvenliğini korumak amacıyla uyguladığımız temel ilkeler, HTTPS şifreleme, veri minimizasyonu ve güvenlik tedbirleri.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-  {
-    route: "/kunye",
-    title: "Künye — Blurry Ajans | Hizmet Sağlayıcı Bilgileri",
-    description:
-      "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında Blurry Ajans hizmet sağlayıcı ve iletişim bilgileri.",
-    ogImage: `${BASE_URL}/Navbar/Navbar.webp`,
-    noscriptHtml: `
+  "/kunye": `
       <main>
         <h1>Künye — Blurry Ajans Hizmet Sağlayıcı Bilgileri</h1>
         <p>Hizmet Sağlayıcı: Blurry Ajans | Adres: Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon | Telefon: 0536 496 56 98 | E-posta: info@blurryajans.com | Yer Sağlayıcı: Hostinger.</p>
         ${NAV_NOSCRIPT}
       </main>`,
-  },
-];
+};
 
-function buildBreadcrumbSchema(route, title) {
-  const items = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Ana Sayfa",
-      item: `${BASE_URL}/`,
-    },
-  ];
-  if (route !== "/") {
-    items.push({
-      "@type": "ListItem",
-      position: 2,
-      name: title.split("—")[0].trim(),
-      item: `${BASE_URL}${route}`,
-    });
-  }
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items,
-  };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// --- Doğrulama: başlık ≤ 60, açıklama ≤ 155 karakter ---
+const problems = [];
+for (const [route, p] of Object.entries({ ...PAGES, "404": NOT_FOUND_PAGE })) {
+  if (p.title.length > 60) problems.push(`${route}: title ${p.title.length} karakter (> 60)`);
+  if (p.description.length > 155) problems.push(`${route}: description ${p.description.length} karakter (> 155)`);
+}
+if (problems.length) {
+  console.error("SEO doğrulama hatası:\n  " + problems.join("\n  "));
+  process.exit(1);
 }
 
-function generateRouteHtml(templateHtml, page) {
-  const canonicalUrl = page.route === "/" ? `${BASE_URL}/` : `${BASE_URL}${page.route}`;
+function buildBreadcrumbSchema(route, page) {
+  const items = [{ "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${BASE_URL}/` }];
+  if (route !== "/") items.push({ "@type": "ListItem", position: 2, name: page.breadcrumb || page.title, item: canonicalFor(route) });
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
+}
+
+function heroPosterPreload() {
+  const file = path.join(ROOT, "src/generated/video-manifest.json");
+  if (!fs.existsSync(file)) return "";
+  const hero = JSON.parse(fs.readFileSync(file, "utf8")).hero;
+  const withAvif = (hero?.landscape || []).filter((e) => e.poster?.avif);
+  if (!withAvif.length) return "";
+  const srcset = withAvif.map((e) => `${e.poster.avif} ${Math.round((e.tier * 16) / 9)}w`).join(", ");
+  // ResponsiveVideo içindeki <picture> AVIF kaynağıyla aynı srcset: tarayıcı aynı dosyayı seçer
+  return `\n    <link rel="preload" as="image" type="image/avif" imagesrcset="${srcset}" imagesizes="100vw" fetchpriority="high" />`;
+}
+
+// Sayfa bileşeni React.lazy ile ayrı chunk'ta: HTML'de modulepreload ile erken indirilir
+// (ana JS'in yüklenmesini beklemeden) → ilk boyama ve LCP hızlanır.
+const ROUTE_CHUNKS = {
+  "/hizmetler": "Hizmetler", "/portfolyo": "Portfolyo", "/hakkimizda": "Hakkimizda", "/iletisim": "Iletisim",
+  "/kvkk-aydinlatma-metni": "KvkkAydinlatma", "/acik-riza-metni": "AcikRiza", "/cerez-politikasi": "CerezPolitikasi",
+  "/gizlilik-politikasi": "GizlilikPolitikasi", "/kunye": "Kunye", "/404": "NotFound",
+};
+const assetFiles = fs.existsSync(path.join(distDir, "assets")) ? fs.readdirSync(path.join(distDir, "assets")) : [];
+// Hero başlığının yazı tipi erken yüklenir: statik kabuk ile React hero aynı fontla boyanır (LCP sıçramaz)
+function fontPreloads() {
+  const fonts = assetFiles.filter((f) => /^cinzel-decorative-latin-400-normal-[0-9a-f]+.woff2$/.test(f));
+  return fonts.map((f) => `
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${f}" />`).join("");
+}
+
+function chunkPreload(route) {
+  const name = ROUTE_CHUNKS[route];
+  const file = name && assetFiles.find((f) => f.startsWith(name + "-") && /^[A-Za-z]+-[0-9a-f]+.js$/.test(f));
+  return file ? `
+    <link rel="modulepreload" crossorigin href="/assets/${file}" />` : "";
+}
+
+// Ana sayfa için statik hero kabuğu: JS yüklenmeden poster + başlık + butonlar boyanır (FCP/LCP).
+// React (createRoot) #root içeriğini kendi hero'suyla değiştirir; sınıflar src/components/Hero.jsx ile
+// aynı tutulmalıdır (görsel sıçrama olmaması için). Ekran okuyuculardan gizlidir, H1 içermez.
+function heroShell() {
+  const file = path.join(ROOT, "src/generated/video-manifest.json");
+  const hero = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).hero : null;
+  const land = (hero?.landscape || []).filter((e) => e.poster?.webp);
+  if (!land.length) return "";
+  const w = (e) => Math.round((e.tier * 16) / 9);
+  const avif = land.filter((e) => e.poster.avif).map((e) => `${e.poster.avif} ${w(e)}w`).join(", ");
+  const webp = land.map((e) => `${e.poster.webp} ${w(e)}w`).join(", ");
+  return `
+      <div aria-hidden="true" class="bg-black">
+        <section class="hero-h relative flex items-center justify-center bg-black z-0 overflow-hidden">
+          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <picture>${avif ? `<source type="image/avif" srcset="${avif}" sizes="100vw" />` : ""}<img src="${land[0].poster.webp}" srcset="${webp}" sizes="100vw" alt="" fetchpriority="high" width="${land[0].w}" height="${land[0].h}" class="absolute inset-0 w-full h-full object-cover" /></picture>
+            <div class="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/20 to-black/60"></div>
+          </div>
+          <div class="relative z-20 w-full text-center site-container max-w-5xl 2xl:max-w-6xl pt-[calc(var(--nav-h)+1.5rem)] pb-28 sm:pb-36 md:pb-44 lg:pb-52 short:pt-[calc(var(--nav-h)+0.75rem)] short:pb-6">
+            <div class="font-heading text-fluid-h1 short:text-[clamp(1.75rem,4.5vw,2.75rem)] mb-3 md:mb-5 short:mb-2 bg-gradient-to-r from-white via-white to-[#E2C27F] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] pb-2 break-words">Blurry Ajans</div>
+            <p class="text-fluid-body short:text-sm text-white mb-7 md:mb-10 short:mb-4 font-light max-w-2xl mx-auto tracking-wide leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">Anılarınızı Sanata Dönüştürüyoruz</p>
+          </div>
+        </section>
+      </div>`;
+}
+
+function setMeta(html, attr, key, value) {
+  const re = new RegExp(`<meta\\s+${attr}="${key}"\\s+content="[^"]*"\\s*\\/?>`, "i");
+  const tag = `<meta ${attr}="${key}" content="${esc(value)}" />`;
+  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `    ${tag}\n  </head>`);
+}
+
+function generateRouteHtml(templateHtml, route, page, { notFound = false } = {}) {
   let html = templateHtml;
+  const canonicalUrl = notFound ? null : canonicalFor(route);
+  const image = page.ogImage || DEFAULT_OG_IMAGE;
 
-  // Title
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${page.title}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(page.title)}</title>`);
+  html = setMeta(html, "name", "description", page.description);
+  html = setMeta(html, "name", "robots", page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+  html = canonicalUrl
+    ? html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
+    : html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, "");
+  html = canonicalUrl
+    ? setMeta(html, "property", "og:url", canonicalUrl)
+    : html.replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, "");
+  html = setMeta(html, "property", "og:type", page.ogType || "website");
+  html = setMeta(html, "property", "og:title", page.title);
+  html = setMeta(html, "property", "og:description", page.description);
+  html = setMeta(html, "property", "og:image", image);
+  html = setMeta(html, "name", "twitter:title", page.title);
+  html = setMeta(html, "name", "twitter:description", page.description);
+  html = setMeta(html, "name", "twitter:image", image);
 
-  // Meta Description
-  html = html.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="description" content="${page.description}" />`
-  );
-
-  // Meta Keywords
-  if (page.keywords) {
-    html = html.replace(
-      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="keywords" content="${page.keywords}" />`
-    );
+  let extra = "";
+  if (!notFound) {
+    extra += `\n    <script type="application/ld+json">\n${JSON.stringify(buildBreadcrumbSchema(route, page), null, 2)}\n    </script>`;
+    if (page.faq) extra += `\n    <script type="application/ld+json">\n${JSON.stringify(faqSchema(page.faq), null, 2)}\n    </script>`;
   }
+  if (route === "/") extra += heroPosterPreload() + fontPreloads();
+  extra += chunkPreload(route);
+  html = html.replace("</head>", `${extra}\n  </head>`);
 
-  // Canonical
-  html = html.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${canonicalUrl}" />`
-  );
-
-  // OpenGraph
-  html = html.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${canonicalUrl}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${page.title}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${page.description}" />`
-  );
-  if (page.ogImage) {
-    html = html.replace(
-      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:image" content="${page.ogImage}" />`
-    );
-    html = html.replace(
-      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:image" content="${page.ogImage}" />`
-    );
-  }
-
-  // Twitter Title & Description
-  html = html.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${page.title}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${page.description}" />`
-  );
-
-  // Breadcrumb + Extra Schema
-  const breadcrumbSchema = buildBreadcrumbSchema(page.route, page.title);
-  let extraScripts = `\n    <script type="application/ld+json">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n    </script>`;
-  if (page.extraSchema) {
-    extraScripts += `\n    <script type="application/ld+json">\n${JSON.stringify(page.extraSchema, null, 2)}\n    </script>`;
-  }
-  html = html.replace("</head>", `${extraScripts}\n  </head>`);
-
-  // Noscript Content
-  if (page.noscriptHtml) {
-    html = html.replace(
-      /<noscript>[\s\S]*?<\/noscript>/i,
-      `<noscript>${page.noscriptHtml}\n    </noscript>`
-    );
-  }
-
+  const noscript = notFound
+    ? `\n      <main>\n        <h1>Sayfa bulunamadı (404)</h1>\n        <p>Aradığınız sayfa bulunamadı. <a href="/">Ana sayfaya</a> dönebilir veya <a href="/iletisim">bizimle iletişime</a> geçebilirsiniz.</p>\n        ${NAV_NOSCRIPT}\n      </main>`
+    : NOSCRIPT[route];
+  if (noscript) html = html.replace(/<noscript>[\s\S]*?<\/noscript>/i, `<noscript>${noscript}\n    </noscript>`);
+  if (route === "/") html = html.replace('<div id="root"></div>', `<div id="root">${heroShell()}
+    </div>`);
   return html;
+}
+
+function buildSitemap(today) {
+  const urls = Object.entries(PAGES).map(([route, p]) => {
+    const images = (p.images || [])
+      .map(([src, title]) => `\n    <image:image>\n      <image:loc>${BASE_URL}${encodeURI(src)}</image:loc>\n      <image:title>${esc(title)}</image:title>\n    </image:image>`)
+      .join("");
+    return `  <url>\n    <loc>${canonicalFor(route)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${p.changefreq || "monthly"}</changefreq>\n    <priority>${p.priority || "0.5"}</priority>${images}\n  </url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 function run() {
@@ -353,22 +285,21 @@ function run() {
     console.error("Hata: dist/index.html bulunamadı. Önce 'vite build' çalıştırılmalıdır.");
     process.exit(1);
   }
-
   const templateHtml = fs.readFileSync(indexHtmlPath, "utf-8");
 
-  for (const page of ROUTES) {
-    const routeHtml = generateRouteHtml(templateHtml, page);
-    if (page.route === "/") {
-      fs.writeFileSync(indexHtmlPath, routeHtml, "utf-8");
-      console.log("✓ SEO Pre-render tamamlandı: / (dist/index.html)");
-    } else {
-      const subDir = path.join(distDir, page.route.replace(/^\//, ""));
-      fs.mkdirSync(subDir, { recursive: true });
-      const targetPath = path.join(subDir, "index.html");
-      fs.writeFileSync(targetPath, routeHtml, "utf-8");
-      console.log(`✓ SEO Pre-render tamamlandı: ${page.route} (dist${page.route}/index.html)`);
-    }
+  for (const [route, page] of Object.entries(PAGES)) {
+    const target = route === "/" ? indexHtmlPath : path.join(distDir, route.slice(1), "index.html");
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, generateRouteHtml(templateHtml, route, page), "utf-8");
+    console.log(`✓ ${route.padEnd(24)} ${page.title}`);
   }
+
+  fs.writeFileSync(path.join(distDir, "404.html"), generateRouteHtml(templateHtml, "/404", NOT_FOUND_PAGE, { notFound: true }), "utf-8");
+  console.log("✓ /404.html                (noindex; nginx error_page ile gerçek 404 durum koduyla sunulur)");
+
+  const today = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(distDir, "sitemap.xml"), buildSitemap(today), "utf-8");
+  console.log(`✓ sitemap.xml (${Object.keys(PAGES).length} URL, lastmod ${today})`);
 }
 
 run();
