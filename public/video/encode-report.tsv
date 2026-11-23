@@ -1,0 +1,13 @@
+ad	yon	basamak	genislik	yukseklik	codec	codecs	dosya	bayt	kbps	sure
+hero	landscape	720	1280	720	h264	avc1.64001F	/video/hero/hero-720.v1.h264.mp4	5157920	1707	24.17
+hero	landscape	720	1280	720	av1	av01.0.05M.10	/video/hero/hero-720.v1.av1.mp4	4329786	1433	24.17
+hero	alias						/ana-sayfa/gozde-video.mp4			
+referans1	portrait	540	540	960	h264	avc1.64001F	/video/referans1/referans1-540.v1.h264.mp4	12194621	1064	91.63
+referans1	portrait	540	540	960	av1	av01.0.05M.10	/video/referans1/referans1-540.v1.av1.mp4	12776641	1115	91.63
+referans1	alias						/Referans/referans1.mp4			
+referans2	portrait	540	540	960	h264	avc1.64001F	/video/referans2/referans2-540.v1.h264.mp4	2978086	797	29.87
+referans2	portrait	540	540	960	av1	av01.0.05M.10	/video/referans2/referans2-540.v1.av1.mp4	2307484	618	29.87
+referans2	alias						/Referans/referans2.mp4			
+referans3	portrait	540	540	960	h264	avc1.64001F	/video/referans3/referans3-540.v1.h264.mp4	7123817	1282	44.44
+referans3	portrait	540	540	960	av1	av01.0.05M.10	/video/referans3/referans3-540.v1.av1.mp4	5064785	911	44.44
+referans3	alias						/Referans/referans3.mp4			

@@ -290,18 +290,20 @@ const Portfolio = () => {
           Sürükleyin veya Okları Kullanın
         </motion.p>
         {/* Navigasyon Noktaları */}
-        <div className="flex items-center gap-2 mt-2 z-30">
+        <div className="flex items-center gap-0.5 mt-2 z-30">
           {images.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => setCurrentIndex(idx)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                currentIndex === idx 
-                  ? "w-6 bg-[#C8A45A]" 
-                  : "bg-black/20 hover:bg-black/45"
-              }`}
+              className="min-w-[32px] min-h-[32px] flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
               aria-label={`Fotoğraf ${idx + 1}`}
-            />
+              aria-current={currentIndex === idx ? "true" : undefined}
+            >
+              <span aria-hidden="true" className={`block h-2 rounded-full transition-all duration-300 ${
+                currentIndex === idx ? "w-6 bg-[#C8A45A]" : "w-2 bg-black/30 hover:bg-black/50"
+              }`} />
+            </button>
           ))}
         </div>
       </div>

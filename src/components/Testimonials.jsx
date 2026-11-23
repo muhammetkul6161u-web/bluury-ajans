@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Play } from "lucide-react";
 import DecoratedHeading from "@/components/DecoratedHeading";
 import { API_BASE_URL, getMediaUrl } from "@/config/api";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import ConsentGate from "@/components/consent/ConsentGate";
 import { toPrivacyEmbedUrl, embedProviderName } from "@/lib/consent";
@@ -29,18 +30,9 @@ const REVIEWS = [
 ];
 
 const ReviewCard = ({ review, idx, setSelectedReview }) => {
-  const videoRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const { hasConsent } = useConsent();
-
-  useEffect(() => {
-    if (!videoRef.current || review.embedUrl) return;
-    if (isHovered) {
-      videoRef.current.play().catch(() => {});
-    } else {
-      videoRef.current.pause();
-    }
-  }, [isHovered, review.embedUrl]);
+  const open = () => setSelectedReview(review);
 
   return (
     <motion.div
@@ -49,9 +41,15 @@ const ReviewCard = ({ review, idx, setSelectedReview }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: idx * 0.15, duration: 0.8 }}
-      onClick={() => setSelectedReview(review)}
+      onClick={open}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${review.clientName || "Müşteri"} referans videosunu izle`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
       className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden cursor-pointer group shadow-[0_15px_35px_-10px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_50px_rgba(200,164,90,0.25)] border border-[#C8A45A]/25 hover:border-[#C8A45A]/80 transition-all duration-500 bg-[#1A1A1A]"
     >
       {/* Arka Plan Video Döngüsü */}
@@ -69,22 +67,18 @@ const ReviewCard = ({ review, idx, setSelectedReview }) => {
           <div className="absolute inset-0 bg-gradient-to-br from-[#2A2A2A] via-[#1A1A1A] to-black" />
         )
       ) : (
-        <video
-          ref={videoRef}
-          src={getMediaUrl(review.mediaUrl)}
-          poster="/Portfoy/Dugun/dugun1.webp"
+        // Önizleme: yalnızca görünür olunca poster, üzerine gelince video yüklenir (preload="none")
+        <ResponsiveVideo
+          media={review.mediaUrl}
+          fallbackSrc={getMediaUrl(review.mediaUrl)}
+          posterFallback="/Portfoy/Dugun/dugun1-w480.webp"
+          mode="lazy"
+          playing={isHovered}
+          active={false}
+          posterSizes="(min-width: 768px) 30vw, 90vw"
+          className="absolute inset-0 group-hover:scale-105 transition-transform [transition-duration:6000ms] ease-out pointer-events-none opacity-80 group-hover:opacity-100"
           aria-hidden="true"
           data-nosnippet="true"
-          muted
-          loop
-          playsInline
-          webkit-playsinline="true"
-          disablePictureInPicture
-          disableRemotePlayback
-          controlsList="nodownload nofullscreen noremoteplayback"
-          controls={false}
-          preload="none"
-          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform [transition-duration:6000ms] ease-out pointer-events-none opacity-80 group-hover:opacity-100"
         />
       )}
 
@@ -232,11 +226,18 @@ const Testimonials = () => {
                   />
                 </ConsentGate>
               ) : (
-                <video
-                  src={getMediaUrl(selectedReview.mediaUrl)}
-                  autoPlay
+                <ResponsiveVideo
+                  media={selectedReview.mediaUrl}
+                  fallbackSrc={getMediaUrl(selectedReview.mediaUrl)}
+                  mode="lazy"
+                  active
                   controls
-                  className="w-full h-full object-cover"
+                  autoPlay
+                  muted={false}
+                  loop={false}
+                  posterSizes="(min-width: 768px) 28rem, 100vw"
+                  className="w-full h-full"
+                  videoClassName="w-full h-full object-contain bg-black"
                 />
               )}
             </motion.div>

@@ -5,6 +5,7 @@ import { API_BASE_URL, getMediaUrl } from "@/config/api";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { toPrivacyEmbedUrl } from "@/lib/consent";
 import { fixBrand } from "@/lib/brand";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 
 // Varsayılanlar yönetim panelindeki güncel içerikle aynı tutulur; böylece API yanıtı
 // geldiğinde başlık değişip sayfa zıplamaz (CLS).
@@ -15,7 +16,6 @@ const DEFAULT_HERO = {
   mediaType: "video",
   isEmbed: false,
 };
-const HERO_POSTER = "/ana-sayfa/gozde-cekim.webp";
 
 const Hero = () => {
   const { hasConsent } = useConsent();
@@ -62,18 +62,15 @@ const Hero = () => {
             <div className="w-full h-full bg-gradient-to-b from-[#1A1A1A] via-black to-[#1A1A1A]" />
           )
         ) : isVideoMedia ? (
-          <video
-            src={getMediaUrl(heroData.mediaUrl)}
-            poster={HERO_POSTER}
+          // Varsayılan hero videosu manifestten ekrana uygun basamakla oynatılır;
+          // panelden farklı bir video yüklenirse doğrudan o dosya kullanılır.
+          <ResponsiveVideo
+            media={heroData.mediaUrl}
+            fallbackSrc={getMediaUrl(heroData.mediaUrl)}
+            mode="hero"
+            className="absolute inset-0"
+            videoClassName="w-full h-full object-cover pointer-events-none"
             data-nosnippet="true"
-            autoPlay
-            loop
-            muted
-            playsInline
-            disablePictureInPicture
-            disableRemotePlayback
-            preload="metadata"
-            className="w-full h-full object-cover pointer-events-none"
           />
         ) : (
           <img
@@ -90,10 +87,11 @@ const Hero = () => {
       </div>
 
       {/* Hero içerik — navbar yüksekliği kadar üst boşluk, alttaki kart kadar alt boşluk */}
+      {/* Giriş animasyonu yalnızca konum (opaklık değil): H1 ilk boyamada görünür → LCP gecikmez */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ y: 18 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 w-full text-center site-container max-w-5xl 2xl:max-w-6xl
           pt-[calc(var(--nav-h)+1.5rem)] pb-28 sm:pb-36 md:pb-44 lg:pb-52
           short:pt-[calc(var(--nav-h)+0.75rem)] short:pb-6"

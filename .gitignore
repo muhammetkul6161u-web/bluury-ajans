@@ -31,3 +31,6 @@ dist-ssr
 # Test çıktıları
 responsive-report/
 lighthouse-report/
+
+# Orijinal (sıkıştırılmamış) video kaynakları — git dışında tutulur (sunucuda örn. /var/www/blurry-media-source/)
+media-source/
