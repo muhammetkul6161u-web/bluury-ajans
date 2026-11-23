@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import DecoratedHeading from "@/components/DecoratedHeading";
+import { responsiveImg } from "@/lib/images";
 
 const Services = () => {
   const services = [
@@ -9,21 +10,21 @@ const Services = () => {
       title: "Düğün Çekimi",
       description:
         "En özel gününüzün heyecanını, zarafetini ve tüm duygusal anlarını lüks ve sinematik karelerle ölümsüzleştiriyoruz.",
-      image: "/hizmet-gorselleri/düğünhz.webp",
+      image: "/hizmet-gorselleri/dugun-hz.webp",
     },
     {
       id: 2,
       title: "Dış Çekim",
       description:
         "Doğal ışık altında, büyüleyici Trabzon doğasında sanatsal ve estetik dış çekimlerle en güzel anılarınızı biriktiriyoruz.",
-      image: "/hizmet-gorselleri/dışhz.webp",
+      image: "/hizmet-gorselleri/dis-hz.webp",
     },
     {
       id: 3,
       title: "Ürün Çekimi",
       description:
         "Ürünlerinizin tüm detaylarını, kalitesini ve estetiğini ön plana çıkaran yüksek çözünürlüklü ve satış odaklı çekimler sunuyoruz.",
-      image: "/hizmet-gorselleri/ürünhz.webp",
+      image: "/hizmet-gorselleri/urun-hz.webp",
     },
     {
       id: 4,
@@ -76,7 +77,7 @@ const Services = () => {
             >
               <div className="absolute inset-0 w-full h-full">
                 <img
-                  src={service.image}
+                  {...responsiveImg(service.image, "(min-width: 1024px) 20vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw")}
                   alt={`${service.title} Fotoğrafçılık Hizmeti - Blurry Ajans`}
                   className="absolute inset-0 w-full h-full object-cover transition-transform [transition-duration:2000ms] ease-out group-hover:scale-105"
                   loading="lazy"

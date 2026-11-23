@@ -8,7 +8,7 @@ const About = () => {
   const slides = [
     {
       id: 1,
-      video: "/about/doğa.mp4",
+      video: "/about/doga.mp4",
       title: "Doğanın Büyülü Ruhu",
       description:
         "Trabzon'un eşsiz doğasında, yeşilin her tonunu ve ışığın büyüsünü yakalıyoruz. Doğa çekimlerimizle anılarınızı zamansız karelere dönüştürüyoruz.",
@@ -22,7 +22,7 @@ const About = () => {
     },
     {
       id: 3,
-      video: "/about/eğlence.mp4",
+      video: "/about/eglence.mp4",
       title: "Enerjinin Ritmi",
       description:
         "Klüp, festival ve eğlence mekanlarınızın atmosferini dinamik video çekimleriyle ölümsüzleştiriyoruz. Enerjinizi hissettiren görseller üretiyoruz.",

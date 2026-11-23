@@ -8,21 +8,22 @@ import { Instagram } from "lucide-react";
 import DecoratedHeading from "@/components/DecoratedHeading";
 import InstagramModal from "@/components/InstagramModal";
 import LightCameraBackground from "@/components/LightCameraBackground";
+import { responsiveImg } from "@/lib/images";
 const services = [
   {
     title: "Dış Çekim",
     desc: "Doğanın büyüsüyle bütünleşen, mekan ruhunu yansıtan profesyonel dış mekan çekimleri. Mezuniyet, portre ve konsept fotoğraflarınız için.",
-    image: "/ana sayfa/dışresim.webp",
+    image: "/ana-sayfa/dis-resim.webp",
   },
   {
     title: "Düğün & Nişan",
     desc: "En özel gününüzü sinematik bir dille ölümsüzleştiriyoruz. Doğal, duygu dolu ve zarif kareler.",
-    image: "/ana sayfa/düğünresim.webp",
+    image: "/ana-sayfa/dugun-resim.webp",
   },
   {
     title: "Reklam Çekimi",
     desc: "Markanızı öne çıkaran, satış odaklı ve yaratıcı reklam fotoğrafları. Ürün, katalog ve kampanya çekimleri.",
-    image: "/ana sayfa/reklamresim.webp",
+    image: "/ana-sayfa/reklam-resim.webp",
   },
   {
     title: "After Çekimi",
@@ -34,19 +35,19 @@ const services = [
 /* ── Örnek Çekimler ── */
 const portfolioItems = [
   {
-    images: ["/ana sayfa/dışçk1.webp", "/ana sayfa/dışçk2.webp", "/ana sayfa/dışçk3.webp", "/ana sayfa/dışçk4.webp"],
+    images: ["/ana-sayfa/dis-cekim-1.webp", "/ana-sayfa/dis-cekim-2.webp", "/ana-sayfa/dis-cekim-3.webp", "/ana-sayfa/dis-cekim-4.webp"],
     title: "Dış Çekim",
     subtitle: "Doğa & Portre Çekimi",
     desc: "Trabzon'un eşsiz doğasında, altın saat ışığıyla buluşan profesyonel dış mekan çekimleri. Her karede doğallık ve estetik bir arada.",
   },
   {
-    images: ["/ana sayfa/düğünçk1.webp", "/ana sayfa/düğünçk2.webp", "/ana sayfa/düğünçk3.webp", "/ana sayfa/düğünçk4.webp"],
+    images: ["/ana-sayfa/dugun-cekim-1.webp", "/ana-sayfa/dugun-cekim-2.webp", "/ana-sayfa/dugun-cekim-3.webp", "/ana-sayfa/dugun-cekim-4.webp"],
     title: "Düğün Çekimi",
     subtitle: "Düğün & Nişan Fotoğrafçılığı",
     desc: "En özel gününüzü sinematik bir bakış açısıyla ölümsüzleştiriyoruz. Duygu dolu, zarif ve unutulmaz kareler.",
   },
   {
-    images: ["/ana sayfa/reklamçk1.webp", "/ana sayfa/reklamçk2.webp", "/ana sayfa/reklamçk3.webp", "/ana sayfa/reklamçk4.webp"],
+    images: ["/ana-sayfa/reklam-cekim-1.webp", "/ana-sayfa/reklam-cekim-2.webp", "/ana-sayfa/reklam-cekim-3.webp", "/ana-sayfa/reklam-cekim-4.webp"],
     title: "Reklam Çekimi",
     subtitle: "Kurumsal & Ürün Fotoğrafçılığı",
     desc: "Markanızın hikayesini güçlü görseller ile anlatıyoruz. Ürün, katalog ve kampanya çekimlerinde profesyonel dokunuş.",
@@ -103,7 +104,7 @@ const steps = [
 ];
 
 /* ── Instagram görselleri (1-7) ── */
-const INSTA_IMAGES = Array.from({ length: 7 }, (_, i) => `/ana sayfa/ins${i + 1}.webp`);
+const INSTA_IMAGES = Array.from({ length: 7 }, (_, i) => `/ana-sayfa/ins${i + 1}.webp`);
 // Sonsuz döngü hissi için çoğaltıyoruz
 const FILM_IMAGES = [...INSTA_IMAGES, ...INSTA_IMAGES, ...INSTA_IMAGES];
 
@@ -205,9 +206,8 @@ const AnaSayfa = () => {
             className="w-36 sm:w-44 md:w-56 lg:w-64 h-52 sm:h-64 md:h-[20rem] lg:h-[23.75rem] rounded-[1.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.35)] overflow-hidden bg-[#FAFAF8] cursor-pointer ring-2 ring-white/10"
           >
             <img
-              src="/ana sayfa/gözdeçk.webp"
-              alt="Öne Çıkan Gözde Dış Çekim Fotoğrafı - Blurry Ajans"
-              fetchpriority="high"
+              {...responsiveImg("/ana-sayfa/gozde-cekim.webp", "(min-width: 1024px) 16rem, (min-width: 768px) 14rem, (min-width: 640px) 11rem, 9rem")}
+              alt="Öne çıkan dış çekim fotoğrafı - Blurry Ajans"
               decoding="async"
               className="w-full h-full object-cover object-center select-none pointer-events-none"
             />
@@ -246,7 +246,7 @@ const AnaSayfa = () => {
                   className="group relative rounded-2xl overflow-hidden h-[26rem] sm:h-[28rem] lg:h-[31.25rem] cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.1)] border border-[#C8A45A]/20 hover:border-[#C8A45A]/50 transition-all duration-500"
                 >
                   <img
-                    src={s.image}
+                    {...responsiveImg(s.image, "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw")}
                     alt={`${s.title} Fotoğraf Çekimi Hizmeti - Blurry Ajans`}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
@@ -318,7 +318,7 @@ const AnaSayfa = () => {
                     {/* 1. Ana Büyük Fotoğraf (Hafif Sol-Ortada, Sol Yatık) */}
                     <div className="absolute top-[10%] left-[8%] w-[52%] h-[75%] z-20 rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
-                        src={item.images[0]}
+                        {...responsiveImg(item.images[0], "(min-width: 768px) 32vw, 55vw")}
                         alt={`${item.title} Portfolyo Ana Görseli - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
@@ -329,7 +329,7 @@ const AnaSayfa = () => {
                     {/* 2. Sağ Üst Detay Fotoğrafı (Sağ Yatık) */}
                     <div className="absolute top-[5%] right-[5%] w-[36%] h-[38%] z-10 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.25)] border border-white/10 overflow-hidden transform rotate-3 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
-                        src={item.images[1]}
+                        {...responsiveImg(item.images[1], "(min-width: 768px) 22vw, 36vw")}
                         alt={`${item.title} Detay Görseli 1 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
@@ -340,7 +340,7 @@ const AnaSayfa = () => {
                     {/* 3. Sağ Alt Detay Fotoğrafı (Sol Yatık) */}
                     <div className="absolute bottom-[8%] right-[8%] w-[34%] h-[38%] z-30 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222]">
                       <img
-                        src={item.images[2]}
+                        {...responsiveImg(item.images[2], "(min-width: 768px) 22vw, 36vw")}
                         alt={`${item.title} Detay Görseli 2 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
@@ -351,7 +351,7 @@ const AnaSayfa = () => {
                     {/* 4. Sol Alt Detay Fotoğrafı - Overlapping / Siyah-Beyaz Başlayan (Sağ Yatık) */}
                     <div className="absolute bottom-[5%] left-[2%] w-[30%] h-[35%] z-30 rounded-2xl shadow-[0_20px_35px_rgba(0,0,0,0.3)] border border-white/10 overflow-hidden transform rotate-2 hover:rotate-0 hover:scale-105 hover:z-40 hover:border-[#C8A45A] hover:shadow-[0_20px_40px_rgba(200,164,90,0.3)] transition-all duration-500 bg-[#222] md:grayscale md:hover:grayscale-0">
                       <img
-                        src={item.images[3]}
+                        {...responsiveImg(item.images[3], "(min-width: 768px) 20vw, 32vw")}
                         alt={`${item.title} Detay Görseli 3 - Blurry Ajans`}
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                         loading="lazy"
@@ -551,7 +551,7 @@ const AnaSayfa = () => {
                     {/* Fotoğraf Alanı */}
                     <div className="relative flex-grow rounded-2xl overflow-hidden bg-black">
                       <img
-                        src={src}
+                        {...responsiveImg(src, "(min-width: 768px) 420px, 260px")}
                         alt={`Instagram Çekim Portfolyosu ${index + 1} - Blurry Ajans`}
                         loading="lazy"
                         decoding="async"

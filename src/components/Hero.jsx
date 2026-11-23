@@ -11,11 +11,11 @@ import { fixBrand } from "@/lib/brand";
 const DEFAULT_HERO = {
   title: "Blurry Ajans",
   subtitle: "Anılarınızı Sanata Dönüştürüyoruz",
-  mediaUrl: "/ana sayfa/gözdevideo.mp4",
+  mediaUrl: "/ana-sayfa/gozde-video.mp4",
   mediaType: "video",
   isEmbed: false,
 };
-const HERO_POSTER = "/ana sayfa/gözdeçk.webp";
+const HERO_POSTER = "/ana-sayfa/gozde-cekim.webp";
 
 const Hero = () => {
   const { hasConsent } = useConsent();

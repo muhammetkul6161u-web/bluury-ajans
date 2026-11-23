@@ -60,7 +60,7 @@ const ROUTES = [
       "Trabzon'da profesyonel fotoğraf ve video çekimi hizmetlerimiz: Düğün fotoğrafçılığı, dış mekan çekimi, nişan, ürün, katalog, kurumsal reklam ve after party çekimleri.",
     keywords:
       "Trabzon fotoğraf çekimi hizmetleri, Trabzon düğün fotoğrafçısı fiyatları, Trabzon dış çekim paketleri, Trabzon ürün fotoğrafçısı, Trabzon reklam çekimi, Trabzon klip çekimi",
-    ogImage: `${BASE_URL}/hizmet-gorselleri/d%C3%BC%C4%9F%C3%BCnhz.webp`,
+    ogImage: `${BASE_URL}/hizmet-gorselleri/dugun-hz.webp`,
     extraSchema: {
       "@context": "https://schema.org",
       "@type": "FAQPage",

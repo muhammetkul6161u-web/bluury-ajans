@@ -108,7 +108,9 @@ const Navbar = () => {
                 Blurry
               </span>
               <img
-                src="/Navbar/Navbar.webp"
+                src="/Navbar/logo-160.webp"
+                srcSet="/Navbar/logo-80.webp 80w, /Navbar/logo-160.webp 160w, /Navbar/logo-240.webp 240w"
+                sizes="(min-width: 1024px) 75px, 54px"
                 alt=""
                 aria-hidden="true"
                 width="80"

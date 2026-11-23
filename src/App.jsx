@@ -103,8 +103,11 @@ const MainLayout = () => {
 };
 
 function App() {
+  // Splash yalnızca oturumdaki ilk ziyarette ve en fazla ~800 ms görünür; içeriğin yüklenmesini
+  // beklemez (sayfa arkada hemen render edilir) ve hareket azaltma tercihinde hiç gösterilmez.
   const [showSplash, setShowSplash] = useState(() => {
     if (typeof window === "undefined") return false;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
     const isBot =
       typeof navigator !== "undefined" &&
       /bot|googlebot|crawler|spider|robot|crawling|lighthouse|inspect|headless|chrome-lighthouse|pagespeed|gtmetrix|bingbot|yandex/i.test(
@@ -112,7 +115,7 @@ function App() {
       );
     if (isBot) return false;
     try {
-      if (sessionStorage.getItem("bluury_splash_seen")) return false;
+      if (sessionStorage.getItem("blurry_splash_seen")) return false;
     } catch {}
     return true;
   });
@@ -120,9 +123,9 @@ function App() {
   useEffect(() => {
     if (!showSplash) return;
     try {
-      sessionStorage.setItem("bluury_splash_seen", "1");
+      sessionStorage.setItem("blurry_splash_seen", "1");
     } catch {}
-    const timer = setTimeout(() => setShowSplash(false), 2200);
+    const timer = setTimeout(() => setShowSplash(false), 550);
     return () => clearTimeout(timer);
   }, [showSplash]);
 

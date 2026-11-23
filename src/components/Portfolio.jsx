@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { API_BASE_URL, getMediaUrl } from "@/config/api";
+import { responsiveImg } from "@/lib/images";
 
 const CATEGORIES = [
   { key: "Dugun", label: "Düğün" },
@@ -51,11 +52,11 @@ const Portfolio = () => {
       ];
     } else if (activeCategory === "Dis") {
       return [
-        { id: "Dis-1", src: "/Portfoy/Dış/dış1.webp", index: 0 },
-        { id: "Dis-2", src: "/Portfoy/Dış/dış2.webp", index: 1 },
-        { id: "Dis-3", src: "/Portfoy/Dış/dış3.webp", index: 2 },
-        { id: "Dis-4", src: "/Portfoy/Dış/dış4.webp", index: 3 },
-        { id: "Dis-5", src: "/Portfoy/Dış/dış5.webp", index: 4 },
+        { id: "Dis-1", src: "/Portfoy/Dis/dis1.webp", index: 0 },
+        { id: "Dis-2", src: "/Portfoy/Dis/dis2.webp", index: 1 },
+        { id: "Dis-3", src: "/Portfoy/Dis/dis3.webp", index: 2 },
+        { id: "Dis-4", src: "/Portfoy/Dis/dis4.webp", index: 3 },
+        { id: "Dis-5", src: "/Portfoy/Dis/dis5.webp", index: 4 },
       ];
     } else if (activeCategory === "Reklam") {
       return [
@@ -224,7 +225,7 @@ const Portfolio = () => {
                 >
                   {/* Görsel */}
                   <img
-                    src={img.src}
+                    {...responsiveImg(img.src, "(min-width: 768px) 350px, 240px")}
                     alt={`${activeCategory} Portfolyo Çekimi ${index + 1} - Blurry Ajans`}
                     className="w-full h-full object-cover pointer-events-none select-none"
                     loading="lazy"

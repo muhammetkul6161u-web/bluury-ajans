@@ -38,10 +38,10 @@ const Footer = () => {
             <div>
               <Link to="/" className="no-underline inline-block mb-4">
                 <img
-                  src="/ana sayfa/logo.webp"
-                  alt="Blurry Ajans Profesyonel Fotoğrafçılık Logosu"
+                  src="/ana-sayfa/logo-320.webp"
+                  alt="Blurry Ajans logosu — Ana Sayfa"
                   width="160"
-                  height="64"
+                  height="120"
                   loading="lazy"
                   decoding="async"
                   className="h-16 w-auto object-contain transition-transform duration-500 hover:scale-105"
