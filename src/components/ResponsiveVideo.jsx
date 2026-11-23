@@ -223,7 +223,7 @@ const ResponsiveVideo = ({
 
   return (
     // Konumlandırma çağırandan gelmiyorsa relative (absolute+relative birlikte verilirse Tailwind'de relative kazanır)
-    <div ref={wrapRef} className={`${/(absolute|fixed)/.test(className) ? "" : "relative "}overflow-hidden ${className}`}>
+    <div ref={wrapRef} className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}overflow-hidden ${className}`}>
       {/* Poster: anında görünür (LCP), video hazır olunca üstüne yumuşakça biner */}
       {video ? (
         <PosterPicture video={video} sizes={posterSizes} eager={mode === "hero"} className={`absolute inset-0 ${videoClassName}`} />
