@@ -48,7 +48,7 @@ frontend onu yeni dosyaya çevirir; dışarıdan gelen eski URL'ler nginx'te 301
    mysql bluury_db < deploy/sql/003-video-yollari.sql
    ```
    Son satırdaki SELECT çıktısında yalnızca `/video/...` yolları görünmelidir.
-2. Eski dosyalar **repo üzerinden** silinir (sunucuda elle `rm` yapmayın: deploy'daki `git stash` onları geri getirir):
+2. Eski dosyalar repo üzerinden silindi (2026-12-02). Sunucuda elle `rm` yapmayın: deploy'daki `git stash` silinen dosyaları geri getirir.
 
 | Dosya | Boyut | Yerine |
 |---|---:|---|
