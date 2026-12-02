@@ -9,7 +9,7 @@ const HeroPanel = () => {
     subtitle: 'Her karede duyguyu, hikâyeyi ve zamanı yakalıyoruz. Moda, etkinlik, ürün ve portre çekimlerinde estetik bakış açısıyla markanıza değer katarız.',
     buttonText: 'ÇEKİM PLANLA',
     buttonLink: '/iletisim',
-    mediaUrl: '/ana-sayfa/gozde-video.mp4',
+    mediaUrl: '/video/hero/hero-720.v1.h264.mp4',
     mediaType: 'video',
     isEmbed: false
   });
@@ -27,7 +27,7 @@ const HeroPanel = () => {
             subtitle: data.subtitle || '',
             buttonText: data.buttonText || 'ÇEKİM PLANLA',
             buttonLink: data.buttonLink || '/iletisim',
-            mediaUrl: data.mediaUrl || '/ana-sayfa/gozde-video.mp4',
+            mediaUrl: data.mediaUrl || '/video/hero/hero-720.v1.h264.mp4',
             mediaType: data.mediaType || 'video',
             isEmbed: data.isEmbed || false
           });

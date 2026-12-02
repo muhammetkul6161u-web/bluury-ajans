@@ -19,6 +19,6 @@ export const getMediaUrl = (url) => {
   }
 
   // Geliştirmede yalnızca yüklenen medya (/uploads) backend'den gelir;
-  // public/ klasöründeki dosyaları (ör. /ana-sayfa/gozde-video.mp4) Vite sunar.
+  // public/ klasöründeki dosyaları (ör. /video/hero/hero-720.v1.h264.mp4) Vite sunar.
   return cleanUrl.startsWith('/uploads/') ? `http://localhost:5000${cleanUrl}` : cleanUrl;
 };

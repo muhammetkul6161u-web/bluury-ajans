@@ -250,7 +250,7 @@ router.get('/hero', async (req, res) => {
         data: {
           title: "Anıların Işığında <br /> Profesyonel Çekimler",
           subtitle: "Her karede duyguyu, hikâyeyi ve zamanı yakalıyoruz. Moda, etkinlik, ürün ve portre çekimlerinde estetik bakış açısıyla markanıza değer katarız.",
-          mediaUrl: "/ana-sayfa/gozde-video.mp4",
+          mediaUrl: "/video/hero/hero-720.v1.h264.mp4",
           mediaType: "video",
           buttonText: "ÇEKİM PLANLA",
           buttonLink: "/iletisim"
@@ -260,7 +260,7 @@ router.get('/hero', async (req, res) => {
       hero = await prisma.hero.update({
         where: { id: hero.id },
         data: {
-          mediaUrl: hero.mediaUrl && hero.mediaUrl.trim() !== '' ? hero.mediaUrl : "/ana-sayfa/gozde-video.mp4",
+          mediaUrl: hero.mediaUrl && hero.mediaUrl.trim() !== '' ? hero.mediaUrl : "/video/hero/hero-720.v1.h264.mp4",
           mediaType: "video"
         }
       });

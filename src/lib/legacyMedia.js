@@ -17,7 +17,13 @@ pairs.push(
   ["/ana sayfa/dışresim.webp", "/ana-sayfa/dis-resim.webp"],
   ["/ana sayfa/reklamresim.webp", "/ana-sayfa/reklam-resim.webp"],
   ["/ana sayfa/gözdeçk.webp", "/ana-sayfa/gozde-cekim.webp"],
-  ["/ana sayfa/gözdevideo.mp4", "/ana-sayfa/gozde-video.mp4"],
+  // Eski videolar → scripts/encode-videos.sh ile üretilen sürümlü dosyalar (H.264, her tarayıcıda oynar).
+  // ResponsiveVideo bu yolları manifestle eşleyip ekrana uygun basamağı/codec'i yine kendisi seçer.
+  ["/ana sayfa/gözdevideo.mp4", "/video/hero/hero-720.v1.h264.mp4"],
+  ["/ana-sayfa/gozde-video.mp4", "/video/hero/hero-720.v1.h264.mp4"],
+  ["/Referans/referans1.mp4", "/video/referans1/referans1-540.v1.h264.mp4"],
+  ["/Referans/referans2.mp4", "/video/referans2/referans2-540.v1.h264.mp4"],
+  ["/Referans/referans3.mp4", "/video/referans3/referans3-540.v1.h264.mp4"],
   ["/ana sayfa/logo.webp", "/ana-sayfa/logo.webp"],
   ["/hizmet-gorselleri/düğünhz.webp", "/hizmet-gorselleri/dugun-hz.webp"],
   ["/hizmet-gorselleri/dışhz.webp", "/hizmet-gorselleri/dis-hz.webp"],

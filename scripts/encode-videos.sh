@@ -41,8 +41,11 @@ HERO_END="${HERO_END:-67.90}"       # sahne geçişi: bahçede çift → ~24 sn 
 HERO_CROP_X="${HERO_CROP_X:-0.5}"
 HERO_MOBILE_BUDGET_MB="${HERO_MOBILE_BUDGET_MB:-5.8}"
 REPORT="$OUT_DIR/encode-report.tsv"
+# Eski (yeniden kodlanmamış) dosyalar public/'ten silindikten sonra "preserve" kipi için kaynak
+# git geçmişindeki bu commit'ten alınır (dosyalar orada hâlâ mevcuttur).
+LEGACY_REV="${LEGACY_REV:-c42bfe2}"
 
-# ad | orijinal dosya (SRC_DIR içinde) | yedek (sitedeki mevcut dosya) | tür | sitede kullanılan eski yollar
+# ad | orijinal dosya (SRC_DIR içinde) | yedek (eski dosya; public/'te yoksa git geçmişinden) | tür | sitede kullanılan eski yollar
 JOBS=(
   "hero|hero.mp4|public/ana-sayfa/gozde-video.mp4|hero|/ana-sayfa/gozde-video.mp4"
   "referans1|referans1.mp4|public/Referans/referans1.mp4|ref|/Referans/referans1.mp4"
@@ -133,6 +136,11 @@ for job in "${JOBS[@]}"; do
   src="$SRC_DIR/$orig"; mode=master
   if [[ ! -f "$src" ]]; then
     src="$ROOT/$fallback"; mode=preserve
+    if [[ ! -f "$src" ]] && git -C "$ROOT" cat-file -e "$LEGACY_REV:$fallback" 2>/dev/null; then
+      src="$(mktemp -t "blurry-$name-XXXXXX.mp4")"
+      git -C "$ROOT" show "$LEGACY_REV:$fallback" >"$src"
+      warn "$name: eski dosya public/'ten silinmiş → git geçmişinden alındı ($LEGACY_REV:$fallback)."
+    fi
     warn "$name: orijinal yok ($SRC_DIR/$orig) → mevcut dosya kullanılıyor, 'preserve' kipi."
   fi
   [[ -f "$src" ]] || { warn "$name: kaynak bulunamadı, atlanıyor."; continue; }

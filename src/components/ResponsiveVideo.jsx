@@ -31,6 +31,9 @@ export function findVideo(keyOrUrl) {
   if (!keyOrUrl) return null;
   if (manifest[keyOrUrl]) return manifest[keyOrUrl];
   const url = resolveLegacyMedia(keyOrUrl);
+  // /video/<ad>/<ad>-720.v1.h264.mp4 gibi sürümlü yollar: sürüm (VERSION) değişse de aynı kayda eşlenir
+  const m = /^\/video\/([^/]+)\//.exec(url);
+  if (m && manifest[m[1]]) return manifest[m[1]];
   return Object.values(manifest).find((v) => v.aliases?.includes(url) || v.aliases?.includes(keyOrUrl)) || null;
 }
 
@@ -131,7 +134,7 @@ function PosterPicture({ video, sizes, className, alt = "", eager }) {
 }
 
 const ResponsiveVideo = ({
-  media,                // manifest anahtarı ("hero") veya sitede kullanılan yol ("/Referans/referans1.mp4")
+  media,                // manifest anahtarı ("hero"), sürümlü yol ("/video/hero/hero-720.v1.h264.mp4") veya eski yol
   mode = "hero",        // "hero" | "lazy"
   active = false,       // lazy kipte true olunca hemen yüklenir/oynar
   playing,              // lazy kipte dışarıdan oynat/durdur (ör. hover)

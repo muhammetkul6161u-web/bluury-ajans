@@ -24,6 +24,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FFMPEG="${FFMPEG:-ffmpeg}"
 REALESRGAN="${REALESRGAN:-realesrgan-ncnn-vulkan}"
 INPUT="${INPUT:-$ROOT/public/ana-sayfa/gozde-video.mp4}"
+# Eski 90 sn'lik dosya public/'ten silindiyse git geçmişinden çıkarılır
+if [ ! -f "$INPUT" ] && git -C "$ROOT" cat-file -e "${LEGACY_REV:-c42bfe2}:public/ana-sayfa/gozde-video.mp4" 2>/dev/null; then
+  INPUT="$(mktemp -t blurry-hero-XXXXXX.mp4)"
+  git -C "$ROOT" show "${LEGACY_REV:-c42bfe2}:public/ana-sayfa/gozde-video.mp4" >"$INPUT"
+fi
 OUTPUT="${OUTPUT:-$ROOT/media-source/hero.mp4}"
 TARGET_H="${TARGET_H:-1440}"
 WORK="${WORK:-$(mktemp -d)}"

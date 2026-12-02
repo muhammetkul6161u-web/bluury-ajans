@@ -13,19 +13,19 @@ const REVIEWS = [
     id: 1,
     name: "sayinsumeyyes",
     comment: "Film gibi olmuş, harika bir çekim deneyimi yaşadık!",
-    video: "/Referans/referans1.mp4",
+    video: "/video/referans1/referans1-540.v1.h264.mp4",
   },
   {
     id: 2,
     name: "seyma.eeroll",
     comment: "Çok güzel, beklentilerimizin çok ötesinde bir sonuç oldu.",
-    video: "/Referans/referans2.mp4",
+    video: "/video/referans2/referans2-540.v1.h264.mp4",
   },
   {
     id: 3,
     name: "_sevvalaktass",
     comment: "Hayallerimden daha güzel bir çekim oldu, çok teşekkürler!",
-    video: "/Referans/referans3.mp4",
+    video: "/video/referans3/referans3-540.v1.h264.mp4",
   },
 ];
 
@@ -121,19 +121,19 @@ const Testimonials = () => {
       id: 1,
       clientName: "sayinsumeyyes",
       comment: "Film gibi olmuş, harika bir çekim deneyimi yaşadık!",
-      mediaUrl: "/Referans/referans1.mp4",
+      mediaUrl: "/video/referans1/referans1-540.v1.h264.mp4",
     },
     {
       id: 2,
       clientName: "seyma.eeroll",
       comment: "Çok güzel, beklentilerimizin çok ötesinde bir sonuç oldu.",
-      mediaUrl: "/Referans/referans2.mp4",
+      mediaUrl: "/video/referans2/referans2-540.v1.h264.mp4",
     },
     {
       id: 3,
       clientName: "_sevvalaktass",
       comment: "Hayallerimden daha güzel bir çekim oldu, çok teşekkürler!",
-      mediaUrl: "/Referans/referans3.mp4",
+      mediaUrl: "/video/referans3/referans3-540.v1.h264.mp4",
     }
   ]);
 

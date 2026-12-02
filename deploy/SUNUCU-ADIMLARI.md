@@ -35,19 +35,30 @@ nginx -v                                # 1.25.1+ (http2 on; sözdizimi için)
    ```
 4. Google Search Console: sitemap'i yeniden gönderin (`https://blurryajans.com/sitemap.xml`).
 
-## Canlıda doğrulandıktan sonra silinebilecek eski dosyalar
+## Eski videolar
 
-| Dosya | Boyut | Not |
+Kod, admin paneli varsayılanları ve backend seed'i artık sürümlü dosyaları kullanır
+(`/video/hero/hero-720.v1.h264.mp4`, `/video/referansN/referansN-540.v1.h264.mp4`). Veritabanında eski yol kalsa bile
+frontend onu yeni dosyaya çevirir; dışarıdan gelen eski URL'ler nginx'te 301 ile yönlenir.
+
+1. Veritabanını güncelleyin (002 daha önce çalıştıysa yalnızca 003 yeterli):
+   ```bash
+   cd /var/www/bluuryajans.com
+   mysqldump bluury_db > ~/bluury_db-yedek-$(date +%F).sql
+   mysql bluury_db < deploy/sql/003-video-yollari.sql
+   ```
+   Son satırdaki SELECT çıktısında yalnızca `/video/...` yolları görünmelidir.
+2. Eski dosyalar **repo üzerinden** silinir (sunucuda elle `rm` yapmayın: deploy'daki `git stash` onları geri getirir):
+
+| Dosya | Boyut | Yerine |
 |---|---:|---|
-| `public/ana-sayfa/gozde-video.mp4` | 15,1 MB | eski 90 sn hero; yerine `public/video/hero/*` |
-| `public/Referans/referans1.mp4` | 11,6 MB | yerine `public/video/referans1/*` |
-| `public/Referans/referans2.mp4` | 2,8 MB | yerine `public/video/referans2/*` |
-| `public/Referans/referans3.mp4` | 6,8 MB | yerine `public/video/referans3/*` |
-| `public/splash/splash.webp` | 111 KB | yerine `splash-260.webp` (yalnızca optimize scripti kaynak olarak kullanıyor) |
+| `public/ana-sayfa/gozde-video.mp4` | 15,1 MB | `public/video/hero/*` |
+| `public/Referans/referans1.mp4` | 11,6 MB | `public/video/referans1/*` |
+| `public/Referans/referans2.mp4` | 2,8 MB | `public/video/referans2/*` |
+| `public/Referans/referans3.mp4` | 6,8 MB | `public/video/referans3/*` |
 
-Silmeden önce: DB SQL'leri çalıştırılmış olmalı ve `deploy/nginx/legacy-media-redirects.conf`'a eski video yolları
-için yönlendirme eklenmeli (ör. `/Referans/referans1.mp4` → `/video/referans1/referans1-540.v1.h264.mp4`).
-Admin panelindeki varsayılan değerler (`src/pages/Admin/*Panel.jsx`) de bu yollara güncellenmeli.
+Dosyalar git geçmişinde (`c42bfe2`) kalır; `encode-videos.sh` ve `upscale-optional.sh` gerektiğinde onları oradan alır.
+Elle çıkarmak için: `git show c42bfe2:public/ana-sayfa/gozde-video.mp4 > ~/gozde-video-90sn.mp4`
 
 ## Silinmiş asset'ler (önbellekteki eski HTML → beyaz sayfa)
 

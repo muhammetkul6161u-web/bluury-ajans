@@ -28,17 +28,17 @@ const TestimonialsPanel = () => {
             {
               clientName: "sayinsumeyyes",
               comment: "Film gibi olmuş, harika bir çekim deneyimi yaşadık!",
-              mediaUrl: "/Referans/referans1.mp4"
+              mediaUrl: "/video/referans1/referans1-540.v1.h264.mp4"
             },
             {
               clientName: "seyma.eeroll",
               comment: "Çok güzel, beklentilerimizin çok ötesinde bir sonuç oldu.",
-              mediaUrl: "/Referans/referans2.mp4"
+              mediaUrl: "/video/referans2/referans2-540.v1.h264.mp4"
             },
             {
               clientName: "_sevvalaktass",
               comment: "Hayallerimden daha güzel bir çekim oldu, çok teşekkürler!",
-              mediaUrl: "/Referans/referans3.mp4"
+              mediaUrl: "/video/referans3/referans3-540.v1.h264.mp4"
             }
           ];
           for (const item of initialReviews) {

@@ -12,7 +12,7 @@ import ResponsiveVideo from "@/components/ResponsiveVideo";
 const DEFAULT_HERO = {
   title: "Blurry Ajans",
   subtitle: "Anılarınızı Sanata Dönüştürüyoruz",
-  mediaUrl: "/ana-sayfa/gozde-video.mp4",
+  mediaUrl: "/video/hero/hero-720.v1.h264.mp4",
   mediaType: "video",
   isEmbed: false,
 };
