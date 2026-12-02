@@ -42,8 +42,16 @@ jobs:
             pm2 save
             
             # Frontend Derlemesi (Build)
+            # vite build dist/'i boşaltır; eski HTML'i önbellekte tutan ziyaretçiler için önceki
+            # sürümlerin hash'li asset'leri arşivlenip geri eklenir (30 gün yayında olmayanlar silinir).
             npm install
+            bash scripts/asset-arsivi.sh once
             npm run build
+            bash scripts/asset-arsivi.sh sonra
+
+            # TEK SEFERLİK: 3e76484 deploy'unda silinen 48ea7cc asset'lerini geri ekle
+            # (işaret dosyası sayesinde bir kez çalışır; sonraki bir commit'te bu satır kaldırılabilir)
+            bash scripts/asset-arsivi.sh commit-ekle 48ea7cc || echo "! 48ea7cc asset geri yüklemesi başarısız"
 
             # Nginx Yapılandırmasını Senkronize Et ve Yeniden Yükle
             cp /var/www/bluuryajans.com/deploy/nginx/blurryajans.com.conf /etc/nginx/sites-available/bluuryajans.com

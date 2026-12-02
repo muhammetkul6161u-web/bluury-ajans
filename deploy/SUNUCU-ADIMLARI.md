@@ -48,3 +48,23 @@ nginx -v                                # 1.25.1+ (http2 on; sözdizimi için)
 Silmeden önce: DB SQL'leri çalıştırılmış olmalı ve `deploy/nginx/legacy-media-redirects.conf`'a eski video yolları
 için yönlendirme eklenmeli (ör. `/Referans/referans1.mp4` → `/video/referans1/referans1-540.v1.h264.mp4`).
 Admin panelindeki varsayılan değerler (`src/pages/Admin/*Panel.jsx`) de bu yollara güncellenmeli.
+
+## Silinmiş asset'ler (önbellekteki eski HTML → beyaz sayfa)
+
+`vite build` her deploy'da `dist/` klasörünü boşaltır. Önbellekte eski `index.html` tutan ziyaretçiler silinmiş
+hash'li dosyaları (ör. `/assets/index-048464b2.js`) ister. Deploy artık `scripts/asset-arsivi.sh` ile:
+
+- build'den önce yayındaki `dist/assets` dosyalarını `$HOME/blurry-asset-arsivi/` klasörüne alır,
+- build'den sonra arşivi `dist/assets`'e **mevcut dosyaların üzerine yazmadan** (`cp -n`) geri koyar,
+- 30 günden uzun süredir yayında olmayan dosyaları arşivden siler (`ASSET_SAKLAMA_GUN` ile değiştirilebilir).
+
+48ea7cc'nin asset'leri deploy içinde tek seferlik geri eklenir (`commit-ekle 48ea7cc`, işaret dosyası
+`$HOME/blurry-asset-arsivi/.eklendi-48ea7cc`). Deploy'da başarısız olursa elle:
+
+```bash
+cd /var/www/bluuryajans.com
+bash scripts/asset-arsivi.sh commit-ekle 48ea7cc
+curl -sI https://blurryajans.com/assets/index-048464b2.js | head -1   # 200
+```
+
+Daha eski bir sürümün asset'leri de gerekirse aynı komut o commit'in SHA'sıyla çalıştırılabilir.
