@@ -7,7 +7,7 @@ const GizlilikPolitikasi = () => (
   <LegalLayout
     path="/gizlilik-politikasi"
     title="Gizlilik Politikası"
-    description="Bluury Ajans web sitesinin kişisel verilerin gizliliği ve güvenliğine ilişkin genel yaklaşımı."
+    description="Blurry Ajans web sitesinin kişisel verilerin gizliliği ve güvenliğine ilişkin genel yaklaşımı."
   >
     <p>
       {LEGAL.brand} olarak gizliliğinize önem veriyoruz. Bu sayfa, {LEGAL.domain} sitesinde kişisel verilerinizi nasıl

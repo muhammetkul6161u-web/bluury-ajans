@@ -16,7 +16,7 @@ const CameraBackground = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-br from-[#1A1816] via-[#141210] to-[#0D0C0A]">
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-br from-[#1A1816] via-[#141210] to-[#0D0C0A]">
       
       {/* ── 1. İnteraktif Spotlight (Fare Takibi) ── */}
       <div 
@@ -48,20 +48,20 @@ const CameraBackground = () => {
       {/* REC Indicator */}
       <div className="absolute top-8 right-8 md:top-12 md:right-12 z-20 flex items-center gap-2">
         <div className="w-[6px] h-[6px] md:w-2 md:h-2 rounded-full bg-red-600 animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
-        <span className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] text-white/30 uppercase font-bold">REC</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-white/30 uppercase font-bold">REC</span>
       </div>
 
       {/* Format & Resolution */}
       <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 z-20 flex flex-col gap-1">
-        <span className="font-mono text-[9px] md:text-[10px] tracking-widest text-white/20 uppercase">RAW</span>
+        <span className="font-mono text-[10px] tracking-widest text-white/20 uppercase">RAW</span>
         <span className="font-mono text-[10px] md:text-[11px] tracking-widest text-white/30 uppercase font-bold">4K 60FPS</span>
       </div>
 
       {/* Exposure & Lens Settings */}
       <div className="absolute bottom-8 right-8 md:bottom-12 md:right-12 z-20 flex items-center gap-3 md:gap-5">
-        <span className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] text-white/20">ISO 100</span>
-        <span className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] text-[#C8A45A]/40 font-bold">F/2.8</span>
-        <span className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] text-white/20">1/125s</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-white/20">ISO 100</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-[#C8A45A]/40 font-bold">F/2.8</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-white/20">1/125s</span>
         <span className="font-mono text-[10px] tracking-[0.2em] text-white/20 hidden md:inline">EV -0.3</span>
       </div>
 

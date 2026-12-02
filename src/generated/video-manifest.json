@@ -1,0 +1,117 @@
+{
+ "hero": {
+  "aliases": [
+   "/ana-sayfa/gozde-video.mp4"
+  ],
+  "duration": 24.17,
+  "landscape": [
+   {
+    "tier": 720,
+    "w": 1280,
+    "h": 720,
+    "sources": {
+     "h264": {
+      "src": "/video/hero/hero-720.v1.h264.mp4",
+      "type": "video/mp4; codecs=\"avc1.64001F\"",
+      "bytes": 5157920
+     },
+     "av1": {
+      "src": "/video/hero/hero-720.v1.av1.mp4",
+      "type": "video/mp4; codecs=\"av01.0.05M.10\"",
+      "bytes": 4329786
+     }
+    },
+    "poster": {
+     "avif": "/video/hero/hero-720.v1.poster.avif",
+     "webp": "/video/hero/hero-720.v1.poster.webp"
+    }
+   }
+  ],
+  "portrait": []
+ },
+ "referans1": {
+  "aliases": [
+   "/Referans/referans1.mp4"
+  ],
+  "duration": 91.63,
+  "landscape": [],
+  "portrait": [
+   {
+    "tier": 540,
+    "w": 540,
+    "h": 960,
+    "sources": {
+     "h264": {
+      "src": "/video/referans1/referans1-540.v1.h264.mp4",
+      "type": "video/mp4; codecs=\"avc1.64001F\"",
+      "bytes": 12194621
+     }
+    },
+    "poster": {
+     "avif": "/video/referans1/referans1-540.v1.poster.avif",
+     "webp": "/video/referans1/referans1-540.v1.poster.webp"
+    }
+   }
+  ]
+ },
+ "referans2": {
+  "aliases": [
+   "/Referans/referans2.mp4"
+  ],
+  "duration": 29.87,
+  "landscape": [],
+  "portrait": [
+   {
+    "tier": 540,
+    "w": 540,
+    "h": 960,
+    "sources": {
+     "h264": {
+      "src": "/video/referans2/referans2-540.v1.h264.mp4",
+      "type": "video/mp4; codecs=\"avc1.64001F\"",
+      "bytes": 2978086
+     },
+     "av1": {
+      "src": "/video/referans2/referans2-540.v1.av1.mp4",
+      "type": "video/mp4; codecs=\"av01.0.05M.10\"",
+      "bytes": 2307484
+     }
+    },
+    "poster": {
+     "avif": "/video/referans2/referans2-540.v1.poster.avif",
+     "webp": "/video/referans2/referans2-540.v1.poster.webp"
+    }
+   }
+  ]
+ },
+ "referans3": {
+  "aliases": [
+   "/Referans/referans3.mp4"
+  ],
+  "duration": 44.44,
+  "landscape": [],
+  "portrait": [
+   {
+    "tier": 540,
+    "w": 540,
+    "h": 960,
+    "sources": {
+     "h264": {
+      "src": "/video/referans3/referans3-540.v1.h264.mp4",
+      "type": "video/mp4; codecs=\"avc1.64001F\"",
+      "bytes": 7123817
+     },
+     "av1": {
+      "src": "/video/referans3/referans3-540.v1.av1.mp4",
+      "type": "video/mp4; codecs=\"av01.0.05M.10\"",
+      "bytes": 5064785
+     }
+    },
+    "poster": {
+     "avif": "/video/referans3/referans3-540.v1.poster.avif",
+     "webp": "/video/referans3/referans3-540.v1.poster.webp"
+    }
+   }
+  ]
+ }
+}

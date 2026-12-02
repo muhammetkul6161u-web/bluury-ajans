@@ -1,23 +1,13 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import { LEGAL, LEGAL_PAGES } from "@/pages/legal/legalInfo";
 
 const LegalLayout = ({ path, title, metaTitle, description, children }) => {
-  const url = `https://blurryajans.com${path}`;
   return (
     <PageTransition>
-      <Helmet>
-        <title>{metaTitle || `${title} — Bluury Ajans`}</title>
-        <meta name="description" content={description} />
-        <meta property="og:title" content={`${title} — Bluury Ajans`} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={url} />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={url} />
-      </Helmet>
+      <Seo path={path} />
 
       <div className="bg-[#D6D6D6] pt-28 md:pt-36 pb-16 md:pb-24">
         <article className="legal-prose max-w-3xl mx-4 sm:mx-auto bg-[#FAFAF8] border border-[#C8A45A]/30 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] px-5 py-8 sm:px-10 md:px-14 md:py-12 select-text">
@@ -33,7 +23,7 @@ const LegalLayout = ({ path, title, metaTitle, description, children }) => {
             <ul className="flex flex-wrap gap-x-5 gap-y-2 list-none p-0 m-0">
               {LEGAL_PAGES.filter((p) => p.to !== path).map((p) => (
                 <li key={p.to}>
-                  <Link to={p.to}>{p.label}</Link>
+                  <Link to={p.to} className="inline-flex items-center min-h-[44px]">{p.label}</Link>
                 </li>
               ))}
             </ul>

@@ -1,15 +1,20 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { API_BASE_URL, getMediaUrl } from "@/config/api";
+import { responsiveImg } from "@/lib/images";
 
+// slug: ana sayfadaki "Detayları Gör" bağlantıları /portfolyo#<slug> ile ilgili kategoriyi açar
 const CATEGORIES = [
-  { key: "Dugun", label: "Düğün" },
-  { key: "Dis", label: "Dış Çekim" },
-  { key: "Reklam", label: "Reklam" },
+  { key: "Dugun", label: "Düğün", slug: "dugun" },
+  { key: "Dis", label: "Dış Çekim", slug: "dis-cekim" },
+  { key: "Reklam", label: "Reklam", slug: "reklam" },
 ];
+const categoryFromHash = (hash) => CATEGORIES.find((c) => `#${c.slug}` === hash)?.key;
 
 const Portfolio = () => {
-  const [activeCategory, setActiveCategory] = useState("Dugun");
+  const location = useLocation();
+  const [activeCategory, setActiveCategory] = useState(() => categoryFromHash(location.hash) || "Dugun");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedImg, setSelectedImg] = useState(null);
 
@@ -19,6 +24,18 @@ const Portfolio = () => {
   const minSwipeDistance = 50;
 
   const [dbItems, setDbItems] = useState([]);
+
+  // URL hash'i (#dis-cekim vb.) değişince kategoriyi seç ve galeriye kaydır
+  useEffect(() => {
+    const key = categoryFromHash(location.hash);
+    if (!key) return;
+    setActiveCategory(key);
+    setCurrentIndex(0);
+    const t = setTimeout(() => {
+      document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 350);
+    return () => clearTimeout(t);
+  }, [location.hash]);
   
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/portfolio`)
@@ -51,11 +68,11 @@ const Portfolio = () => {
       ];
     } else if (activeCategory === "Dis") {
       return [
-        { id: "Dis-1", src: "/Portfoy/Dış/dış1.webp", index: 0 },
-        { id: "Dis-2", src: "/Portfoy/Dış/dış2.webp", index: 1 },
-        { id: "Dis-3", src: "/Portfoy/Dış/dış3.webp", index: 2 },
-        { id: "Dis-4", src: "/Portfoy/Dış/dış4.webp", index: 3 },
-        { id: "Dis-5", src: "/Portfoy/Dış/dış5.webp", index: 4 },
+        { id: "Dis-1", src: "/Portfoy/Dis/dis1.webp", index: 0 },
+        { id: "Dis-2", src: "/Portfoy/Dis/dis2.webp", index: 1 },
+        { id: "Dis-3", src: "/Portfoy/Dis/dis3.webp", index: 2 },
+        { id: "Dis-4", src: "/Portfoy/Dis/dis4.webp", index: 3 },
+        { id: "Dis-5", src: "/Portfoy/Dis/dis5.webp", index: 4 },
       ];
     } else if (activeCategory === "Reklam") {
       return [
@@ -128,7 +145,7 @@ const Portfolio = () => {
   return (
     <section 
       id="portfolio" 
-      className="relative min-h-[75vh] md:min-h-[85vh] py-16 md:py-24 bg-transparent overflow-hidden flex flex-col items-center justify-center select-none"
+      className="relative min-h-[75vh] md:min-h-[85vh] py-16 md:py-24 bg-transparent overflow-hidden flex flex-col items-center justify-center select-none scroll-mt-[var(--nav-h)]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -144,11 +161,12 @@ const Portfolio = () => {
             onClick={() => {
               setActiveCategory(cat.key);
               setCurrentIndex(0);
+              window.history.replaceState(window.history.state, "", `#${cat.slug}`);
             }}
-            className={`text-sm md:text-base tracking-[0.2em] uppercase font-semibold transition-all duration-500 relative pb-2 bg-transparent border-none cursor-pointer ${
+            className={`text-sm md:text-base tracking-[0.2em] uppercase font-semibold transition-all duration-500 relative min-h-[44px] px-1 pb-2 bg-transparent border-none cursor-pointer ${
               activeCategory === cat.key
                 ? "text-[#C8A45A] scale-105"
-                : "text-black/60 hover:text-black"
+                : "text-black/70 hover:text-black"
             }`}
           >
             {cat.label}
@@ -224,8 +242,8 @@ const Portfolio = () => {
                 >
                   {/* Görsel */}
                   <img
-                    src={img.src}
-                    alt={`${activeCategory} Portfolyo Çekimi ${index + 1} - Bluury Ajans`}
+                    {...responsiveImg(img.src, "(min-width: 768px) 350px, 240px")}
+                    alt={`${activeCategory} Portfolyo Çekimi ${index + 1} - Blurry Ajans`}
                     className="w-full h-full object-cover pointer-events-none select-none"
                     loading="lazy"
                     decoding="async"
@@ -272,18 +290,20 @@ const Portfolio = () => {
           Sürükleyin veya Okları Kullanın
         </motion.p>
         {/* Navigasyon Noktaları */}
-        <div className="flex items-center gap-2 mt-2 z-30">
+        <div className="flex items-center gap-0.5 mt-2 z-30">
           {images.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => setCurrentIndex(idx)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                currentIndex === idx 
-                  ? "w-6 bg-[#C8A45A]" 
-                  : "bg-black/20 hover:bg-black/45"
-              }`}
+              className="min-w-[32px] min-h-[32px] flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
               aria-label={`Fotoğraf ${idx + 1}`}
-            />
+              aria-current={currentIndex === idx ? "true" : undefined}
+            >
+              <span aria-hidden="true" className={`block h-2 rounded-full transition-all duration-300 ${
+                currentIndex === idx ? "w-6 bg-[#C8A45A]" : "w-2 bg-black/30 hover:bg-black/50"
+              }`} />
+            </button>
           ))}
         </div>
       </div>

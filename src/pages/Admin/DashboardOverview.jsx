@@ -45,7 +45,7 @@ const DashboardOverview = ({ setActiveTab }) => {
               <span className="text-xs font-bold uppercase tracking-widest text-[#C8A45A]">Sistem Durumu: Çevrimiçi</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-heading text-white">
-              Bluury Ajans Yönetim Paneline Hoş Geldiniz
+              Blurry Ajans Yönetim Paneline Hoş Geldiniz
             </h1>
             <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-xl">
               Web sitenizin tüm fotoğraflarını, sinematik videolarını, Google işletme yorumlarını ve müşteri mesajlarını tek noktadan kontrol edin.

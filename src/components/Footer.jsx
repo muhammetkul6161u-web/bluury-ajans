@@ -8,7 +8,7 @@ import { LEGAL_PAGES } from "@/pages/legal/legalInfo";
 import KvkkModal from "@/components/KvkkModal";
 
 const legalLinkClass =
-  "text-xs text-[#999999] font-light tracking-wider hover:text-[#C8A45A] transition-colors no-underline font-sans min-h-[44px] inline-flex items-center";
+  "text-xs text-[#999999] font-light tracking-wider hover:text-[#C8A45A] transition-colors no-underline font-sans min-h-[44px] min-w-[44px] px-1 inline-flex items-center justify-center";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -33,74 +33,74 @@ const Footer = () => {
 
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#C8A45A]/20 to-transparent" />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 relative z-10">
+        <div className="site-container pt-12 md:pt-16 pb-28 md:pb-16 relative z-10" style={{ paddingBottom: "max(7rem, calc(5rem + env(safe-area-inset-bottom)))" }}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mb-12">
             <div>
               <Link to="/" className="no-underline inline-block mb-4">
                 <img
-                  src="/ana sayfa/logo.webp"
-                  alt="Bluury Ajans Profesyonel Fotoğrafçılık Logosu"
+                  src="/ana-sayfa/logo-320.webp"
+                  alt="Blurry Ajans logosu — Ana Sayfa"
                   width="160"
-                  height="64"
+                  height="120"
                   loading="lazy"
                   decoding="async"
                   className="h-16 w-auto object-contain transition-transform duration-500 hover:scale-105"
                 />
               </Link>
-              <p className="text-[#777777] text-sm font-light leading-relaxed max-w-xs mb-6 font-sans">
+              <p className="text-[#A0A0A0] text-sm font-light leading-relaxed max-w-xs mb-6 font-sans">
                 Anılarınızı estetik bir sanata dönüştüren, Trabzon merkezli premium fotoğrafçılık ve yaratıcı ajans.
               </p>
               
               <div className="flex flex-col gap-3">
                 <a href="https://www.instagram.com/blurry_ajans" target="_blank" rel="noopener noreferrer"
-                  aria-label="Bluury Ajans Instagram profilini yeni sekmede ziyaret edin"
+                  aria-label="Blurry Ajans Instagram profili (yeni sekmede açılır)"
                   className="inline-flex items-center gap-2 min-h-[44px] text-[#777777] hover:text-[#C8A45A] transition-colors duration-300 no-underline w-fit">
-                  <Instagram size={24} />
-                  <span className="text-xs font-light font-sans tracking-widest text-[#555555] hover:text-[#C8A45A] uppercase">Instagram</span>
+                  <Instagram size={24} aria-hidden="true" />
+                  <span className="text-xs font-light font-sans tracking-widest text-[#A0A0A0] hover:text-[#C8A45A] uppercase">Instagram</span>
                 </a>
                 
                 <a href="https://wa.me/905364965698" target="_blank" rel="noopener noreferrer"
-                  aria-label="Bluury Ajans ile WhatsApp üzerinden iletişime geçin"
+                  aria-label="WhatsApp ile yazın (yeni sekmede açılır)"
                   className="inline-flex items-center gap-2 min-h-[44px] text-[#777777] hover:text-[#C8A45A] transition-colors duration-300 no-underline w-fit">
-                  <MessageCircle size={24} className="text-[#C8A45A]" />
-                  <span className="text-xs font-light font-sans tracking-widest text-[#555555] hover:text-[#C8A45A] uppercase">WhatsApp</span>
+                  <MessageCircle size={24} className="text-[#C8A45A]" aria-hidden="true" />
+                  <span className="text-xs font-light font-sans tracking-widest text-[#A0A0A0] hover:text-[#C8A45A] uppercase">WhatsApp</span>
                 </a>
               </div>
             </div>
 
             <div>
-              <h4 className="text-lg font-medium text-[#E5E5E5] uppercase tracking-widest mb-6 font-heading">Keşfet</h4>
+              <h2 className="text-lg font-medium text-[#E5E5E5] uppercase tracking-widest mb-6 font-heading">Keşfet</h2>
               <nav aria-label="Footer navigasyon menüsü" className="flex flex-col gap-3">
                 {navLinks.map((link) => (
                   <Link key={link.to} to={link.to}
-                    className="text-[#777777] hover:text-[#C8A45A] text-sm font-light tracking-wide transition-colors duration-300 no-underline font-sans min-h-[38px] flex items-center">
+                    className="text-[#A0A0A0] hover:text-[#C8A45A] text-sm font-light tracking-wide transition-colors duration-300 no-underline font-sans min-h-[44px] flex items-center w-fit">
                     {link.label}
                   </Link>
                 ))}
               </nav>
-              <p className="text-[#666666] text-xs font-light leading-relaxed mt-5 font-sans">
+              <p className="text-[#999999] text-xs font-light leading-relaxed mt-5 font-sans">
                 Hizmet Bölgelerimiz: Trabzon (Ortahisar, Akçaabat, Yomra, Maçka, Uzungöl / Çaykara, Sürmene, Of, Vakfıkebir, Beşikdüzü), Rize ve Giresun.
               </p>
             </div>
 
             <div>
-              <h4 className="text-lg font-medium text-[#E5E5E5] uppercase tracking-widest mb-6 font-heading">Bize Ulaşın</h4>
+              <h2 className="text-lg font-medium text-[#E5E5E5] uppercase tracking-widest mb-6 font-heading">Bize Ulaşın</h2>
               <div className="flex flex-col gap-5">
                 <div className="flex items-start gap-3">
                   <MapPin size={16} className="text-[#C8A45A] mt-1 flex-shrink-0" />
-                  <span className="text-[#777777] text-sm font-light leading-relaxed font-sans">Gazipaşa, Yavuz Selim Blv. No:50, Trabzon</span>
+                  <span className="text-[#A0A0A0] text-sm font-light leading-relaxed font-sans">Gazipaşa, Yavuz Selim Blv. No:50, Trabzon</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone size={16} className="text-[#C8A45A] flex-shrink-0" />
-                  <a href="tel:05364965698" 
+                  <a href="tel:+905364965698"
                     aria-label="0536 496 56 98 numarasını arayın"
-                    className="text-[#777777] hover:text-[#C8A45A] text-sm font-light tracking-widest font-sans no-underline transition-colors">
+                    className="inline-flex items-center min-h-[44px] text-[#A0A0A0] hover:text-[#C8A45A] text-sm font-light tracking-widest font-sans no-underline transition-colors">
                     0536 496 56 98
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail size={16} className="text-[#C8A45A] flex-shrink-0" />
-                  <span className="text-[#777777] text-sm font-light tracking-wider font-sans">info@blurryajans.com</span>
+                  <a href="mailto:info@blurryajans.com" className="inline-flex items-center min-h-[44px] text-[#A0A0A0] hover:text-[#C8A45A] text-sm font-light tracking-wider font-sans no-underline transition-colors">info@blurryajans.com</a>
                 </div>
               </div>
             </div>
@@ -135,7 +135,7 @@ const Footer = () => {
           </nav>
 
           <p className="text-xs text-[#999999] font-light tracking-widest uppercase font-sans text-center md:text-left">
-            © {currentYear} Bluury Ajans. Tüm hakları saklıdır.
+            © {currentYear} Blurry Ajans. Tüm hakları saklıdır.
           </p>
         </div>
       </footer>

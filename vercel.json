@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(assets|Portfoy|Referans|about|ana sayfa|hizmetler|katolog|splash)/(.*)",
+      "source": "/(assets|Portfoy|Referans|about|ana-sayfa|hizmet-gorselleri|katolog|splash|Navbar|video)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

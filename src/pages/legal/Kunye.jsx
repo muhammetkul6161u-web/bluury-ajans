@@ -32,7 +32,7 @@ const Kunye = () => (
   <LegalLayout
     path="/kunye"
     title="Künye"
-    description="6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında Bluury Ajans hizmet sağlayıcı bilgileri."
+    description="6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında Blurry Ajans hizmet sağlayıcı bilgileri."
   >
     <p>
       6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun ve ilgili yönetmelik kapsamında {LEGAL.domain} sitesini

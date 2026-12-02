@@ -27,7 +27,7 @@ const ServicesPanel = () => {
       const data = await res.json();
       if (res.ok) {
         if (data.length === 0) {
-          // Default initial services for Bluury Ajans if empty
+          // Default initial services for Blurry Ajans if empty
           const defaults = [
             {
               title: "Düğün & Dış Çekim",
@@ -45,7 +45,7 @@ const ServicesPanel = () => {
               title: "Etkinlik & Klip Prodüksiyonu",
               shortDesc: "Dinamik kurgu, 4K sinematik kameralar ve profesyonel ses/ışık.",
               description: "<p>Lansman, gala, konser ve özel davetleriniz için anında kurgu ve sosyal medya uyumlu video içerikleri.</p>",
-              mediaUrl: "/Portfoy/Dış/dış1.webp"
+              mediaUrl: "/Portfoy/Dis/dis1.webp"
             }
           ];
           // Seed to backend

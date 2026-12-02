@@ -175,7 +175,7 @@ const MessagesPanel = () => {
               {/* Reply shortcut */}
               <div className="pt-2">
                 <a
-                  href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject || 'Bluury Ajans Çekim Talebi')}`}
+                  href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject || 'Blurry Ajans Çekim Talebi')}`}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C8A45A] hover:bg-[#D4B76A] text-black text-xs font-bold uppercase tracking-wider transition-all"
                 >
                   <Send size={14} /> Müşteriye E-Posta ile Yanıt Ver

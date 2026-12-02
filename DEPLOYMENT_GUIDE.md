@@ -1,6 +1,6 @@
-# 🚀 Bluury Ajans — Hostinger VPS Canlıya Alma Rehberi (Sprint Graphic Mimarisi)
+# 🚀 Blurry Ajans — Hostinger VPS Canlıya Alma Rehberi (Sprint Graphic Mimarisi)
 
-Bu rehber, **Bluury Ajans** web sitesini ve yönetim panelini (Vercel yerine) **Hostinger VPS** sunucunuzda **Nginx + PM2 + MySQL + GitHub Actions (Otomatik Dağıtım)** ile canlıya almak için adım adım hazırlanmıştır.
+Bu rehber, **Blurry Ajans** web sitesini ve yönetim panelini (Vercel yerine) **Hostinger VPS** sunucunuzda **Nginx + PM2 + MySQL + GitHub Actions (Otomatik Dağıtım)** ile canlıya almak için adım adım hazırlanmıştır.
 
 ---
 
@@ -144,7 +144,7 @@ npm run build
 ### 8. Adım: Nginx Yapılandırması
 Projede sizin için hazırladığımız hazır Nginx ayarını kopyalayın:
 ```bash
-sudo cp /var/www/bluuryajans.com/bluuryajans.nginx.conf /etc/nginx/sites-available/bluuryajans.com
+sudo cp /var/www/bluuryajans.com/deploy/nginx/blurryajans.com.conf /etc/nginx/sites-available/bluuryajans.com
 
 # Domaini aktif sitelere bağlayın (Sembolik link)
 sudo ln -s /etc/nginx/sites-available/bluuryajans.com /etc/nginx/sites-enabled/

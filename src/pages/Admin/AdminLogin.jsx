@@ -53,7 +53,7 @@ const AdminLogin = () => {
         <div className="bg-[#111111]/80 backdrop-blur-xl p-10 md:p-12 rounded-3xl border border-white/5 shadow-2xl">
           
           <div className="text-center mb-10">
-            <h1 className="font-heading text-4xl text-white tracking-wide mb-2">BLUURY</h1>
+            <h1 className="font-heading text-4xl text-white tracking-wide mb-2">BLURRY</h1>
             <h2 className="text-[#C8A45A] font-light text-sm tracking-[0.3em] uppercase">Yönetim Paneli</h2>
           </div>
 
@@ -108,7 +108,7 @@ const AdminLogin = () => {
         </div>
         
         <p className="text-center text-white/30 text-xs mt-8 tracking-wider font-light">
-          © {new Date().getFullYear()} Bluury Ajans. Tüm Hakları Saklıdır.
+          © {new Date().getFullYear()} Blurry Ajans. Tüm Hakları Saklıdır.
         </p>
       </motion.div>
     </div>

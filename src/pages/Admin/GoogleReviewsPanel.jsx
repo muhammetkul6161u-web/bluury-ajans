@@ -5,7 +5,7 @@ import { API_BASE_URL } from '@/config/api';
 const GoogleReviewsPanel = () => {
   const [reviews, setReviews] = useState([]);
   const [settings, setSettings] = useState({
-    placeName: 'Bluury Ajans',
+    placeName: 'Blurry Ajans',
     overallRating: 5.0,
     totalReviews: 48,
     googleMapsUrl: 'https://maps.google.com'

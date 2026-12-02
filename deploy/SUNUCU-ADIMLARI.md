@@ -1,0 +1,50 @@
+# duzeltmeler branch'i — sunucuda elle yapılacaklar
+
+Merge'den sonra GitHub Actions `git pull`, `npm run build`, nginx config kopyalama ve `nginx -t && reload` adımlarını
+kendisi yapar. Aşağıdakiler otomatik değildir.
+
+## Merge'den ÖNCE (VPS'te)
+
+```bash
+df -h /var/www                          # boş alan (repo ~40 MB video + ~10 MB görsel büyüdü)
+ffmpeg -hide_banner -encoders | grep -E "svt|aom"   # Aşama B için; yoksa: sudo apt install ffmpeg
+nginx -v                                # 1.25.1+ (http2 on; sözdizimi için)
+```
+
+## Merge'den SONRA
+
+1. Deploy loguna bakın: `nginx -t` başarılı olmalı. Başarısızsa site eski config ile çalışmaya devam eder;
+   hata çoğunlukla include yolundadır (`/var/www/bluuryajans.com/deploy/nginx/*.conf`).
+2. Veritabanı yedeği ve düzeltmeler:
+   ```bash
+   cd /var/www/bluuryajans.com
+   mysqldump -u <kullanici> -p bluury_db > ~/bluury_db-yedek-$(date +%F).sql
+   mysql -u <kullanici> -p bluury_db < deploy/sql/001-marka-adi.sql      # BLUURY → BLURRY
+   mysql -u <kullanici> -p bluury_db < deploy/sql/002-medya-yollari.sql  # eski Türkçe karakterli yollar
+   ```
+   (Frontend her iki durumu da zaten ekranda düzeltir; bu adım kalıcı temizlik içindir.)
+3. Doğrulama:
+   ```bash
+   curl -sI https://blurryajans.com/olmayan-sayfa-test | head -1           # 404
+   curl -sI http://www.blurryajans.com/ | grep -i -E "^HTTP|location"     # 301 → https://blurryajans.com/
+   curl -sI https://www.blurryajans.com/hizmetler | grep -i -E "^HTTP|location"
+   curl -sI -H "Range: bytes=0-100" https://blurryajans.com/video/hero/hero-720.v1.h264.mp4 | grep -i -E "^HTTP|content-range|cache-control|content-type"   # 206, immutable, video/mp4
+   curl -sI "https://blurryajans.com/ana%20sayfa/g%C3%B6zde%C3%A7k.webp" | grep -i -E "^HTTP|location"   # 301 → /ana-sayfa/gozde-cekim.webp
+   curl -s https://blurryajans.com/iletisim | grep -o "<title>[^<]*</title>\|rel=\"canonical\"[^>]*"
+   curl -sI https://blurryajans.com/admin/login | grep -i x-robots-tag      # noindex
+   ```
+4. Google Search Console: sitemap'i yeniden gönderin (`https://blurryajans.com/sitemap.xml`).
+
+## Canlıda doğrulandıktan sonra silinebilecek eski dosyalar
+
+| Dosya | Boyut | Not |
+|---|---:|---|
+| `public/ana-sayfa/gozde-video.mp4` | 15,1 MB | eski 90 sn hero; yerine `public/video/hero/*` |
+| `public/Referans/referans1.mp4` | 11,6 MB | yerine `public/video/referans1/*` |
+| `public/Referans/referans2.mp4` | 2,8 MB | yerine `public/video/referans2/*` |
+| `public/Referans/referans3.mp4` | 6,8 MB | yerine `public/video/referans3/*` |
+| `public/splash/splash.webp` | 111 KB | yerine `splash-260.webp` (yalnızca optimize scripti kaynak olarak kullanıyor) |
+
+Silmeden önce: DB SQL'leri çalıştırılmış olmalı ve `deploy/nginx/legacy-media-redirects.conf`'a eski video yolları
+için yönlendirme eklenmeli (ör. `/Referans/referans1.mp4` → `/video/referans1/referans1-540.v1.h264.mp4`).
+Admin panelindeki varsayılan değerler (`src/pages/Admin/*Panel.jsx`) de bu yollara güncellenmeli.

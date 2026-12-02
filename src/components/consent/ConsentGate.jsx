@@ -33,7 +33,7 @@ const ConsentGate = ({
             sağlayıcıya (yurt dışına) aktarılabilir ve çerez kullanılabilir.{" "}
             <Link to="/acik-riza-metni" className="underline text-[#E8CF96] hover:text-white">Açık Rıza Metni</Link>
           </p>
-          <div className="flex flex-col gap-2 items-center">
+          <div className="flex flex-col gap-0.5 items-center">
             <button
               type="button"
               onClick={() => setLoadedOnce(true)}
@@ -44,7 +44,7 @@ const ConsentGate = ({
             <button
               type="button"
               onClick={() => grant(category)}
-              className="min-h-[36px] px-3 text-[11px] text-white/80 hover:text-white underline bg-transparent border-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+              className="min-h-[44px] px-3 text-xs text-white/90 hover:text-white underline bg-transparent border-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
             >
               Bu tür içeriklere her zaman izin ver
             </button>
@@ -53,7 +53,7 @@ const ConsentGate = ({
                 href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] text-white/80 hover:text-white underline"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs text-white/90 hover:text-white underline"
               >
                 {externalLabel || "Sağlayıcının sitesinde aç"}
               </a>

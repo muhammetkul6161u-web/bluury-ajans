@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import About from "@/components/About";
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
@@ -17,16 +17,7 @@ const Hakkimizda = () => {
 
   return (
     <PageTransition>
-      <Helmet>
-        <title>Hakkımızda — Bluury Ajans | Trabzon Fotoğrafçılık ve Prodüksiyon Ajansı</title>
-        <meta name="description" content="Bluury Ajans (Blurry Ajans) hikâyesini keşfedin. Trabzon Ortahisar merkezli modern ve lüks fotoğrafçılık stüdyomuzda düğün, dış çekim, ürün ve kurumsal reklam prodüksiyonu." />
-        <meta property="og:title" content="Hakkımızda — Bluury Ajans | Trabzon Fotoğrafçılık Ajansı" />
-        <meta property="og:description" content="Bluury Ajans'ın hikâyesini keşfedin. Trabzon merkezli profesyonel fotoğrafçılık ve video çekim stüdyosu." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://blurryajans.com/hakkimizda" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://blurryajans.com/hakkimizda" />
-      </Helmet>
+      <Seo path="/hakkimizda" />
 
       <div className="relative z-10 bg-[#D6D6D6] overflow-hidden">
         {/* Lüks Arka Plan Tasarımı */}
@@ -40,7 +31,7 @@ const Hakkimizda = () => {
         {/* Tüm sayfayı saran açık tema */}
         <div className="relative z-10 bg-transparent">
           {/* Hikâyemiz */}
-          <section className="py-16 md:py-24">
+          <section className="section-y">
             <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
               <div className="mb-10">
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -64,7 +55,7 @@ const Hakkimizda = () => {
           </section>
 
           {/* Değerlerimiz */}
-          <section className="py-16 md:py-24 bg-[#CECECE] border-t border-black/5">
+          <section className="section-y bg-[#CECECE] border-t border-black/5">
             <div className="max-w-6xl mx-auto px-6 md:px-12">
               <div className="text-center mb-14">
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -81,7 +72,7 @@ const Hakkimizda = () => {
                       <v.icon className="text-[#C8A45A]" size={24} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-heading text-xl text-[#1A1A1A] mb-3">{v.title}</h3>
-                    <p className="text-[#8A8C8E] text-sm font-light leading-relaxed">{v.desc}</p>
+                    <p className="text-[#555555] text-sm font-light leading-relaxed">{v.desc}</p>
                   </motion.div>
                 ))}
               </div>

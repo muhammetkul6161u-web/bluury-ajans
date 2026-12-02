@@ -1,6 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -12,7 +12,8 @@ import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import CookieConsent from "@/components/consent/CookieConsent";
 
 // Main Pages
-const AnaSayfa = lazy(() => import("@/pages/AnaSayfa"));
+// Ana sayfa giriş noktasıdır: ilk React çiziminde doğrudan hero gelsin (Suspense yükleyicisi LCP'yi geciktiriyordu)
+import AnaSayfa from "@/pages/AnaSayfa";
 const Hizmetler = lazy(() => import("@/pages/Hizmetler"));
 const Portfolyo = lazy(() => import("@/pages/Portfolyo"));
 const Iletisim = lazy(() => import("@/pages/Iletisim"));
@@ -103,8 +104,11 @@ const MainLayout = () => {
 };
 
 function App() {
+  // Splash yalnızca oturumdaki ilk ziyarette ve en fazla ~800 ms görünür; içeriğin yüklenmesini
+  // beklemez (sayfa arkada hemen render edilir) ve hareket azaltma tercihinde hiç gösterilmez.
   const [showSplash, setShowSplash] = useState(() => {
     if (typeof window === "undefined") return false;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
     const isBot =
       typeof navigator !== "undefined" &&
       /bot|googlebot|crawler|spider|robot|crawling|lighthouse|inspect|headless|chrome-lighthouse|pagespeed|gtmetrix|bingbot|yandex/i.test(
@@ -112,7 +116,7 @@ function App() {
       );
     if (isBot) return false;
     try {
-      if (sessionStorage.getItem("bluury_splash_seen")) return false;
+      if (sessionStorage.getItem("blurry_splash_seen")) return false;
     } catch {}
     return true;
   });
@@ -120,14 +124,15 @@ function App() {
   useEffect(() => {
     if (!showSplash) return;
     try {
-      sessionStorage.setItem("bluury_splash_seen", "1");
+      sessionStorage.setItem("blurry_splash_seen", "1");
     } catch {}
-    const timer = setTimeout(() => setShowSplash(false), 2200);
+    const timer = setTimeout(() => setShowSplash(false), 550);
     return () => clearTimeout(timer);
   }, [showSplash]);
 
   return (
-    <>
+    // Hareket azaltma tercihi framer-motion animasyonlarına da uygulanır
+    <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {showSplash && <SplashScreen />}
       </AnimatePresence>
@@ -147,7 +152,7 @@ function App() {
         </Suspense>
         </ConsentProvider>
       </BrowserRouter>
-    </>
+    </MotionConfig>
   );
 }
 

@@ -250,7 +250,7 @@ router.get('/hero', async (req, res) => {
         data: {
           title: "Anıların Işığında <br /> Profesyonel Çekimler",
           subtitle: "Her karede duyguyu, hikâyeyi ve zamanı yakalıyoruz. Moda, etkinlik, ürün ve portre çekimlerinde estetik bakış açısıyla markanıza değer katarız.",
-          mediaUrl: "/ana sayfa/gözdevideo.mp4",
+          mediaUrl: "/ana-sayfa/gozde-video.mp4",
           mediaType: "video",
           buttonText: "ÇEKİM PLANLA",
           buttonLink: "/iletisim"
@@ -260,7 +260,7 @@ router.get('/hero', async (req, res) => {
       hero = await prisma.hero.update({
         where: { id: hero.id },
         data: {
-          mediaUrl: hero.mediaUrl && hero.mediaUrl.trim() !== '' ? hero.mediaUrl : "/ana sayfa/gözdevideo.mp4",
+          mediaUrl: hero.mediaUrl && hero.mediaUrl.trim() !== '' ? hero.mediaUrl : "/ana-sayfa/gozde-video.mp4",
           mediaType: "video"
         }
       });
@@ -294,7 +294,7 @@ router.get('/about', async (req, res) => {
       about = await prisma.about.create({
         data: {
           title: "Hakkımızda",
-          content: "<p>Bluury Ajans, anılarınızı en estetik ve profesyonel biçimde ölümsüzleştirmek için kurulmuştur.</p>",
+          content: "<p>Blurry Ajans, anılarınızı en estetik ve profesyonel biçimde ölümsüzleştirmek için kurulmuştur.</p>",
           mission: "<p>Görevimiz</p>",
           vision: "<p>Vizyonumuz</p>"
         }
@@ -414,14 +414,14 @@ router.get('/google-reviews', async (req, res) => {
     const reviews = await prisma.googleReview.findMany({
       orderBy: { createdAt: 'desc' }
     });
-    // If empty, auto-seed realistic Bluury Ajans Google reviews
+    // If empty, auto-seed realistic Blurry Ajans Google reviews
     if (reviews.length === 0) {
       const seeded = await prisma.googleReview.createMany({
         data: [
           {
             authorName: "Elif & Burak Demir",
             rating: 5,
-            text: "Düğün hikayesi ve dış çekimimiz için Bluury Ajans ile çalıştık. Samimiyetleri, enerjileri ve çektikleri efsane kareler için sonsuz teşekkür ederiz! Fotoğraflarımız adeta Vogue kapağı gibi oldu.",
+            text: "Düğün hikayesi ve dış çekimimiz için Blurry Ajans ile çalıştık. Samimiyetleri, enerjileri ve çektikleri efsane kareler için sonsuz teşekkür ederiz! Fotoğraflarımız adeta Vogue kapağı gibi oldu.",
             relativeTime: "2 hafta önce",
             isVisible: true
           },
@@ -529,7 +529,7 @@ router.get('/google-settings', async (req, res) => {
     if (!setting) {
       setting = await prisma.googleSetting.create({
         data: {
-          placeName: "Bluury Ajans",
+          placeName: "Blurry Ajans",
           overallRating: 5.0,
           totalReviews: 48,
           googleMapsUrl: "https://maps.google.com"

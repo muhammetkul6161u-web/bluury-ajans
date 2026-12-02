@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Instagram, Heart, MessageCircle } from "lucide-react";
 import InstagramModal from "./InstagramModal";
 
-const IMAGES = Array.from({ length: 7 }, (_, i) => `/ana sayfa/ins${i + 1}.webp`);
+const IMAGES = Array.from({ length: 7 }, (_, i) => `/ana-sayfa/ins${i + 1}.webp`);
 const SCROLL_IMAGES = [...IMAGES, ...IMAGES, ...IMAGES];
 
 const InstagramFeed = () => {
@@ -81,7 +81,7 @@ const InstagramFeed = () => {
                 <div className="relative h-[300px] md:h-[340px] overflow-hidden">
                   <img
                     src={src}
-                    alt={`Instagram Çekimi ${index + 1} - Bluury Ajans`}
+                    alt={`Instagram Çekimi ${index + 1} - Blurry Ajans`}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-all duration-500 ease-out group-hover/item:scale-105"
