@@ -236,7 +236,7 @@ function generateRouteHtml(templateHtml, route, page, { notFound = false } = {})
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(page.title)}</title>`);
   html = setMeta(html, "name", "description", page.description);
-  html = setMeta(html, "name", "robots", page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+  html = setMeta(html, "name", "robots", page.noindex ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   html = canonicalUrl
     ? html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
     : html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, "");

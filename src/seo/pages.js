@@ -128,7 +128,7 @@ export const PAGES = {
 };
 
 export const NOT_FOUND_PAGE = {
-  title: "Sayfa Bulunamadı (404) | Blurry Ajans",
+  title: "Sayfa Bulunamadı — Blurry Ajans",
   description: "Aradığınız sayfa bulunamadı. Blurry Ajans ana sayfasına veya iletişim sayfasına dönebilirsiniz.",
   noindex: true,
 };

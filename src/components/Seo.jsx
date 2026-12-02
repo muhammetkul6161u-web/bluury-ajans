@@ -15,7 +15,7 @@ const Seo = ({ path, notFound = false }) => {
     <Helmet prioritizeSeoTags>
       <title>{page.title}</title>
       <meta name="description" content={page.description} />
-      {page.noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+      {page.noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
       {url && <link rel="canonical" href={url} />}
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content={page.ogType || "website"} />
