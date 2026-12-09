@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Clock, X, Send, MessageCircle } from 'lucide-react
 import { useToast } from '@/components/ui/use-toast';
 import DecoratedHeading from "@/components/DecoratedHeading";
 import { API_BASE_URL } from "@/config/api";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ConsentGate from "@/components/consent/ConsentGate";
 import { trackEvent } from "@/lib/analytics";
 
@@ -27,7 +27,28 @@ const MapPlaceholder = () => (
   </div>
 );
 
+// Alan doğrulaması (backend'deki kurallarla aynı: backend/routes/api.js → POST /messages)
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const validateField = (name, value) => {
+  const v = (value || "").trim();
+  if (name === "name") {
+    if (!v) return "Lütfen adınızı ve soyadınızı yazın.";
+    if (v.length < 2) return "Adınız en az 2 karakter olmalı.";
+  }
+  if (name === "email") {
+    if (!v) return "Size dönebilmemiz için e-posta adresinizi yazın.";
+    if (!EMAIL_RE.test(v)) return "Geçerli bir e-posta adresi yazın (ör. ad@ornek.com).";
+  }
+  if (name === "message") {
+    if (!v) return "Lütfen çekim talebinizi ya da sorunuzu yazın.";
+    if (v.length < 5) return "Mesajınız en az 5 karakter olmalı.";
+  }
+  return "";
+};
+const FIELDS = ["name", "email", "message"];
+
 const Contact = () => {
+  const navigate = useNavigate();
   const [ref, isInView] = useInView({ threshold: 0.2 });
   const { toast } = useToast();
   const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
@@ -35,16 +56,59 @@ const Contact = () => {
   const [isSending, setIsSending] = useState(false);
   // Ekran okuyucular ve görsel geri bildirim için form durumu (aria-live)
   const [status, setStatus] = useState({ type: null, text: "" });
+  // Alan bazlı hata mesajları (alanın altında gösterilir, aria-describedby ile bağlıdır)
+  const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    // Hata gösterilen alan düzeltilirken mesaj anında güncellenir
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    if (!FIELDS.includes(name)) return;
+    // Boş bırakılıp geçilen alanda hemen uyarı verme; yazılmış ama hatalıysa göster
+    if (!value.trim() && !errors[name]) return;
+    // Mesaj biraz gecikmeyle gösterilir: alan "Gönder"e tıklanırken odağı kaybettiğinde hata metni
+    // butonu aşağı itip tıklamayı boşa düşürmesin (gönderimde zaten tüm alanlar doğrulanır).
+    const message = validateField(name, value);
+    setTimeout(() => setErrors((prev) => (prev[name] === message ? prev : { ...prev, [name]: message })), 250);
+  };
+
+  const fieldProps = (name) => ({
+    "aria-invalid": errors[name] ? "true" : undefined,
+    "aria-describedby": errors[name] ? `contact-${name}-hata` : undefined,
+    onBlur: handleBlur,
+  });
+  const inputClass = (name, extra = "") =>
+    `w-full px-4 py-3.5 rounded-xl bg-white/70 border text-black placeholder-black/35 focus:outline-none focus:ring-1 transition-all text-base md:text-sm font-semibold shadow-sm ${extra} ${
+      errors[name] ? "border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]" : "border-black/15 focus:border-[#C8A45A] focus:ring-[#C8A45A]"
+    }`;
+  const FieldError = ({ name }) =>
+    errors[name] ? (
+      <p id={`contact-${name}-hata`} className="mt-1.5 text-sm font-semibold text-[#B42318]">
+        {errors[name]}
+      </p>
+    ) : null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSending) return;
-    setIsSending(true);
     setStatus({ type: null, text: "" });
+
+    // Gönderimden önce tüm alanları doğrula; hatalı ilk alana odaklan
+    const nextErrors = Object.fromEntries(FIELDS.map((n) => [n, validateField(n, formData[n])]));
+    setErrors(nextErrors);
+    const firstInvalid = FIELDS.find((n) => nextErrors[n]);
+    if (firstInvalid) {
+      setStatus({ type: "error", text: "Lütfen işaretli alanları düzeltin." });
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
+      return;
+    }
+
+    setIsSending(true);
     try {
       const res = await fetch(`${API_BASE_URL}/api/messages`, {
         method: 'POST',
@@ -58,16 +122,25 @@ const Contact = () => {
       });
 
       if (res.ok) {
-        toast({
-          title: "Mesajınız Başarıyla İletildi!",
-          description: "Talebiniz ekibimize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.",
-          duration: 4000,
-        });
-        setFormData({ name: '', email: '', message: '', website: '' });
-        setStatus({ type: "success", text: "Mesajınız iletildi. En kısa sürede sizinle iletişime geçeceğiz." });
         trackEvent("generate_lead", { form: "iletisim" });
+        const ad = formData.name.trim().split(/\s+/)[0];
+        setFormData({ name: '', email: '', message: '', website: '' });
+        setErrors({});
+        navigate("/tesekkurler", { state: { ad, kaynak: "form" } });
+        return;
       } else {
-        setStatus({ type: "error", text: "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya WhatsApp'tan yazın." });
+        // Sunucunun doğrulama mesajını (400) olduğu gibi göster
+        let serverMessage = "";
+        try { serverMessage = (await res.json())?.message || ""; } catch {}
+        const tooMany = res.status === 429;
+        setStatus({
+          type: "error",
+          text: tooMany
+            ? "Kısa sürede çok fazla mesaj gönderildi. Lütfen biraz sonra tekrar deneyin veya WhatsApp'tan yazın."
+            : res.status === 400 && serverMessage
+              ? serverMessage
+              : "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya WhatsApp'tan yazın.",
+        });
         toast({
           title: "Mesaj Gönderilemedi",
           description: "Lütfen daha sonra tekrar deneyiniz veya WhatsApp'tan yazınız.",
@@ -188,24 +261,27 @@ const Contact = () => {
             <h2 className="font-heading text-fluid-h3 text-[#8A6D2E] mb-8 font-bold text-center md:text-left">
               Size Ulaşalım
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-6 flex-grow flex flex-col" aria-describedby="form-kvkk-notu" noValidate={false}>
+            <form onSubmit={handleSubmit} className="space-y-6 flex-grow flex flex-col" aria-describedby="form-kvkk-notu" noValidate>
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-bold text-black mb-2 tracking-wider uppercase">Adınız Soyadınız</label>
                 <input type="text" id="contact-name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} autoComplete="name"
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/70 border border-black/15 text-black placeholder-black/35 focus:outline-none focus:border-[#C8A45A] focus:ring-1 focus:ring-[#C8A45A] transition-all text-base md:text-sm font-semibold shadow-sm"
+                  {...fieldProps("name")} className={inputClass("name")}
                   placeholder="Örn: Ahmet Yılmaz" />
+                <FieldError name="name" />
               </div>
               <div>
                 <label htmlFor="contact-email" className="block text-xs font-bold text-black mb-2 tracking-wider uppercase">E-Posta Adresiniz</label>
-                <input type="email" id="contact-email" name="email" value={formData.email} onChange={handleChange} required maxLength={254} autoComplete="email"
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/70 border border-black/15 text-black placeholder-black/35 focus:outline-none focus:border-[#C8A45A] focus:ring-1 focus:ring-[#C8A45A] transition-all text-base md:text-sm font-semibold shadow-sm"
+                <input type="email" id="contact-email" name="email" value={formData.email} onChange={handleChange} required maxLength={254} autoComplete="email" inputMode="email"
+                  {...fieldProps("email")} className={inputClass("email")}
                   placeholder="Örn: ahmet@example.com" />
+                <FieldError name="email" />
               </div>
               <div className="flex-grow">
                 <label htmlFor="contact-message" className="block text-xs font-bold text-black mb-2 tracking-wider uppercase">Mesajınız</label>
                 <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required maxLength={5000}
-                  className="w-full h-[150px] px-4 py-3.5 rounded-xl bg-white/70 border border-black/15 text-black placeholder-black/35 focus:outline-none focus:border-[#C8A45A] focus:ring-1 focus:ring-[#C8A45A] transition-all resize-none text-base md:text-sm font-semibold shadow-sm"
+                  {...fieldProps("message")} className={inputClass("message", "h-[150px] resize-none")}
                   placeholder="Projeniz hakkında bize bilgi verin..." />
+                <FieldError name="message" />
               </div>
               
               {/* Bot tuzağı (honeypot): ekran dışında, ekran okuyuculardan ve klavyeden gizli */}

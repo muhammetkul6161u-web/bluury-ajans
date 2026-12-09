@@ -30,5 +30,6 @@ export const LEGAL_PAGES = [
   { to: "/acik-riza-metni", label: "Açık Rıza Metni" },
   { to: "/cerez-politikasi", label: "Çerez Politikası" },
   { to: "/gizlilik-politikasi", label: "Gizlilik Politikası" },
+  { to: "/kullanim-kosullari", label: "Kullanım Koşulları" },
   { to: "/kunye", label: "Künye" },
 ];

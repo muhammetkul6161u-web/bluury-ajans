@@ -26,7 +26,7 @@ export const faqSchema = (faqs) => ({
   })),
 });
 
-/** Sitemap'e girer (404 ve admin hariç). */
+/** Sitemap'e girer (404, admin ve sitemap: false olanlar hariç). */
 export const PAGES = {
   "/": {
     title: "Blurry Ajans | Trabzon Düğün, Dış Çekim, Reklam Fotoğrafçısı",
@@ -116,6 +116,21 @@ export const PAGES = {
     ogType: "article",
     changefreq: "yearly",
     priority: "0.3",
+  },
+  "/kullanim-kosullari": {
+    title: "Kullanım Koşulları | Blurry Ajans",
+    description: "blurryajans.com web sitesinin kullanım koşulları: içeriklerin ve görsellerin kullanımı, sorumluluk ve uygulanacak hukuk.",
+    breadcrumb: "Kullanım Koşulları",
+    ogType: "article",
+    changefreq: "yearly",
+    priority: "0.3",
+  },
+  "/tesekkurler": {
+    title: "Teşekkürler — Mesajınız Alındı | Blurry Ajans",
+    description: "Mesajınız Blurry Ajans'a ulaştı. Ekibimiz en geç 24 saat içinde sizinle iletişime geçecek.",
+    breadcrumb: "Teşekkürler",
+    noindex: true, // form sonrası sayfa: arama sonuçlarında görünmez
+    sitemap: false,
   },
   "/kunye": {
     title: "Künye — Hizmet Sağlayıcı Bilgileri | Blurry Ajans",

@@ -19,6 +19,7 @@ const Portfolyo = lazy(() => import("@/pages/Portfolyo"));
 const Iletisim = lazy(() => import("@/pages/Iletisim"));
 const Hakkimizda = lazy(() => import("@/pages/Hakkimizda"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
+const Tesekkurler = lazy(() => import("@/pages/Tesekkurler"));
 
 // Legal Pages
 const KvkkAydinlatma = lazy(() => import("@/pages/legal/KvkkAydinlatma"));
@@ -26,6 +27,7 @@ const AcikRiza = lazy(() => import("@/pages/legal/AcikRiza"));
 const CerezPolitikasi = lazy(() => import("@/pages/legal/CerezPolitikasi"));
 const GizlilikPolitikasi = lazy(() => import("@/pages/legal/GizlilikPolitikasi"));
 const Kunye = lazy(() => import("@/pages/legal/Kunye"));
+const KullanimKosullari = lazy(() => import("@/pages/legal/KullanimKosullari"));
 
 // Admin Pages
 const AdminLogin = lazy(() => import("@/pages/Admin/AdminLogin"));
@@ -55,6 +57,8 @@ const AnimatedRoutes = () => {
         <Route path="/cerez-politikasi" element={<CerezPolitikasi />} />
         <Route path="/gizlilik-politikasi" element={<GizlilikPolitikasi />} />
         <Route path="/kunye" element={<Kunye />} />
+        <Route path="/kullanim-kosullari" element={<KullanimKosullari />} />
+        <Route path="/tesekkurler" element={<Tesekkurler />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>

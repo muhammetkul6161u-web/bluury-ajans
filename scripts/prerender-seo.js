@@ -181,6 +181,7 @@ const ROUTE_CHUNKS = {
   "/hizmetler": "Hizmetler", "/portfolyo": "Portfolyo", "/hakkimizda": "Hakkimizda", "/iletisim": "Iletisim",
   "/kvkk-aydinlatma-metni": "KvkkAydinlatma", "/acik-riza-metni": "AcikRiza", "/cerez-politikasi": "CerezPolitikasi",
   "/gizlilik-politikasi": "GizlilikPolitikasi", "/kunye": "Kunye", "/404": "NotFound",
+  "/kullanim-kosullari": "KullanimKosullari", "/tesekkurler": "Tesekkurler",
 };
 const assetFiles = fs.existsSync(path.join(distDir, "assets")) ? fs.readdirSync(path.join(distDir, "assets")) : [];
 // Hero başlığının yazı tipi erken yüklenir: statik kabuk ile React hero aynı fontla boyanır (LCP sıçramaz)
@@ -270,7 +271,7 @@ function generateRouteHtml(templateHtml, route, page, { notFound = false } = {})
 }
 
 function buildSitemap(today) {
-  const urls = Object.entries(PAGES).map(([route, p]) => {
+  const urls = Object.entries(PAGES).filter(([, p]) => p.sitemap !== false).map(([route, p]) => {
     const images = (p.images || [])
       .map(([src, title]) => `\n    <image:image>\n      <image:loc>${BASE_URL}${encodeURI(src)}</image:loc>\n      <image:title>${esc(title)}</image:title>\n    </image:image>`)
       .join("");
@@ -299,7 +300,7 @@ function run() {
 
   const today = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), buildSitemap(today), "utf-8");
-  console.log(`✓ sitemap.xml (${Object.keys(PAGES).length} URL, lastmod ${today})`);
+  console.log(`✓ sitemap.xml (${Object.values(PAGES).filter((p) => p.sitemap !== false).length} URL, lastmod ${today})`);
 }
 
 run();

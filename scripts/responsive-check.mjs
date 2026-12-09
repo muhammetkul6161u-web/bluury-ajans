@@ -44,6 +44,8 @@ const PAGES = [
   ["cerez", "/cerez-politikasi"],
   ["gizlilik", "/gizlilik-politikasi"],
   ["kunye", "/kunye"],
+  ["kullanim", "/kullanim-kosullari"],
+  ["tesekkurler", "/tesekkurler"],
   ["404", "/olmayan-sayfa-test"],
 ];
 
@@ -98,7 +100,9 @@ for (const [w, h] of SIZES) {
 
   for (const [name, route] of PAGES) {
     await page.goto(BASE_URL + route, { waitUntil: "load" });
-    await page.waitForTimeout(600);
+    // Lazy yüklenen sayfa bileşeninin (ve H1'inin) gelmesini bekle; yavaş makinede sabit bekleme yetmiyor
+    await page.waitForSelector("h1", { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(400);
     // Sayfayı aşağı kaydırarak whileInView öğelerini tetikle, sonra başa dön
     await page.evaluate(async () => {
       const step = window.innerHeight * 0.8;
