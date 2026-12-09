@@ -41,6 +41,15 @@ const COOKIES = [
       "Sitede gömülü video bulunması halinde videonun oynatılması. Videolar çerezsiz (youtube-nocookie.com) modda ve yalnızca yüklemeniz halinde açılır.",
     duration: "Google tarafından belirlenir (ör. YSC oturum süresince, VISITOR_INFO1_LIVE 6 ay)",
   },
+  {
+    name: "_ga, _ga_3FX5HK0N1Y",
+    provider: "Google Analytics 4 (Google Ireland Ltd. / Google LLC)",
+    party: "3. taraf hizmet, 1. taraf çerez (blurryajans.com)",
+    category: "Analitik",
+    purpose:
+      "Ziyaretçileri ayırt ederek sayfa görüntüleme, kaydırma, tıklama ve iletişim formu gönderimi gibi kullanım istatistiklerinin ölçülmesi. Reklam ve kişiselleştirme özellikleri kapalıdır. Yalnızca onay vermeniz halinde.",
+    duration: "2 yıl (Google Analytics'teki olay verileri 2 ay saklanır)",
+  },
 ];
 
 const CerezPolitikasi = () => {
@@ -77,7 +86,8 @@ const CerezPolitikasi = () => {
           sağlar. Yalnızca onayınızla kullanılır.
         </li>
         <li>
-          <strong>Analitik çerezler:</strong> Ziyaret istatistiklerini ölçer. Sitemizde şu anda <strong>kullanılmamaktadır</strong>.
+          <strong>Analitik çerezler:</strong> Ziyaret istatistiklerini Google Analytics 4 ile ölçer. Yalnızca onayınızla
+          kullanılır; onay vermezseniz Google Analytics yüklenmez ve Google'a istek gönderilmez.
         </li>
         <li>
           <strong>Pazarlama çerezleri:</strong> Reklam ve yeniden hedefleme için kullanılır. Sitemizde şu anda{" "}

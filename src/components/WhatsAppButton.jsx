@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { useConsent } from "@/components/consent/ConsentProvider";
+import { trackEvent } from "@/lib/analytics";
 
 // Çerez bandı açıkken buton bandın üstüne kayar (bant yüksekliği ölçülür, bant koduna dokunulmaz)
 const useCookieBannerHeight = (visible) => {
@@ -48,6 +49,7 @@ const WhatsAppButton = () => {
         <motion.a
           key={location.pathname} // Sayfa geçişlerinde tetiklenmesi için key olarak pathname kullanıyoruz
           href={whatsappUrl}
+          onClick={() => trackEvent("whatsapp_click", { konum: "sabit_buton", sayfa: location.pathname })}
           target="_blank"
           rel="noopener noreferrer"
           initial={{ opacity: 0, scale: 0.3, y: 35 }}

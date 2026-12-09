@@ -6,9 +6,11 @@ import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import LightCameraBackground from "@/components/LightCameraBackground";
 import KvkkAccordion from "@/components/KvkkAccordion";
+import { trackEvent } from "@/lib/analytics";
 
 const Iletisim = () => {
   const openWhatsApp = () => {
+    trackEvent("whatsapp_click", { konum: "iletisim_alt" });
     window.open("https://wa.me/905364965698", "_blank", "noopener,noreferrer");
   };
 

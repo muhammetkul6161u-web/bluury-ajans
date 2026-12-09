@@ -112,8 +112,8 @@ const KvkkAydinlatmaIcerik = () => (
           </tr>
           <tr>
             <td>
-              Google Haritalar, gömülü video gibi 3. taraf içeriklerin gösterilmesi; ileride kullanılması halinde
-              analitik ve pazarlama çerezleri
+              Google Haritalar, gömülü video gibi 3. taraf içeriklerin gösterilmesi ve Google Analytics ile ziyaret
+              istatistiklerinin ölçülmesi; ileride kullanılması halinde pazarlama çerezleri
             </td>
             <td>İşlem güvenliği, çerez kimlikleri</td>
             <td>
@@ -178,8 +178,8 @@ const KvkkAydinlatmaIcerik = () => (
             </td>
           </tr>
           <tr>
-            <td>Google (Haritalar, YouTube)</td>
-            <td>Harita ve video gösterimi</td>
+            <td>Google (Haritalar, YouTube, Analytics)</td>
+            <td>Harita ve video gösterimi; ziyaret istatistiklerinin ölçülmesi</td>
             <td>IP adresi, cihaz bilgisi, çerez kimlikleri</td>
             <td>Yalnızca açık rızanız ile (m.9/6-a); bkz. <Link to="/acik-riza-metni">Açık Rıza Metni</Link></td>
           </tr>

@@ -44,9 +44,21 @@ const AcikRiza = () => {
 
       <h3>b) Analitik çerezler</h3>
       <p>
-        Sitemizde şu anda analitik araç (ör. Google Analytics) <strong>kullanılmamaktadır</strong>. İleride kullanılması
-        halinde bu metin güncellenecek ve onayınız yeniden istenecektir.
+        Onay vermeniz halinde sitemizin nasıl kullanıldığını ölçmek için Google Analytics 4 kullanılır.
       </p>
+      <ul>
+        <li><strong>İşlenen veriler:</strong> Ziyaret edilen sayfalar, tıklama ve kaydırma gibi etkileşimler, cihaz ve
+          tarayıcı bilgisi, yaklaşık konum (şehir düzeyi), çerez kimlikleri. IP adresiniz Google Analytics tarafından
+          saklanmaz.</li>
+        <li><strong>Amaç:</strong> Sitenin kullanımını istatistiksel olarak ölçmek ve geliştirmek. Reklam, yeniden hedefleme
+          ve kişiselleştirme özellikleri kapalıdır.</li>
+        <li><strong>Alıcı:</strong> Google (Google Ireland Ltd. / Google LLC).</li>
+        <li><strong>Yurt dışı aktarım:</strong> Veriler Google'ın ABD dahil yurt dışındaki sunucularında işlenebilir
+          (KVKK m.9/6-a kapsamında açık rızanıza dayanır).</li>
+        <li><strong>Saklama:</strong> Çerezler 2 yıl; Google Analytics'teki olay verileri 2 ay.</li>
+        <li><strong>Geri alma:</strong> Onayınızı sayfanın altındaki "Çerez Tercihleri" bağlantısından istediğiniz zaman
+          geri alabilirsiniz; bu durumda analitik çerezler silinir ve ölçüm durur.</li>
+      </ul>
 
       <h3>c) Pazarlama çerezleri</h3>
       <p>

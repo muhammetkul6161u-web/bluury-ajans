@@ -3,7 +3,7 @@
 // Adres, telefon ve e-posta sitede halihazırda yayımlanan iletişim bilgilerinden alınmıştır.
 
 export const LEGAL = {
-  lastUpdated: "7 Kasım 2026",
+  lastUpdated: "9 Aralık 2026",
   brand: "Blurry Ajans",
   controller: "Blurry Ajans", // resmi ad soyad / unvan netleşince buraya yazın
   address: "Gazipaşa, Yavuz Selim Blv. No:50 Kat:3 No:16, 61030 Ortahisar / Trabzon",

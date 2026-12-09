@@ -9,6 +9,7 @@ import DecoratedHeading from "@/components/DecoratedHeading";
 import InstagramModal from "@/components/InstagramModal";
 import LightCameraBackground from "@/components/LightCameraBackground";
 import { responsiveImg } from "@/lib/images";
+import { trackEvent } from "@/lib/analytics";
 const services = [
   {
     title: "Dış Çekim",
@@ -609,7 +610,7 @@ const AnaSayfa = () => {
               Hayallerinizdeki fotoğraf veya video çekimini bugün planlayın. Bizimle iletişime geçerek hemen randevu oluşturun.
             </p>
             <button 
-              onClick={() => window.open("https://wa.me/905364965698", "_blank", "noopener,noreferrer")}
+              onClick={() => { trackEvent("whatsapp_click", { konum: "ana_sayfa_cta" }); window.open("https://wa.me/905364965698", "_blank", "noopener,noreferrer"); }}
               className="group inline-flex items-center gap-3 px-8 md:px-10 py-4 min-h-[52px] bg-[#C8A45A] border-2 border-white rounded-full text-black text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-[#D4B76A] hover:scale-105 active:scale-95 transition-all duration-500 no-underline shadow-lg hover:shadow-xl cursor-pointer"
             >
               WhatsApp ile İletişime Geç

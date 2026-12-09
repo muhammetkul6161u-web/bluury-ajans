@@ -6,6 +6,7 @@ import { MessageCircle } from "lucide-react";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { LEGAL_PAGES } from "@/pages/legal/legalInfo";
 import KvkkModal from "@/components/KvkkModal";
+import { trackEvent } from "@/lib/analytics";
 
 const legalLinkClass =
   "text-xs text-[#999999] font-light tracking-wider hover:text-[#C8A45A] transition-colors no-underline font-sans min-h-[44px] min-w-[44px] px-1 inline-flex items-center justify-center";
@@ -59,7 +60,7 @@ const Footer = () => {
                   <span className="text-xs font-light font-sans tracking-widest text-[#A0A0A0] hover:text-[#C8A45A] uppercase">Instagram</span>
                 </a>
                 
-                <a href="https://wa.me/905364965698" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/905364965698" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { konum: "footer" })}
                   aria-label="WhatsApp ile yazın (yeni sekmede açılır)"
                   className="inline-flex items-center gap-2 min-h-[44px] text-[#777777] hover:text-[#C8A45A] transition-colors duration-300 no-underline w-fit">
                   <MessageCircle size={24} className="text-[#C8A45A]" aria-hidden="true" />
@@ -92,7 +93,7 @@ const Footer = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone size={16} className="text-[#C8A45A] flex-shrink-0" />
-                  <a href="tel:+905364965698"
+                  <a href="tel:+905364965698" onClick={() => trackEvent("phone_click", { konum: "footer" })}
                     aria-label="0536 496 56 98 numarasını arayın"
                     className="inline-flex items-center min-h-[44px] text-[#A0A0A0] hover:text-[#C8A45A] text-sm font-light tracking-widest font-sans no-underline transition-colors">
                     0536 496 56 98

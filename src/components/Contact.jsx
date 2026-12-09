@@ -7,6 +7,7 @@ import DecoratedHeading from "@/components/DecoratedHeading";
 import { API_BASE_URL } from "@/config/api";
 import { Link } from "react-router-dom";
 import ConsentGate from "@/components/consent/ConsentGate";
+import { trackEvent } from "@/lib/analytics";
 
 const MAP_EXTERNAL_URL = "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Gazipaşa, Yavuz Selim Blv. No:50, 61030 Ortahisar/Trabzon");
@@ -64,6 +65,7 @@ const Contact = () => {
         });
         setFormData({ name: '', email: '', message: '', website: '' });
         setStatus({ type: "success", text: "Mesajınız iletildi. En kısa sürede sizinle iletişime geçeceğiz." });
+        trackEvent("generate_lead", { form: "iletisim" });
       } else {
         setStatus({ type: "error", text: "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya WhatsApp'tan yazın." });
         toast({
@@ -87,6 +89,7 @@ const Contact = () => {
   };
 
   const openWhatsApp = () => {
+    trackEvent("whatsapp_click", { konum: "iletisim_kart" });
     window.open("https://wa.me/905364965698", "_blank", "noopener,noreferrer");
   };
 
@@ -133,7 +136,7 @@ const Contact = () => {
                   <div>
                     <p className="text-xs font-bold text-black uppercase tracking-wider mb-1">{item.title}</p>
                     {item.link ? (
-                      <a href={item.link} aria-label={`${item.title}: ${item.info}`} className="text-[#555555] hover:text-[#C8A45A] text-sm font-semibold leading-relaxed whitespace-pre-line no-underline transition-colors min-h-[44px] flex items-center">{item.info}</a>
+                      <a href={item.link} onClick={() => trackEvent("phone_click", { konum: "iletisim_kart" })} aria-label={`${item.title}: ${item.info}`} className="text-[#555555] hover:text-[#C8A45A] text-sm font-semibold leading-relaxed whitespace-pre-line no-underline transition-colors min-h-[44px] flex items-center">{item.info}</a>
                     ) : (
                       <p className="text-[#555555] text-sm font-semibold leading-relaxed whitespace-pre-line">{item.info}</p>
                     )}

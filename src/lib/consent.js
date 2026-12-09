@@ -3,7 +3,7 @@
 
 // Çerez Politikası'nda kategori veya çerez listesi değiştiğinde bu sürümü artırın:
 // kayıtlı onaylar geçersiz olur ve banner tekrar gösterilir.
-export const POLICY_VERSION = "1.0";
+export const POLICY_VERSION = "1.1"; // 1.1: Google Analytics 4 eklendi (Aralık 2026)
 export const CONSENT_STORAGE_KEY = "bluury_cerez_tercihi";
 export const CONSENT_MAX_AGE_DAYS = 180; // 6 ay sonra tercih yeniden sorulur
 
@@ -25,7 +25,7 @@ export const CATEGORIES = [
     id: "analitik",
     title: "Analitik",
     description:
-      "Ziyaret istatistiklerini ölçmeye yarar. Sitede şu anda analitik araç kullanılmamaktadır.",
+      "Google Analytics 4 ile hangi sayfaların ziyaret edildiğini ve sitenin nasıl kullanıldığını anonim istatistik olarak ölçer. Google'ın çerezlerini kullanır; verileriniz yurt dışına (ABD) aktarılabilir.",
   },
   {
     id: "pazarlama",

@@ -57,11 +57,18 @@
         wait_for_update: 500
       });
     </script>
-    <!-- İleride analitik/pazarlama aracı eklenecekse YALNIZCA bu şekilde, engellenmiş olarak ekleyin
-         (onay verilince src/lib/consent.js tarafından çalıştırılır) ve Çerez Politikası'nı + POLICY_VERSION'ı güncelleyin:
-    <script type="text/plain" data-category="analitik" data-src="https://www.googletagmanager.com/gtag/js?id=[GA4_OLCUM_KIMLIGI]" async></script>
-    <script type="text/plain" data-category="analitik">gtag('js', new Date()); gtag('config', '[GA4_OLCUM_KIMLIGI]');</script>
-    -->
+    <!-- Google Analytics 4 (G-3FX5HK0N1Y): ENGELLİ olarak eklenmiştir (type="text/plain").
+         Ziyaretçi "Analitik" kategorisine onay vermeden çalışmaz ve Google'a hiçbir istek gitmez;
+         onay verilince src/lib/consent.js → activateBlockedScripts() çalıştırır.
+         Yeni bir araç eklerken aynı yöntemi kullanın ve Çerez Politikası'nı + POLICY_VERSION'ı güncelleyin. -->
+    <script type="text/plain" data-category="analitik" data-src="https://www.googletagmanager.com/gtag/js?id=G-3FX5HK0N1Y" async></script>
+    <script type="text/plain" data-category="analitik">
+      gtag('js', new Date());
+      gtag('config', 'G-3FX5HK0N1Y', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    </script>
 
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
