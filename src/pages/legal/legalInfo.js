@@ -19,7 +19,7 @@ export const LEGAL = {
   domain: "blurryajans.com",
   hostingProvider: "Hostinger",
   hostingCountry: "Almanya (Frankfurt)",
-  emailProvider: null,
+  emailProvider: "Google (Gmail) — Google Ireland Ltd. / Google LLC",
   cdnProvider: null,
   messageRetention: "1 yıl (süre sonunda otomatik olarak silinir)",
   logRetention: "güvenlik amacıyla gerekli olan kısa süre boyunca",

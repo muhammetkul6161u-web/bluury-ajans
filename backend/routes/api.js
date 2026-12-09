@@ -8,6 +8,7 @@ const authMiddleware = require('../middlewares/auth');
 const { setSessionCookie, clearSessionCookie } = authMiddleware;
 const { upload, processMedia } = require('../middlewares/upload');
 const { rateLimit, failedAttemptLimiter, requireHttps } = require('../middlewares/rateLimit');
+const { sendContactNotification } = require('../lib/mailer');
 
 const prisma = new PrismaClient();
 
@@ -358,6 +359,8 @@ router.post('/messages', requireHttps, contactLimiter, async (req, res) => {
   try {
     await prisma.message.create({ data });
     res.status(201).json({ message: 'Mesajınız alındı.' });
+    // Şirketin Gmail'ine bildirim: yanıtı bekletmez; başarısız olursa mesaj yine panelde durur
+    sendContactNotification(data).catch((err) => console.error('E-posta bildirimi gönderilemedi:', err.message));
   } catch (error) {
     serverError(res, error);
   }

@@ -155,8 +155,8 @@ const KvkkAydinlatmaIcerik = () => (
           {LEGAL.emailProvider && (
             <tr>
               <td>{LEGAL.emailProvider}</td>
-              <td>Kurumsal e-posta</td>
-              <td>E-posta yazışmaları</td>
+              <td>Kurumsal e-posta ve iletişim formu bildirimleri</td>
+              <td>E-posta yazışmaları; iletişim formuna yazdığınız ad, e-posta ve mesaj</td>
               <td>KVKK m.9 kapsamında öngörülen güvencelere uygun olarak</td>
             </tr>
           )}
