@@ -332,7 +332,8 @@ router.get('/messages', authMiddleware, async (req, res) => {
 });
 
 // İletişim formu: yalnızca izin verilen alanlar alınır (veri minimizasyonu), doğrulanır ve spam'e karşı korunur
-const EMAIL_RE = /^[^s@]+@[^s@]+.[^s@]{2,}$/;
+// Not: \s (boşluk) ve \. (nokta) kaçışları şarttır; önceki /[^s@]/ hali "s" harfi içeren adresleri reddediyordu.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
 router.post('/messages', requireHttps, contactLimiter, async (req, res) => {
